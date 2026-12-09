@@ -13,6 +13,7 @@
 \usepackage{tikz-cd}
 \usepackage{tkz-fct}
 \usepackage{amsrefs}
+\usepackage{scalerel}
 
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -96,6 +97,9 @@
 \newcommand{\tC}{\text{C}}
 \newcommand{\tD}{\text{D}}
 \newcommand{\tE}{\text{E}}
+\newcommand{\tF}{\text{F}}
+\newcommand{\tO}{\text{O}}
+\newcommand{\tU}{\text{U}}
 
 
 % blackboard bold
@@ -142,18 +146,11 @@
 \newcommand{\MZ}{\mathcal{Z}}
 
 % mathfrak
+\newcommand{\MFL}{\mathfrak{L}}
 \newcommand{\MFX}{\mathfrak{X}}
 \newcommand{\MFg}{\mathfrak{g}}
 \newcommand{\MFh}{\mathfrak{h}}
 
-% tilde 
-\newcommand{\tMA}{\tilde{\MA}}
-\newcommand{\tMB}{\tilde{\MB}}
-\newcommand{\tU}{\tilde{U}}
-\newcommand{\tV}{\tilde{V}}
-\newcommand{\tphi}{\tilde{\phi}}
-\newcommand{\tpsi}{\tilde{\psi}}
-\newcommand{\tF}{\tilde{F}}
 
 \newcommand{\iid}{\stackrel{iid}{\sim}}
 
@@ -232,7 +229,7 @@
 
 
 
-
+\newcommand{\Op}{\text{Op}}
 \newcommand{\Oper}{\text{Op}}
 \newcommand{\Ext}{\text{Ext}} % extensions
 \newcommand{\Rstr}{\text{Rstr}} % restrictions
@@ -314,14 +311,27 @@
 
 
 % ###################_________Sets_________###################
-\newcommand{\Cover}{\text{Cover}} % cover
+\newcommand{\sqcupop}{\mathop{\sqcup}} % square cup (operator)
+\newcommand{\oplusop}{\mathop{\oplus}} % oplus (operator)
 
-\DeclareMathOperator*{\prodrel}{\Pi^{\Rel}} % product of relations 
+\newcommand{\swap}{\text{swap}} % swap map
+
+\newcommand{\Cover}{\text{Cover}} % set of covers
+\newcommand{\Net}{\text{Net}} % class of nets 
+
+\DeclareMathOperator*{\prodrel}{\prod\limits^{\Rel}} % product of relations 
 \DeclareMathOperator*{\timesrel}{\times^{\Rel}} % binary product of relations  
+
+\DeclareMathOperator*{\Sat}{\text{Sat}} % saturation of sets
+
+\DeclareMathOperator*{\twist}{\text{twist}} % twist or swap X x Y -> Y x X
+
 
 % Sets - Classes
 \newcommand{\Set}{\text{Set}} % class of sets
 \newcommand{\Rel}{\text{Rel}} % class of relations
+
+
 
 % Sets - Categories
 \newcommand{\bSet}{\text{\tbf{Set}}} % category of sets
@@ -358,7 +368,7 @@
 \DeclareMathOperator{\ElmTerm}{\text{ElmTerm}}  % elementary terms
 \DeclareMathOperator{\AtomForm}{\text{AtomForm}} % atomic formulae
 
-\DeclareMathOperator{\existsop}{\exists} % exists (operator)
+\newcommand{\existsop}{\mathop{\exists}} % exists (operator)
 % ######################################################
 % ######################################################
 % ######################################################
@@ -388,6 +398,7 @@
 % ###################_________Topology_________###################
 
 \DeclareMathOperator{\Homeo}{\text{Homeo}}
+\DeclareMathOperator{\Embed}{\text{Embed}}
 
 \DeclareMathOperator{\cl}{cl} % closure
 \DeclareMathOperator{\Int}{Int} % interior
@@ -395,7 +406,10 @@
 \DeclareMathOperator{\Intset}{IntSets} % open subsets
 \DeclareMathOperator*{\Punct}{\text{Punct}} 
 \newcommand{\opn}[1]{{#1}^{\text{opn}}} % open adjective
+\newcommand{\cmp}[1]{{#1}^{\text{cmp}}} % compact adjective
 \DeclareMathOperator{\FIP}{\text{FIP}} % finite intersection property
+
+\DeclareMathOperator{\OpCover}{\text{OpCover}} % Open covers
 
 % Metric Spaces 
 \newcommand{\Bnd}{\text{Bnd}} % set of bounded functions
@@ -528,6 +542,81 @@
 
 
 
+% ###################_________Functional Analysis________###################
+
+\newcommand{\const}{\text{const}} % the constant map sends x to c_x which is the constant function with value x everywhere
+\newcommand{\Const}{\text{Const}} % constant functions from X to Y
+
+
+% Functional Analysis - Categories
+\DeclareMathOperator*{\bBanAlg}{\text{\tbf{BanAlg}}}
+\DeclareMathOperator*{\bBanAlgK}{\text{\tbf{BanAlg}}_{\K}}
+\DeclareMathOperator*{\bBanAlgR}{\text{\tbf{BanAlg}}_{\R}}
+\DeclareMathOperator*{\bBanAlgC}{\text{\tbf{BanAlg}}_{\C}}
+
+\DeclareMathOperator*{\bNorm}{\text{\tbf{Norm}}} 
+\DeclareMathOperator*{\bNormK}{\text{\tbf{Norm}}_{\K}} 
+\DeclareMathOperator*{\bNormR}{\text{\tbf{Norm}}_{\R}} 
+\DeclareMathOperator*{\bNormC}{\text{\tbf{Norm}}_{\C}} 
+
+\DeclareMathOperator*{\bBan}{\text{\tbf{Ban}}} 
+\DeclareMathOperator*{\bBanK}{\text{\tbf{Ban}}_{\K}} 
+\DeclareMathOperator*{\bBanR}{\text{\tbf{Ban}}_{\R}} 
+\DeclareMathOperator*{\bBanC}{\text{\tbf{Ban}}_{\C}} 
+
+\DeclareMathOperator*{\bHilb}{\text{\tbf{Hilb}}} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ###################_________Harmonic Analysis________###################
+
+\newcommand{\Ad}{\text{Ad}} % adjoint representations
+
+\newcommand{\GL}{\text{GL}}
+\newcommand{\SL}{\text{SL}}
+
+
+\newcommand{\MFgl}{\mathfrak{g}\mathfrak{l}} % Lie algebra of general linear group
+\newcommand{\MFsl}{\mathfrak{s}\mathfrak{l}} % Lie algebra of special linear group
+\newcommand{\MFla}{\mathfrak{l}\mathfrak{a}} % Lie algebra of general linear group
+\newcommand{\MFLie}{\mathfrak{L}\mathfrak{i}\mathfrak{e}} % Lie algebra of general linear group
+
+
+
+\newcommand{\LinActinf}{\text{LinAct}^{\infty}} % linear left actions
+
+
+
+
+% Harmonic Analysis - Categories
+\DeclareMathOperator*{\bRep}{\text{\tbf{Rep}}} 
+
+\DeclareMathOperator*{\bLGRepK}{\text{\tbf{LGRep}}_{\K}}
+\DeclareMathOperator*{\bLGRepC}{\text{\tbf{LGRep}}_{\C}}
+\DeclareMathOperator*{\bLGRepR}{\text{\tbf{LGRep}}_{\R}}
+
+\DeclareMathOperator*{\bLARepK}{\text{\tbf{LARep}}_{\K}}
+\DeclareMathOperator*{\bLARepC}{\text{\tbf{LARep}}_{\C}}
+\DeclareMathOperator*{\bLARepR}{\text{\tbf{LARep}}_{\R}}
+\DeclareMathOperator*{\bURep}{\text{\tbf{URep}}}
 
 
 
@@ -590,20 +679,98 @@
 
 % ###################_________Geometry_________###################
 
-\DeclareMathOperator{\Atlasinf}{\text{Atlasinf}} % collection of smooth atlases on a topological manifold
+\DeclareMathOperator{\Charts}{\text{Charts}} % collection of topological charts on topological space
+
+
+\DeclareMathOperator{\Atlasz}{\text{Atlas}^0} % collection of smooth atlases on a topological manifold
+\DeclareMathOperator{\Atlasinf}{\text{Atlas}^{\infty}} % collection of smooth atlases on a topological manifold
+
+\DeclareMathOperator{\AtlasinfVectK}{\text{Atlas}^{\infty}_{\bVectK}} % collection of smooth atlases on a topological manifold
+
+
+\DeclareMathOperator{\Structinf}{\text{Struct}^{\infty}}  % collection of smooth structures on a topological space
+
 \DeclareMathOperator{\Diffeo}{\text{Diffeo}}
 
+\newcommand{\OpInt}{\text{OpInt}} % Open Intervals of $\R$
+\newcommand{\Pathsinf}{\text{Paths}^{\infty}} % Smooth paths of a manifold
+\newcommand{\IntCurve}{\text{IntCurve}} % Smooth paths of a manifold
+\newcommand{\IC}{\text{IC}} % Unique maximal integral curve 
+
+\newcommand{\FlowDom}{\text{FlowDom}} % Smooth flows on a manifold
+\newcommand{\Flowsinf}{\text{Flows}^{\infty}} % Smooth flows on a manifold
 
 \newcommand{\germ}{\text{germ}} % germ of functions at at point
 \newcommand{\germinf}{\text{germ}^{\infty}} % germ of functions at at point
 
-\newcommand{\Paths}{\text{Paths}} % Paths of a manifold
+
+
+
+
+\newcommand{\Immer}{\text{Immer}} % Immersions from one manifold to another
+
+\newcommand{\Embedinf}{\text{Embed}^{\infty}} % Embedding from one manifold to another
+
+
+\newcommand{\Submer}{\text{Submer}} % Submersions from one manifold to another
+\newcommand{\SurSubmer}{\text{SurSubmer}} % Surjective submersions from one manifold to another
+
+\newcommand{\Gaminf}{\Gam^{\inf}} % smooth sections
+
+
+\DeclareMathOperator{\EmbSubman}{\text{EmbSubman}} % embedded submanifolds
+
+\DeclareMathOperator{\PropEmbSubman}{\text{PropEmbSubman}} % properly embedded submanifolds
+
+\DeclareMathOperator{\ImmSubman}{\text{ImmSubman}} % immersed submanifolds
+
+\newcommand{\Frameinf}{\text{Frame}^{\infty}} %smooth frames on a vector bundle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \newcommand{\LocTriv}{\text{LocTriv}} % local trivializations
 \newcommand{\LocTrivz}{\text{LocTriv}^0} % topological local trivializations
 \newcommand{\LocTrivinf}{\text{LocTriv}^{\infty}} % smooth local trivializations
+\newcommand{\LocTrivinfVectK}{\text{LocTriv}^{\infty}_{\text{\tbf{Vect}}_{\K}}} % smooth local trivializations of a vector fibered manifold
+
+
+
+
+
+
+
+
+
+
+
 
 \newcommand{\Lie}{\text{Lie}} % Lie algebra of a Lie group
+
+\renewcommand{\Vert}{\text{Vert}}
+\newcommand{\Horiz}{\text{Horiz}}
+
+
+
+
+
+
+
+
+
+
 
 
 % Geom - Classes
@@ -615,13 +782,27 @@
 
 
 % Geom - Categories
-\DeclareMathOperator*{\bManz}{\text{\tbf{Man}}^0} % cat of topological manifolds
-\DeclareMathOperator*{\bManinf}{\text{\tbf{Man}}^{\infty}} % cat of smooth manifolds with empty boundary
-\DeclareMathOperator*{\bManBndinf}{\text{\tbf{ManBnd}}^{\infty}} % cat of manifolds with nonempty boundary 
+\DeclareMathOperator*{\bIntCurve}{\text{\tbf{IntCurve}}} % cat of fibered manifolds
 
+\DeclareMathOperator*{\bManz}{\text{\tbf{Man}}^0} % cat of topological manifolds
+\DeclareMathOperator*{\bManBdz}{\text{\tbf{Man}}^0_{\p}} % cat of topological manifolds
+\DeclareMathOperator*{\bManinf}{\text{\tbf{Man}}^{\infty}} % cat of smooth manifolds with empty boundary
+\DeclareMathOperator*{\bManBdinf}{\text{\tbf{Man}}^{\infty}_{\p}} % cat of manifolds with nonempty boundary 
+
+\DeclareMathOperator*{\bFibSet}{\bSet_{\text{\tbf{Fib}}}} % cat of fibered manifolds
+\DeclareMathOperator*{\bFibManinf}{\text{\tbf{Man}}^{\infty}_{\text{\tbf{Fib}}}} % cat of fibered manifolds
 \DeclareMathOperator*{\bBunz}{\text{\tbf{Bun}}^0} % cat of topological fiber bundles
 \DeclareMathOperator*{\bBuninf}{\text{\tbf{Bun}}^{\infty}} % cat of smooth fiber bundles
-\DeclareMathOperator*{\bVecBuninf}{\text{\tbf{VecBun}}^{\infty}} % cat of smooth vector bundles
+\DeclareMathOperator*{\SubBuninf}{\text{Sub}_{\bBuninf}} % cat of smooth fiber bundles
+
+\DeclareMathOperator*{\bVectKSet}{\text{\tbf{Set}}_\text{\tbf{Vect}}_{\K}} % cat of vectored sets
+\DeclareMathOperator*{\bVectKManinf}{\bManinf_{\bVectK}} % cat of vectored manifolds
+\DeclareMathOperator*{\bVectKBuninf}{\text{\tbf{Bun}}^{\infty}_{\text{\tbf{Vect}}_{\K}}} % cat of smooth vector bundles
+
+
+\DeclareMathOperator*{\bPrinGSet}{\text{\tbf{Set}}_{\text{\tbf{Prin}}_G}} % cat of smooth principle $G$-sets
+\DeclareMathOperator*{\bPrinGManinf}{\text{\tbf{Man}}^{\infty}_{\text{\tbf{Prin}}_G}} % cat of smooth principle $G$-manifolds
+\DeclareMathOperator*{\bPrinGBuninf}{\text{\tbf{Bun}}^{\infty}_{\text{\tbf{Prin}}_G}} % cat of smooth principle $G$-bundles 
 \DeclareMathOperator*{\bPrinBuninf}{\text{\tbf{PrinBun}}^{\infty}} % cat of smooth principle bundles 
 
 \DeclareMathOperator*{\bLieGrp}{\text{\tbf{LieGrp}}} 
@@ -737,8 +918,6 @@
 
 
 
-
-
 \DeclareMathOperator{\Subcat}{Subcat} % SubCat
 \DeclareMathOperator{\SubcatGen}{SubcatGen} % subcategory generated by morphisms
 \newcommand{\leqcat}{\leq_\text{Cat}} % Subcat partial order
@@ -748,9 +927,8 @@
 \newcommand{\leqquiv}{\leq_\text{Quiv}} % Subquiver partial order
 
 
-\DeclareMathOperator{\EmbSubmaninf}{\text{EmbSubman}^{\infty}} % Subquiv
-\DeclareMathOperator{\EmbSubmaninfGen}{\text{EmbSubman}^{\infty}\text{Gen}} % subquiver generated by vertices/edges
-\newcommand{\leqembmaninf}{\leq_{\text{Man}^{\infty}}} % Subquiver partial order
+
+
 
 \DeclareMathOperator{\lmt}{lim}
 
@@ -789,7 +967,7 @@
 \newcommand{\inv}{\text{inv}}
 \newcommand{\mult}{\text{mult}}
 \newcommand{\add}{\text{add}}
-\newcommand{\scalmult}{\text{scalar\textunderscore mult}}
+\newcommand{\scalmult}{\text{scamult}}
 %\DeclareMathOperator{\smult}{\text{smult}}
 
 \DeclareMathOperator{\End}{\text{End}} 
@@ -836,10 +1014,21 @@
 \DeclareMathOperator*{\bVectC}{\text{\tbf{Vect}}_{\C}} % cat of complex vector spaces
 \DeclareMathOperator*{\bVectK}{\text{\tbf{Vect}}_{\K}} % cat of K-vector spaces
 
+
+\DeclareMathOperator*{\bFDVect}{\text{\tbf{FDVect}}} % cat of finite dimensional vector spaces
+\DeclareMathOperator*{\bFDVectR}{\text{\tbf{FDVect}}_{\R}} % cat of finite dimensional real vector spaces
+\DeclareMathOperator*{\bFDVectC}{\text{\tbf{FDVect}}_{\C}} % cat of finite dimensional complex vector spaces
+\DeclareMathOperator*{\bFDVectK}{\text{\tbf{FDVect}}_{\K}} % cat of finite dimensional K-vector spaces
+
 \DeclareMathOperator*{\bAlg}{\text{\tbf{Alg}}} % cat of algebras
 \DeclareMathOperator*{\bAlgR}{\text{\tbf{Alg}}_{\R}} % cat of real algebras
 \DeclareMathOperator*{\bAlgC}{\text{\tbf{Alg}}_{\C}} % cat of complex algebras
 \DeclareMathOperator*{\bAlgK}{\text{\tbf{Alg}}_{\K}} % cat of K-algebras
+
+\newcommand{\bLieAlg}{\text{\tbf{LieAlg}}} % category of Lie algebras over a field
+\newcommand{\bLieAlgR}{\text{\tbf{LieAlg}}_{\R}} % category of real Lie algebras
+\newcommand{\bLieAlgC}{\text{\tbf{LieAlg}}_{\C}} % category of complex Lie algebras
+\newcommand{\bLieAlgK}{\text{\tbf{LieAlg}}_{\K}} % category of K-Lie algebras
 
 \DeclareMathOperator{\leqalg}{\text{Alg}} % cat of subalgebras 
 % ######################################################
@@ -957,6 +1146,7 @@
 % ###################_________Category Theory________###################
 
 \newcommand{\opp}{\text{op}} % opposite functor
+\newcommand{\Prj}{\text{Proj}} % projection functor
 
 \DeclareMathOperator{\id}{id} % identity
 \DeclareMathOperator{\Hom}{Hom} % hom set
@@ -978,6 +1168,8 @@
 
 \DeclareMathOperator{\Exp}{Exp} % exponential objects in a category
 \DeclareMathOperator{\Coexp}{Coexp} % coexponential objects in a category
+
+\newcommand{\exptr}{\text{exptr}} % exponential transpose
 
 \DeclareMathOperator{\Tmnl}{Term} % terminal objects in a category
 \DeclareMathOperator{\Init}{Init} % initial objects in a category
@@ -1051,17 +1243,10 @@
 \newcommand{\RFactor}{\text{RFactor}}
 
 
-\DeclareMathOperator*{\bBanAlg}{\text{\tbf{BanAlg}}}
 
-
-
-\DeclareMathOperator*{\bNorm}{\text{\tbf{Norm}}} 
-\DeclareMathOperator*{\bBan}{\text{\tbf{Ban}}} 
-\DeclareMathOperator*{\bHilb}{\text{\tbf{Hilb}}} 
 \DeclareMathOperator*{\bProb}{\text{\tbf{Prob}}} 
 
-\DeclareMathOperator*{\bRep}{\text{\tbf{Rep}}} 
-\DeclareMathOperator*{\bURep}{\text{\tbf{URep}}}
+
 
 
 
@@ -1071,6 +1256,9 @@
 \DeclareMathOperator*{\bTopMon}{\text{\tbf{TopMon}}} 
 \DeclareMathOperator*{\bTopGrp}{\text{\tbf{TopGrp}}}
 \DeclareMathOperator*{\bTopVect}{\text{\tbf{TopVect}}} 
+\DeclareMathOperator*{\bTopVectK}{\text{\tbf{TopVect}}_{\K}}
+\DeclareMathOperator*{\bTopVectR}{\text{\tbf{TopVect}}_{\R}} 
+\DeclareMathOperator*{\bTopVectC}{\text{\tbf{TopVect}}_{\C}}  
 
 
 
@@ -1160,8 +1348,6 @@
 
 
 
-
-
 % cat theory notation
 \newcommand{\pred}{\text{pred}}
 \newcommand{\comp}{\text{comp}}
@@ -1173,6 +1359,9 @@
 \newcommand{\tbf}[1]{\textbf{#1}}
 \newcommand{\tcb}[1]{\textcolor{blue}{#1}}
 \newcommand{\tcr}[1]{\textcolor{red}{#1}}
+\newcommand{\tcg}[1]{\textcolor{green}{#1}}
+\newcommand{\tcpl}[1]{\textcolor{purple}{#1}}
+\newcommand{\tcpk}[1]{\textcolor{pink}{#1}}
 \newcommand{\mbf}[1]{\mathbf{#1}}
 
 
@@ -1234,6 +1423,8 @@
 \newcommand{\limpn}{\limsup \limits_{n \rightarrow \infty}}
 
 \newcommand{\limn}{\lim \limits_{n \rightarrow \infty}}
+\newcommand{\limk}{\lim \limits_{k \rightarrow \infty}}
+\newcommand{\limj}{\lim \limits_{j \rightarrow \infty}}
 \newcommand{\limx}[1]{\lim \limits_{x \rightarrow #1}}
 \newcommand{\limt}[1]{\lim \limits_{t \rightarrow #1}}
 \newcommand{\limh}[1]{\lim \limits_{h \rightarrow #1}}
@@ -1265,6 +1456,8 @@
 
 \newcommand{\Rp}{\R_+}
 
+\newcommand{\Rgz}{\R_{> 0}}
+\newcommand{\Rgez}{\R_{\geq 0}}
 
 
 

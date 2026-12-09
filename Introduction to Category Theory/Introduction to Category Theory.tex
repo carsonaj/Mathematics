@@ -501,9 +501,6 @@
 	
 	\part{Fundamental Concepts}
 	
-	\newpage
-	\chapter{Basic Concepts}
-	
 	\chapter{Categories}
 	
 	\section{Introduction}
@@ -1181,6 +1178,14 @@
 		\end{itemize}
 		Hence $(H \circ G) \circ F = H \circ (G \circ F)$.
 	\end{proof}
+	
+	\begin{defn}
+		Let $\MC, \MD$ be categories and $F: \MC \rightarrow \MD$. Write $F = (F_0, F_1)$. Then $F$ is said to be 
+		\begin{itemize}
+			\item \tbf{faithful} if for each $X,Y \in \Obj(\MC)$, $F_1: \Hom_{\MC}(X,Y) \rightarrow \Hom_{\MD}(F_0(X), F_0(Y))$ is injective,
+			\item \tbf{full} if for each $X,Y \in \Obj(\MC)$, $F_1: \Hom_{\MC}(X,Y) \rightarrow \Hom_{\MD}(F_0(X), F_0(Y))$ is surjective.
+		\end{itemize}
+	\end{defn}
 	
 	
 	
@@ -1989,7 +1994,7 @@
 	
 	
 	\begin{defn} \ld{def:basics:nat_trans:intro:0002} \tbf{Horizontal Composition:} \\
-		Let $\MA, \MB, \MC$ be categories, $F, G:\MA \rightarrow \MB$, $F', G': \MB \rightarrow \MC$ functors and $\al: F \Rightarrow G$, $\al' : F' \Rightarrow G'$ natural transformations. We define the \textbf{horizontal composition of $\be$ with $\al$}, denoted $\be * \al: F' \circ F \Rightarrow G' \circ G$, by  
+		Let $\MA, \MB, \MC$ be categories, $F, G:\MA \rightarrow \MB$, $F', G': \MB \rightarrow \MC$ functors and $\al: F \Rightarrow G$, $\al' : F' \Rightarrow G'$ natural transformations. We define the \textbf{horizontal composition of $\al'$ with $\al$}, denoted $\al' * \al: F' \circ F \Rightarrow G' \circ G$, by  
 		$$(\al' * \al)_A = \al'_{G(A)} \circ F' (\al_A)$$ 
 	\end{defn}
 	
@@ -2149,7 +2154,7 @@
 		\tcr{FINISH!!!}
 	\end{proof}
 	
-	\begin{defn} \ld{def:basics:nat_trans:intro:0004} \tbf{Whiskering:}
+	\begin{defn} \ld{def:basics:nat_trans:intro:0004} \tbf{Whiskering:} \\
 		Let $\MA, \MB, \MC, \MD$ be categories, $F,G: \MB \rightarrow \MC$, $H:\MA \rightarrow \MB$, $K: \MC \rightarrow \MD$ and $\al: F \Rightarrow G$. We define 
 		\begin{itemize}
 			\item $\al H: F \circ H \Rightarrow G \circ H$ by $\al H \defeq \al * \id_{H}$.
@@ -2969,7 +2974,21 @@
 		\end{itemize}
 	\end{proof}
 	
+	\begin{ex} \lex{15008.2}
+		Let $\MC, \MD$ be categories and $F: \MC \rightarrow \MD$. If $F$ is full and faithful, then $F$ is $(\cong_C, \cong_D)$-injective on objects. \tcr{define $(\sim_X, \sim_Y)$-injective and 'injective on objects'}
+	\end{ex}
 	
+	\begin{proof}
+		Let $X,Y \in \Obj(\MC)$. Suppose that $F(X) \cong_D F(Y)$. Then there exists $h \in \Iso_{\MD}(F(X), F(Y))$. Hence $h^{-1} \in \Iso_{\MD}(F(Y), F(X))$. Since $F$ is full, there exists $f \in \Hom_{\MC}(X, Y)$ and $g \in \Hom_{\MC}(Y,X)$ such that $F(f) = h$ and $F(g) = h^{-1}$. Therefore
+		\begin{align*}
+			F(g \circ_{\MC} f)
+			& = F(g) \circ_{\MD} F(f) \\ 
+			& = h^{-1} \circ_{\MD} h \\
+			& = \id^{\MD}_{F(X)} \\
+			& = F(\id^{\MC}_X).
+		\end{align*}   
+		Since $F$ is faithful, $g \circ_{\MC} f = \id_X$. Similarly, $F(f \circ_{\MC} g) = F(\id^{\MC}_Y)$ and $f \circ_{\MC} g = \id^{\MC}_Y$. Thus $f \in \Iso_{\MC}(X, Y)$. Then $\Iso_{\MC}(X, Y) \neq \varnothing$ and $X \cong_{\MC} Y$. Since $X,Y \in \Obj(\MC)$ with $F(X) \cong_D F(Y)$ are arbitrary, we have that for each $X,Y \in \Obj(\MC)$, $F(X) \cong_D F(Y)$ implies that $X \cong_{\MC} Y$. Thus $F$ is $(\cong_{\MC}, \cong_{\MD})$-injective on objects.
+	\end{proof}
 	
 	
 	
@@ -3270,9 +3289,9 @@
 	\newpage
 	\part{Fundamental Structures}
 	
-	\chapter{Introduction}
+	\chapter{Initial and Terminal Objects}
 	
-	\section{Initial and Terminal Objects}
+	\section{Introduction}
 	
 	\begin{defn} \ld{15012}
 		Let $\MC$ be a category.
@@ -3608,8 +3627,11 @@
 	
 	
 	
+	
 	\newpage
-	\section{Products and Coproducts}
+	\chapter{Products and Coproducts}
+	
+	\section{Introduction}
 	
 	\begin{defn}
 		Let $\MC$ be a category, $A$ a set \tcr{(class?)}, $(X_{\al})_{\al \in A} \in \Obj(\MC)^A$ and $X \in \Obj(\MC)$. 
@@ -3740,7 +3762,7 @@
 			\item If $A = \{1,2\}$, we may write 
 			\begin{itemize}
 				\item $\Prod_{\MC}(X_1, X_2)$ and $\Coprod_{\MC}(X_1, X_2)$ in place of $\Prod_{\MC}((X_{\al})_{\al \in A})$ and $\Coprod_{\MC}((X_{\al})_{\al \in A})$ respectively. 
-				\item $X_1 \times X_2$ in place of $\prod\limits_{\al \in A} X_{\al}$ and $X_1 + X_2$ in place of $\coprod\limits_{\al \in A} X_{\al}$
+				\item $X_1 \times X_2$ and $X_1 \sqcup X_2$ in place of $\prod\limits_{\al \in A} X_{\al}$ and $\coprod\limits_{\al \in A} X_{\al}$ respectively.
 			\end{itemize}
 		\end{itemize}
 	\end{note}
@@ -3771,17 +3793,55 @@
 	\end{proof}
 	
 	\begin{defn}
-		Let $\MC$ be a category, $A$ a set \tcr{(class?)}, $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A} \in \Obj(\MC)^A$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, Y_{\al})$, $(\prod\limits_{\al \in A} X_{\al}, (\pi^X_{\al})_{\al \in A}) \in \Prod_{\MC}((X_{\al})_{\al \in A})$ and $(\prod\limits_{\al \in A} Y_{\al}, (\pi^Y_{\al})_{\al \in A}) \in \Prod_{\MC}((Y_{\al})_{\al \in A})$. We define the \tbf{$\MC$-product of $(f_{\al})_{\al \in A}$}, denoted $\prod\limits_{\al \in A} f_{\al} \in \Hom_{\MC}(\prod\limits_{\al \in A} X_{\al}, \prod\limits_{\al \in A} Y_{\al})$, to be the unique $f \in \Hom_{\MC}(\prod\limits_{\al \in A} X_{\al}, \prod\limits_{\al \in A} Y_{\al})$ such that for each $\al \in A$, $\pi^Y_{\al} \circ_{\MC} f = f_{\al} \circ \pi^X_{\al}$, i.e the following diagram commutes:
+		Let $\MC$ be a category, $A$ a set \tcr{(class?)}, $X \in \Obj(\MC)$, $(Y_{\al})_{\al \in A} \in \Obj(\MC)^A$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X, Y_{\al})$ and $(\prod\limits_{\al \in A} Y_{\al}, (\pi^Y_{\al})_{\al \in A}) \in \Prod_{\MC}((Y_{\al})_{\al \in A})$. We define the \tbf{$\MC$-tuple of $(f_{\al})_{\al \in A}$}, denoted $\l f_{\al} \r^{\MC}_{\al \in A} \in \Hom_{\MC}(X, \prod\limits_{\al \in A} Y_{\al})$ to be the unique $\phi \in \Hom_{\MC}(X, \prod\limits_{\al \in A} Y_{\al})$ such that for each $\al \in A$, $\pi^Y_{\al} \circ \phi = f_{\al}$, i.e. the following diagram commutes:
 		\[
 		\begin{tikzcd}[baseline= 7]
-			\prod\limits_{\al \in A} X_{\al}   \arrow[d, "f"', dashed]  \arrow[ddr, "f_{\al} \circ_{\MC} \pi^X_{\al}"', bend left=30, swap]    &  \\
+			X \arrow[d, "\phi"', dashed]  \arrow[ddr, "f_{\al}"', bend left=30, swap]    &  \\
+			\prod\limits_{\al \in A} Y_{\al} \arrow[dr, "\pi^Y_{\al}"']                        & \\
+			& Y_{\al}
+		\end{tikzcd}
+		\]
+	\end{defn}
+	
+	\begin{note}\
+		\begin{itemize}
+			\item When $A = \{1,2\}$, we may write $\l f_1, f_2 \r^{\MC}$ in place of $\l f_{\al} \r^{\MC}_{\al \in A}$. 
+			\item When the context is clear, we may write 
+			\begin{itemize}
+				\item $\l f_{\al} \r_{\al \in A}$ in place of $\l f_{\al} \r^{\MC}_{\al \in A}$ 
+				\item $\l f_1, f_2 \r$ in place of $\l f_1, f_2 \r^{\MC}$
+			\end{itemize}
+		\end{itemize}
+	\end{note}
+	
+	\begin{defn}
+		\tcr{Define cotuple}
+	\end{defn}
+	
+	\begin{defn}
+		Let $\MC$ be a category, $A$ a set \tcr{(class?)}, $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A} \in \Obj(\MC)^A$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, Y_{\al})$, $\bigg(\prod\limits_{\al \in A} X_{\al}, (\pi^X_{\al})_{\al \in A}\bigg) \in \Prod_{\MC}((X_{\al})_{\al \in A})$ and $\bigg(\prod\limits_{\al \in A} Y_{\al}, (\pi^Y_{\al})_{\al \in A}\bigg) \in \Prod_{\MC}((Y_{\al})_{\al \in A})$. We define the \tbf{$\MC$-product of $(f_{\al})_{\al \in A}$}, denoted $\prod\limits^{\MC}_{\al \in A} f_{\al} \in \Hom_{\MC}(\prod\limits_{\al \in A} X_{\al}, \prod\limits_{\al \in A} Y_{\al})$, to be the unique $\phi \in \Hom_{\MC}\bigg(\prod\limits_{\al \in A} X_{\al}, \prod\limits_{\al \in A} Y_{\al} \bigg)$ such that for each $\al \in A$, $\pi^Y_{\al} \circ_{\MC} \phi = f_{\al} \circ \pi^X_{\al}$, i.e the following diagram commutes:
+		\[
+		\begin{tikzcd}[baseline= 7]
+			\prod\limits_{\al \in A} X_{\al}   \arrow[d, "\phi"', dashed]  \arrow[ddr, "f_{\al} \circ_{\MC} \pi^X_{\al}"', bend left=30, swap]    &  \\
 			\prod\limits_{\al \in A} Y_{\al} \arrow[dr, "\pi^Y_{\al}"']                        & \\
 			& Y_{\al}   
 		\end{tikzcd}
 		\] 
 	\end{defn}
 	
-	\begin{ex}
+	\begin{note}\
+		\begin{itemize}
+			\item When $A = \{1,2\}$, we may write $f_1 \times^{\MC} f_2$ in place of $\prod\limits_{\al \in A} f_{\al}$. 
+			\item When the context is clear, we may write 
+			\begin{itemize}
+				\item $\prod\limits_{\al \in A} f_{\al}$ in place of $\prod\limits^{\MC}_{\al \in A} f_{\al}$
+				\item $f_1 \times f_2$ in place of $f_1 \times^{\MC} f_2$
+			\end{itemize}
+			\item We note that the product map $\prod\limits_{\al \in A} f_{\al}$ depends on the choice of products $(\prod\limits_{\al \in A} X_{\al}, (\pi^X_{\al})_{\al \in A}) \in \Prod_{\MC}((X_{\al})_{\al \in A})$ and $(\prod\limits_{\al \in A} Y_{\al}, (\pi^Y_{\al})_{\al \in A}) \in \Prod_{\MC}((Y_{\al})_{\al \in A})$. However, using \tcr{ref prev exercise that different products are isomorphic}, we show in \tcr{ref the following exercise that the product map is a product in the arrow category} that any such choice results in an equivalent (in some appropriate sense) product map. We generalize this in \tcr{ref later chapter/section about the limit functor.}
+		\end{itemize}
+	\end{note}
+	
+	\begin{ex}\tcr{FINISH!!! fix the double use of $\al \in A$}
 		Let $\MC$ be a category, $A$ a set \tcr{(class?)}, $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A} \in \Obj(\MC)^A$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, Y_{\al})$, $(\prod\limits_{\al \in A} X_{\al}, (\pi^X_{\al})_{\al \in A}) \in \Prod_{\MC}((X_{\al})_{\al \in A})$ and $(\prod\limits_{\al \in A} Y_{\al}, (\pi^Y_{\al})_{\al \in A}) \in \Prod_{\MC}((Y_{\al})_{\al \in A})$. Then $(\pi^X_{\al}, \pi^Y_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\bArr(\MC)}(\prod\limits_{\al \in A} f_{\al}, f_{\al})$.
 	\end{ex}
 	
@@ -3804,7 +3864,7 @@
 	\tcr{Next exercise shows that the product of morphisms is in fact a product object in the arrow category}
 	
 	\begin{ex}
-		Let $\MC$ be a category, $A$ a set \tcr{(class?)}, $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A} \in \Obj(\MC)^A$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, Y_{\al})$, $(\prod\limits_{\al \in A} X_{\al}, (\pi^X_{\al})_{\al \in A}) \in \Prod_{\MC}((X_{\al})_{\al \in A})$ and $(\prod\limits_{\al \in A} Y_{\al}, (\pi^Y_{\al})_{\al \in A}) \in \Prod_{\MC}((Y_{\al})_{\al \in A})$. Define $(\pi_{\al})_{\al \in A} \in  \prod\limits_{\al \in A}\Hom_{\bArr(\MC)}(\prod\limits_{\al \in A} f_{\al}, f_{\al})$ by $\pi_{\al} \defeq (\pi^X_{\al}, \pi^Y_{\al})$. Then  $(\prod\limits_{\al \in A} f_{\al}, \pi_{\al}) \in \Prod_{\bArr(\MC)}((f_{\al})_{\al \in A})$.
+		Let $\MC$ be a category, $A$ a set \tcr{(class?)}, $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A} \in \Obj(\MC)^A$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, Y_{\al})$, $(\prod\limits_{\al \in A} X_{\al}, (\pi^X_{\al})_{\al \in A}) \in \Prod_{\MC}((X_{\al})_{\al \in A})$ and $(\prod\limits_{\al \in A} Y_{\al}, (\pi^Y_{\al})_{\al \in A}) \in \Prod_{\MC}((Y_{\al})_{\al \in A})$. Define $(\pi_{\al})_{\al \in A} \in  \prod\limits_{\al \in A}\Hom_{\bArr(\MC)}(\prod\limits_{\al \in A} f_{\al}, f_{\al})$ by $\pi_{\al} \defeq (\pi^X_{\al}, \pi^Y_{\al})$. Then  $(\prod\limits_{\al \in A} f_{\al}, (\pi_{\al})_{\al \in A}) \in \Prod_{\bArr(\MC)}((f_{\al})_{\al \in A})$.
 	\end{ex}
 	
 	\begin{proof}
@@ -3845,8 +3905,8 @@
 			\]
 			Then for each $\al \in A$,
 			\begin{align*}
-				\pi^Y_{\al} \circ_{\MC} (\prod\limits_{\al \in A} f_{\al} \circ_{\MC} \phi_X)
-				& = (\pi^Y_{\al} \circ_{\MC} \prod\limits_{\al \in A} f_{\al}) \circ_{\MC} \phi_X \\
+				\pi^Y_{\al} \circ_{\MC} \bigg(\prod\limits_{\al \in A} f_{\al} \circ_{\MC} \phi_X \bigg)
+				& = \bigg( \pi^Y_{\al} \circ_{\MC} \prod\limits_{\al \in A} f_{\al} \bigg) \circ_{\MC} \phi_X \\
 				& = (f_{\al} \circ_{\MC} \pi^X_{\al}) \circ_{\MC} \phi_X \\
 				& = f_{\al} \circ_{\MC} (\pi^X_{\al} \circ_{\MC} \phi_X) \\
 				& = f_{\al} \circ_{\MC} p^A_{\al} \\
@@ -3932,30 +3992,571 @@
 	\end{proof}
 	
 	\begin{defn}
-		Let $\MC$ be a category, $A$ a set \tcr{(class?)}, $X \in \Obj(\MC)$, $(Y_{\al})_{\al \in A} \in \Obj(\MC)^A$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X, Y_{\al})$ and $(\prod\limits_{\al \in A} Y_{\al}, (\pi^Y_{\al})_{\al \in A}) \in \Prod_{\MC}((Y_{\al})_{\al \in A})$. We define the \tbf{tupling of $(f_{\al})_{\al \in A}$}, denoted $(f_{\al})_{\al} \in \Hom_{\MC}(X, \prod\limits_{\al \in A} Y_{\al})$ to be the unique $\phi \in \Hom_{\MC}(X, \prod\limits_{\al \in A} Y_{\al})$ such that for each $\al \in A$, $\pi_{\al} \circ \phi = f_{\al}$, i.e. the following diagram commutes:
+		\tcr{Define coproduct of maps and show this is a coproduct in the arrow category}
+	\end{defn}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\section{Product and Coproduct Categories}
+	
+	\begin{note}
+		\tcr{there may be an issue with the definition of infinite products/coproducts of categories}. The idea is that if for some $\al_0 \in A$, $\Obj(C_{\al_0})$ is not a set, then $\bigcup\limits_{\al \in A} \Obj(\MC_{\al})$ is not a set. So it might be fine to define a single (or finitely many) object(s) of the product category: $(X_{\al})_{\al \in A}:A \rightarrow \bigcup \limits_{\al \in A} \Obj(\MC_{\al})$ such that for each $\al_0 \in A$, $(X_{\al})_{\al \in A}(\al_0) \in \Obj(\MC_{\al_0})$, but this single object may be in fact not a set. In which case, we can not make a 'class' of these objects since classes contained as members in other classes are sets. So we either iterate the von Neumann-Bernays-Godel set theory to higher level classes, or we use universes or something, but this needs to be made precise and needs to be applied to all constructions going forward.\tcr{FINISH!!!}
+	\end{note}
+	
+	\begin{defn} \ld{def:basics:contructs:products:0001}
+		Let $(\MC)_{\al \in A}$ be a collection of categories. We define the \textbf{product category of $(\MC)_{\al \in A}$}, denoted $\prod\limits_{\al \in A} \MC_{\al}$, by 
+		\begin{itemize}
+			\item $\Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg) \defeq \prod\limits_{\al \in A} \Obj(\MC_{\al})$
+			\item for each $(X_{\al})_{\al \in A}, (Y_\al)_{\al \in A} \in \Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg)$, 
+			\[
+			\Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X_{\al})_{\al \in A}, (Y_\al)_{\al \in A}) \defeq \prod\limits_{\al \in A} \Hom_{\MC_{\al}}(X_{\al}, Y_{\al})
+			\]
+			\item $(X_{\al})_{\al \in A}, (Y_\al)_{\al \in A}, (Z_\al)_{\al \in A} \in \Obj\bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg) $, $(f_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X_{\al})_{\al \in A}, (Y_\al)_{\al \in A})$ and $(g_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((Y_{\al})_{\al \in A}, (Z_\al)_{\al \in A})$,
+			$$(g_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f_{\al})_{\al \in A} \defeq  (g_{\al} \circ_{\MC_{\al}} f_{\al})_{\al \in A}$$
+		\end{itemize}
+	\end{defn}
+	
+	\begin{note}
+		When $A = \{1,2\}$, we may write $\MC_1 \times \MC_2$ in place of $\prod\limits_{\al \in A} \MC_{\al}$.
+	\end{note}
+	
+	\begin{ex} \lex{ex:basics:contructs:products:0002}
+		Let $(\MC)_{\al \in A}$ be a collection of categories. Then $\prod\limits_{\al \in A} \MC_{\al}$ is a category. 
+	\end{ex}
+	
+	\begin{proof}\
+		\begin{itemize}
+			\item \textbf{well-definedness of composition: } \\ 
+			Let $(X^1_{\al})_{\al \in A}, (X^2_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A} \in \Obj \bigg( \prod\limits_{\al \in A} \MC_{\al} \bigg)$, $(f^{12}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^1_{\al})_{\al \in A}, (X^2_{\al})_{\al \in A})$ and $(f^{23}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^2_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A})$. Then 
+			\begin{align*}
+				(f^{23}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{12}_{\al})_{\al \in A}
+				& = (f^{23}_{\al} \circ_{\MC_{\al}} f^{12}_{\al})_{\al \in A} \\
+				& \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^1_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A}).
+			\end{align*}  
+			Thus, composition is well defined. \\
+			\item \textbf{associativity of composition:} \\
+			Let $(X^1_{\al})_{\al \in A}, (X^2_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A}, (X^4_{\al})_{\al \in A} \in \Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg)$, $(f^{12}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^1_{\al})_{\al \in A}, (X^2_{\al})_{\al \in A})$, $(f^{23}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^2_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A})$ and $(f^{34}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^3_{\al})_{\al \in A}, (X^4_{\al})_{\al \in A})$. Then 
+			\begin{align*}
+				[(f^{34}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{23}_{\al})_{\al \in A}] \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{12}_{\al})_{\al \in A}
+				& = (f^{34}_{\al} \circ_{\MC_{\al}} f^{12}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{12}_{\al})_{\al \in A} \\
+				& = ([f^{34}_{\al} \circ_{\MC_{\al}} f^{23}_{\al}] \circ_{\MC_{\al}} f^{12}_{\al})_{\al \in A} \\
+				& (f^{34}_{\al} \circ_{\MC_{\al}} [f^{23}_{\al} \circ_{\MC_{\al}} f^{12}_{\al}])_{\al \in A} \\
+				& = (f^{34}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{23}_{\al} \circ_{\MC_{\al}} f^{12}_{\al})_{\al \in A} \\
+				& = (f^{34}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} [(f^{23}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{34}_{\al})_{\al \in A}].
+			\end{align*}  
+			Thus composition is associative. \\
+			\item \textbf{existence of identities: } \\
+			Let $(X_{\al})_{\al \in A} \in \Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg)$, $(f_{\al})_{\al \in A}, (g_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}$. Suppose that $\dom_{\prod\limits_{\al \in A} \MC_{\al}}((f_{\al})_{\al \in A}) = (X_{\al})_{\al \in A}$ and $\cod_{\prod\limits_{\al \in A} \MC_{\al}}((g_{\al})_{\al \in A}) = (X_{\al})_{\al \in A}$. Then 
+			\begin{align*}
+				(f_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (\id_{X_{\al}}^{\MC_{\al}})_{\al \in A}
+				& = (f_{\al} \circ_{\MC_{\al}} \id_{X_{\al}}^{\MC_{\al}})_{\al \in A} \\
+				& = (f_{\al})_{\al \in A} 
+			\end{align*}
+			and
+			\begin{align*}
+				(\id_{X_{\al}}^{\MC_{\al}})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (g_{\al})_{\al \in A}
+				& = (\id_{X_{\al}}^{\MC_{\al}} \circ_{\MC_{\al}} g_{\al})_{\al \in A} \\
+				& = (g_{\al})_{\al \in A}.
+			\end{align*}
+			Therefore $\id_{(X_{\al})_{\al \in A}}^{\prod\limits_{\al \in A} \MC_{\al}} = (\id_{X_{\al}}^{\MC_{\al}})_{\al \in A}$.
+		\end{itemize}
+	\end{proof}
+	
+	\begin{ex} \lex{ex:basics:contructs:products:0002.1}
+		Let $(\MC_{\al})_{\al \in A}$ be a collection of categories. Then for each $\al \in A$, $\MC_{\al}$ is small iff $\prod\limits_{\al \in A} \MC_{\al}$ is small.
+	\end{ex}
+	
+	\begin{proof}
+		We have that 
+		\begin{align*}
+			\text{for each $\al \in A$, $\MC_{\al}$ is small}
+			& \iff \text{for each $\al \in A$, $\Obj(\MC_{\al}) \in \Obj(\Set)$ and $\Hom_{\MC_{\al}} \in \Obj(\Set)$} \\
+			& \iff \text{$ \prod\limits_{\al \in A} \Obj(\MC_{\al}) \in \Obj(\bSet)$ and $\prod\limits_{\al \in A} \Hom_{\MC} \in \Obj(\bSet)$} \\
+			& \iff \text{$ \Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg) \in \Obj(\bSet)$ and $\Hom_{\prod\limits_{\al \in A} \MC_{\al}} \in \Obj(\bSet)$} \\
+			& \iff \text{$ \prod\limits_{\al \in A} \MC_{\al}$ is small}.
+		\end{align*}
+	\end{proof}
+	
+	\begin{defn}
+		Let $(\MC_{\al})_{\al \in A}$ be a collection of categories and $\al_0 \in A$. Set $\MC \defeq \prod\limits_{\al \in A} \MC_{\al}$. We define the \tbf{$\al_0$-th projection functor from $\MC$ onto $\MC_{\al_0}$}, denoted $\Prj^{\MC}_{\al_0}: \MC \rightarrow \MC_{\al_0}$, by 
+		\begin{itemize}
+			\item $\Prj^{\MC}_{\al_0}((X_{\al})_{\al \in A}) \defeq X_{\al_0}$
+			\item $\Prj^{\MC}_{\al_0}((f_{\al})_{\al \in A}) \defeq f_{\al_0}$.
+		\end{itemize}
+	\end{defn}
+	
+	\begin{note}\
+		\begin{itemize}
+			\item In other words, if $\al' \in A$ and we write $\Prj^{\MC}_{\al'} = ((\Prj^{\MC}_{\al'})_0, (\Prj^{\MC}_{\al'})_1)$, then 
+			\begin{itemize}
+				\item $(\Prj^{\MC}_{\al'})_0$ is the projection map of $\prod\limits_{\al \in A} \Obj(\MC_{\al})$ onto $\Obj(\MC_{\al'})$,
+				\item for each $X, Y \in \prod\limits_{\al \in A} \Obj(\MC_{\al})$, $(\Prj^{\MC}_{\al'})_1$ is the projection map of $\prod\limits_{\al \in A} \Hom_{C_{\al}}(X_{\al}, Y_{\al})$ onto $\Hom_{\MC_{\al'}}(X_{\al'}, Y_{\al'})$.
+			\end{itemize} 
+			\item When the the context is clear, we may write  $\Prj_{\al_0}$ in place of $\Prj^{\MC}_{\al_0}$.
+		\end{itemize}
+	\end{note}
+	
+	\begin{ex}
+		Let $(\MC_{\al})_{\al \in A}$ be a collection of categories and $\al_0 \in A$. Then for each $\al \in A$, $\Prj_{\al_0}: \prod\limits_{\al \in A} \rightarrow \MC_{\al_0}$ is a functor.
+	\end{ex}
+	
+	\begin{proof}
+		Set $\MC \defeq \prod\limits_{\al \in A} \MC_{\al} $. Let $\al_0 \in A$.
+		\begin{enumerate}
+			\item Let $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$. Then there exists $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Obj(\MC_{\al})$ and $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC_{\al}}(X_{\al}, Y_{\al})$ such that $X = (X_{\al})_{\al \in A}$, $Y = (Y_{\al})_{\al \in A}$ and $f = (f_{\al})_{\al \in A}$. Then 
+			\begin{align*}
+				\Prj_{\al_0}(f)
+				& = f_{\al_0} \\
+				& \in \Hom_{\MC_{\al_0}}(X_{\al_0}, Y_{\al_0}) \\
+				& = \Hom_{\MC_{\al_0}}(\Prj_{\al_0}(X), \Prj_{\al_0}(Y)).
+			\end{align*}
+			Since $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$ are arbitrary, we have that for each $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$, $\Prj_{\al_0}(f) \in \Hom_{\MC_{\al_0}}(\Prj_{\al_0}(X), \Prj_{\al_0}(Y))$.
+			\item Let $X,Y, Z \in \Obj(\MC)$, $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$. Then there exists $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A}, (Z_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Obj(\MC_{\al})$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC_{\al}}(X_{\al}, Y_{\al})$ and $(g_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC_{\al}}(Y_{\al}, Z_{\al})$ such that $X = (X_{\al})_{\al \in A}$, $Y = (Y_{\al})_{\al \in A}$, $f = (f_{\al})_{\al \in A}$ and $g = (g_{\al})_{\al \in A}$. Then 
+			\begin{align*}
+				\Prj_{\al_0}(g \circ_{\MC} f)
+				& = \Prj_{\al_0}((g_{\al} \circ_{\MC_{\al}} f_{\al})_{\al \in A}) \\
+				& = g_{\al_0} \circ_{\MC_{\al_0}} f_{\al_0} \\
+				& = \Prj_{\al_0}(g) \circ_{\MC_{\al_0}} \Prj_{\al_0}(f). \\
+			\end{align*}
+			Since $X,Y, Z \in \Obj(\MC)$, $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$ are arbitrary, we have that for each $X,Y, Z \in \Obj(\MC)$, $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$, $\Prj_{\al_0}(g \circ_{\MC} f) = \Prj_{\al_0}(g) \circ_{\MC_{\al_0}} \Prj_{\al_0}(f)$.
+			\item Let $X \in \Obj(\MC)$. Then there exists $(X_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Obj(\MC_{\al})$ such that $X = (X_{\al})_{\al \in A}$. Then 
+			\begin{align*}
+				\Prj_{\al_0}(\id^{\MC}_X)
+				& = \Prj_{\al_0}((\id^{\MC_{\al}}_{X_{\al}})_{\al \in A}) \\
+				& = \id^{\MC_{\al_0}}_{X_{\al_0}} \\
+				& = \id^{\MC_{\al_0}}_{\Prj_{\al_0}(X)}. 
+			\end{align*}
+			Since $X \in \Obj(\MC)$ is arbitrary, we have that for each $X \in \Obj(\MC)$, $\Prj_{\al_0}(\id^{\MC}_X) = \id^{\MC_{\al_0}}_{\Prj_{\al_0}(X)}$.
+		\end{enumerate}
+		Thus $\Prj_{\al_0}:\MC \rightarrow \MC_{\al_0}$ is a functor.
+	\end{proof}
+	
+	\begin{ex}
+		Let $\MC$ be a category and $(\MD_{\al})_{\al \in A}$ a collection of categories. Set $\MD \defeq \prod\limits_{\al \in A} \MD_{\al}$. Let $F, G:\MC\rightarrow \MD$. Then $F = G$ iff for each $\al \in A$, $\Prj^{\MD}_{\al} \circ F = \Prj^{\MD}_{\al} \circ G$.
+	\end{ex}
+	
+	\begin{proof}\
+		\begin{itemize}
+			\item $(\implies)$: \\
+			Clearly, if $F = G$, then for each $\al \in A$, $\Prj^{\MD}_{\al} \circ F = \Prj^{\MD}_{\al} \circ G$.
+			\item $(\impliedby)$: \\
+			Conversely, suppose that for each $\al \in A$, $\Prj^{\MD}_{\al} \circ F = \Prj^{\MD}_{\al} \circ G$. 
+			\begin{itemize}
+				\item Let $X \in \Obj(\MC)$. Then for each $\al \in A$,
+				\begin{align*}
+					(F(X))_{\al}
+					& = \Prj^{\MD}_{\al}(F(X)) \\
+					& = \Prj^{\MD}_{\al} \circ F(X) \\
+					& = \Prj^{\MD}_{\al} \circ G(X) \\
+					& = \Prj^{\MD}_{\al}(G(X)) \\
+					& = (G(X))_{\al}.
+				\end{align*}
+				Hence $F(X) = G(X)$. Since $X \in \Obj(X)$ is arbitrary, we have that for each $X \in \Obj(\MC)$, $F(X) = G(X)$. 
+				\item Let $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$. Then for each $\al \in A$,
+				\begin{align*}
+					(F(f))_{\al}
+					& = \Prj^{\MD}_{\al}(F(f)) \\
+					& = \Prj^{\MD}_{\al} \circ F(f) \\
+					& = \Prj^{\MD}_{\al} \circ G(f) \\
+					& = \Prj^{\MD}_{\al}(G(f)) \\
+					& = (G(f))_{\al}.
+				\end{align*}
+				Hence $F(f) = G(f)$. Since $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$ are arbitrary, we have that for each $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$, $F(f) = G(f)$. 
+			\end{itemize}
+			Thus $F = G$.
+		\end{itemize}
+	\end{proof}
+	
+	\begin{defn}
+		Let $\MC$ be a category, $(\MD_{\al})_{\al \in A}$ be a collection of categories and for each $\al \in A$, $F_{\al}: \MC \rightarrow \MD_{\al}$. We define the \tbf{tuple functor of $(F_{\al})_{\al \in A}$}, denoted $\l F_{\al} \r_{\al \in A}: \MC \rightarrow \prod\limits_{\al \in A} \MD_{\al}$, by 
+		\begin{itemize}
+			\item $\l F_{\al} \r_{\al \in A}(X) \defeq (F_{\al}(X))_{\al \in A}$,
+			\item $\l F_{\al} \r_{\al \in A}(f) \defeq (F_{\al}(f))_{\al \in A}$.
+		\end{itemize}
+	\end{defn}
+	
+	\begin{ex}
+		Let $\MC$ be a category, $(\MD_{\al})_{\al \in A}$ be a collection of categories and for each $\al \in A$, $F_{\al}: \MC \rightarrow \MD_{\al}$. Then $\l F_{\al} \r_{\al \in A}: \MC \rightarrow \prod\limits_{\al \in A} \MD_{\al}$ is a functor.
+	\end{ex}
+	
+	\begin{proof}
+		Set $\MD \defeq \prod\limits_{\al \in A} \MD_{\al}$.
+		\begin{enumerate}
+			\item For each $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$, 
+			\begin{align*}
+				\l F_{\al} \r_{\al \in A}(f)
+				& = (F_{\al}(f))_{\al \in A} \\
+				& \in \prod\limits_{\al \in A} \Hom_{\MD_{\al}}(F_{\al}(X), F_{\al}(Y)) \\
+				& = \Hom_{\MD}((F_{\al}(X))_{\al \in A}, (F_{\al}(Y))_{\al \in A}) \\
+				& = \Hom_{\MD}(\l F_{\al} \r_{\al \in A}(X), \l F_{\al} \r_{\al \in A}(Y)).
+			\end{align*}
+			\item 
+			For each $X,Y,Z \in \Obj(\MC)$, $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$, 
+			\begin{align*}
+				\l F_{\al} \r_{\al \in A}(g \circ_{\MC} f) \\
+				& = (F_{\al}(g \circ_{\MC} f))_{\al \in A} \\
+				& = (F_{\al}(g) \circ_{\MD_{\al}} F_{\al}(f))_{\al \in A} \\
+				& = (F_{\al}(g))_{\al \in A} \circ_{\MD} (F_{\al}(f))_{\al \in A} \\
+				& = \l F_{\al} \r_{\al \in A}(g) \circ_{\MD} \l F_{\al} \r_{\al \in A}(f).
+			\end{align*}
+			\item For each $X \in \Obj(\MC)$, 
+			\begin{align*}
+				\l F_{\al} \r_{\al \in A}(\id^{\MC}_X) 
+				& = (F_{\al}(\id^{\MC}_X))_{\al \in A} \\
+				& = (\id^{\MD_{\al}}_{F_{\al}(X)})_{\al \in A} \\
+				& = \id^{\MD}_{(F_{\al}(X))_{\al \in A}}.
+			\end{align*}
+		\end{enumerate}
+	\end{proof}
+	
+	\begin{ex}
+		Let $\MC$ be a category, $(\MD_{\al})_{\al \in A}$ be a collection of categories and for each $\al \in A$, $F_{\al}: \MC \rightarrow \MD_{\al}$. Set $\MD \defeq \prod\limits_{\al \in A} \MD_{\al}$. Then for each $\al_0 \in A$, $\Prj^{\MD}_{\al_0} \circ \l F_{\al} \r_{\al \in A} = F_{\al_0}$.
+	\end{ex}
+	
+	\begin{proof}
+		Let $\al_0 \in A$. Then 
+		\begin{itemize}
+			\item for each $X \in \Obj(\MC)$,
+			\begin{align*}
+				\Prj^{\MD}_{\al_0} \circ \l F_{\al} \r_{\al \in A}(X) 
+				& = \Prj^{\MD}_{\al_0}(\l F_{\al} \r_{\al \in A}(X)) \\
+				& = \Prj^{\MD}_{\al_0}((F_{\al}(X))_{\al \in A}) \\
+				& = F_{\al_0}(X),
+			\end{align*}
+			\item for each $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$, 
+			\begin{align*}
+				\Prj^{\MD}_{\al_0} \circ \l F_{\al} \r_{\al \in A}(f) 
+				& = \Prj^{\MD}_{\al_0}(\l F_{\al} \r_{\al \in A}(f)) \\
+				& = \Prj^{\MD}_{\al_0}((F_{\al}(f))_{\al \in A}) \\
+				& = F_{\al_0}(f).
+			\end{align*}
+		\end{itemize}
+		Thus $\Prj^{\MD}_{\al_0} \circ \l F_{\al} \r_{\al \in A} = F_{\al_0}$. Since $\al_0 \in A$ is arbitrary, we have that for each $\al_0 \in A$, $\Prj^{\MD}_{\al_0} \circ \l F_{\al} \r_{\al \in A} = F_{\al_0}$.
+	\end{proof}
+	
+	\begin{defn}
+		Let $(\MD_{\al})_{\al \in A}$ and $(\MD_{\al})_{\al \in A}$ be a collection of categories and for each $\al \in A$, $F_{\al}: \MC_{\al} \rightarrow \MD_{\al}$. We define the \tbf{product functor of $(F_{\al})_{\al \in A}$}, denoted $\prod\limits_{\al \in A} F_{\al} : \prod\limits_{\al \in A} \MC_{\al} \rightarrow \prod\limits_{\al \in A} \MD_{\al}$, by 
+		\begin{itemize}
+			\item $\bigg[ \prod\limits_{\al \in A}F_{\al} \bigg]((X_{\al})_{\al \in A}) \defeq (F_{\al}(X_{\al}))_{\al \in A}$,
+			\item $\bigg[ \prod\limits_{\al \in A}F_{\al} \bigg]((f_{\al})_{\al \in A}) \defeq (F_{\al}(f_{\al}))_{\al \in A}$.
+		\end{itemize}
+	\end{defn}
+	
+	\begin{ex}
+		Let $(\MD_{\al})_{\al \in A}$ and $(\MD_{\al})_{\al \in A}$ be a collection of categories and for each $\al \in A$, $F_{\al}: \MC_{\al} \rightarrow \MD_{\al}$. Then $\prod\limits_{\al \in A} F_{\al} : \prod\limits_{\al \in A} \MC_{\al} \rightarrow \prod\limits_{\al \in A} \MD_{\al}$ is a functor.
+	\end{ex}
+	
+	\begin{proof}
+		Set $\MC \defeq \prod\limits_{\al \in A} \MC_{\al}$, $\MD \defeq \prod\limits_{\al \in A} \MD_{\al}$ and $F \defeq \prod\limits_{\al \in A} F_{\al}$.
+		\begin{enumerate}
+			\item Let $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$. Then there exists $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Obj(\MC_{\al})$ and $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC_{\al}}(X_{\al}, Y_{\al})$ such that $X = (X_{\al})_{\al \in A}$, $Y = (Y_{\al})_{\al \in A}$ and $f = (f_{\al})_{\al \in A}$. Then 
+			\begin{align*}
+				F(f)
+				& = (F_{\al}(f_{\al}))_{\al \in A} \\
+				& \in \prod\limits_{\al \in A} \Hom_{\MD_{\al}}(F_{\al}(X_{\al}), F_{\al}(Y_{\al})) \\
+				& = \Hom_{\MD}((F_{\al}(X_{\al}))_{\al \in A}, (F_{\al}(Y_{\al}))_{\al \in A}) \\
+				& = \Hom_{\MD} (F(X), F(Y))
+			\end{align*}
+			Since $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$ are arbitrary, we have that for each $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$, $F(f) \in \Hom_{\MD}(F(X), F(Y))$.
+			\item Let $X,Y, Z \in \Obj(\MC)$, $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$. Then there exists $(X_{\al})_{\al \in A}, (Y_{\al})_{\al \in A}, (Z_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Obj(\MC_{\al})$, $(f_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC_{\al}}(X_{\al}, Y_{\al})$ and $(g_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC_{\al}}(Y_{\al}, Z_{\al})$ such that $X = (X_{\al})_{\al \in A}$, $Y = (Y_{\al})_{\al \in A}$, $f = (f_{\al})_{\al \in A}$ and $g = (g_{\al})_{\al \in A}$. Then 
+			\begin{align*}
+				F(g \circ_{\MC} f)
+				& = F((g_{\al} \circ_{\MC_{\al}} f_{\al})_{\al \in A}) \\
+				& = (F_{\al}(g_{\al} \circ_{\MC_{\al}} f_{\al}))_{\al \in A} \\
+				& = (F_{\al}(g_{\al}) \circ_{\MD_{\al}} F_{\al}(f_{\al}))_{\al \in A} \\
+				& = (F_{\al}(g_{\al}))_{\al \in A} \circ_{\MD} (F_{\al}(f_{\al}))_{\al \in A} \\
+				& = F(g) \circ_{\MD} F(g).
+			\end{align*}
+			Since $X,Y, Z \in \Obj(\MC)$, $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$ are arbitrary, we have that for each $X,Y, Z \in \Obj(\MC)$, $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$, $F(g \circ_{\MC} f) = F(g) \circ_{\MD} F(g)$.
+			\item Let $X \in \Obj(\MC)$. Then there exists $(X_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Obj(\MC_{\al})$ such that $X = (X_{\al})_{\al \in A}$. Then 
+			\begin{align*}
+				F(\id^{\MC}_X)
+				& = F((\id^{\MC_{\al}}_{X_{\al}})_{\al \in A}) \\
+				& = (F_{\al}(\id^{\MC_{\al}}_{X_{\al}}))_{\al \in A} \\
+				& = ((\id^{\MD_{\al}}_{F_{\al}(X_{\al})})_{\al \in A}) \\
+				& = \id^{\MD}_{F(X)}.
+			\end{align*}
+			Since $X \in \Obj(\MC)$ is arbitrary, we have that for each $X \in \Obj(\MC)$, $F(\id^{\MC}_X) = \id^{\MD}_{F(X)}$.
+		\end{enumerate}
+		Thus $\prod\limits_{\al \in A} F_{\al} : \prod\limits_{\al \in A} \MC_{\al} \rightarrow \prod\limits_{\al \in A} \MD_{\al}$ is a functor.
+	\end{proof}
+	
+	\begin{ex} \tcr{small}
+		Let $(\MC_{\al})_{\al \in A}$ be a collection of categories. Then $(\prod\limits_{\al \in A} \MC_{\al}, (\Prj_{\al})_{\al \in A}) \in \Prod_{\bCat}((\MC_{\al})_{\al \in A})$.
+	\end{ex}
+	
+	\begin{proof}
+		Set $\MC \defeq \prod\limits_{\al \in A} \MC_{\al}$. Let $\MD \in \Obj(\bCat)$ and $(P_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\bCat}(\MD, \MC_{\al})$.  
+		\begin{itemize}
+			\item \tbf{Existence:} \\
+			Define $\Phi \in \Hom_{\bCat}(\MD, \MC)$ by $\Phi \defeq \l P_{\al} \r_{\al \in A}$. \tcr{ref prev ex} then implies that for each $\al_0 \in A$, 
+			\begin{align*}
+				\Prj_{\al_0} \circ_{\bCat} \Phi 
+				& = \Prj_{\al_0} \circ_{\bCat} \l P_{\al} \r_{\al \in A} \\
+				& = P_{\al_0}.
+			\end{align*}
+			\item \tbf{Uniqueness:} \\
+			Let $\Phi' \in \Hom_{\bCat}(\MD, \MC)$. Suppose that for each $\al \in A$, $\Prj_{\al} \circ_{\bCat} \Phi' = P_{\al}$. Then for each $\al \in A$, 
+			\begin{align*}
+				\Prj_{\al} \circ_{\bCat} \Phi' 
+				& = P_{\al} \\
+				& = \Prj_{\al} \circ_{\bCat} \Phi.
+			\end{align*}
+			\tcr{ref prev ex} then implies that $\Phi' = \Phi$. Since $\Phi' \in \Hom_{\bCat}(\MD, \MC)$ such that for each $\al \in A$, $\Prj_{\al} \circ_{\bCat} \Phi' = P_{\al}$ is arbitrary, we have that for each $\Phi' \in \Hom_{\bCat}(\MD, \MC)$, if for each $\al \in A$, $\Prj_{\al} \circ_{\bCat} \Phi' = P_{\al}$, then $\Phi' = \Phi$.
+		\end{itemize}
+		Thus there exists a unique $\Phi \in \Hom_{\bCat}(\MD, \MC)$ such that for each $\al \in A$, $\Prj_{\al} \circ_{\bCat} \Phi = P_{\al}$. Since $\MD \in \Obj(\bCat)$ and $(P_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\bCat}(\MD, \MC_{\al})$ are arbitrary, we have that for each $\MD \in \Obj(\bCat)$ and $(P_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\bCat}(\MD, \MC_{\al})$, there exists a unique $\Phi \in \Hom_{\bCat}(\MD, \MC)$ such that for each $\al \in A$, $\Prj_{\al} \circ_{\bCat} \Phi = P_{\al}$, i.e. the following diagram commutes: 
+		\[ 
+		\begin{tikzcd}[baseline= 7]
+			\MD  \arrow[d, "\Phi"', dashed]  \arrow[ddr, "P_{\al}"', bend left=30, swap]    &  \\
+			\MC \arrow[dr, "\Prj_{\al}"']                        & \\
+			& \MC_{\al}   
+		\end{tikzcd}
+		\] 
+		Hence $(\prod\limits_{\al \in A} \MC_{\al}, (\Prj_{\al})_{\al \in A}) \in \Prod_{\bCat}((\MC_{\al})_{\al \in A})$.
+	\end{proof}
+	
+	\begin{ex}
+		Let $\MC \in \Obj(\bCat)$, $(\MD_{\al})_{\al \in A} \in \Obj(\bCat)^A$ and $(F_{\al}) \in \prod\limits_{\al \in A} \Hom_{\bCat}(\MC, \MD_{\al})$. Then $\l F_{\al} \r_{\al \in A}^{\bCat} = \l F_{\al} \r_{\al \in A}$.
+	\end{ex}
+	
+	\begin{proof}
+		Set $\MD \defeq \prod\limits_{\al \in A} \MD_{\al}$. \tcr{A prev ex} implies that for each $\al_0 \in A$, $\Prj^{\MD}_{\al_0} \circ_{\bCat} \l F_{\al} \r_{\al \in A} = F_{\al_0}$. Since $(\MD, (\Prj^{\MD}_{\al})_{\al \in A}) \in \Prod_{\bCat}((\MD_{\al})_{\al \in A})$, $\l F_{\al} \r_{\al \in A}$ is the unique $\Phi \in \Hom_{\bCat}(\MC, \MD)$ such that for each $\al \in A$, $\Prj^{\MD}_{\al} \circ_{\bCat} \Phi = F_{\al}$, i.e. the following diagram commutes:
 		\[
 		\begin{tikzcd}[baseline= 7]
-			g   \arrow[d, "\phi"', dashed]  \arrow[ddr, "p_{\al}"', bend left=30, swap]    &  \\
-			\prod\limits_{\al \in A} f_{\al} \arrow[dr, "\pi_{\al}"']                        & \\
-			& f_{\al}
+			\MC \arrow[d, "\Phi"', dashed]  \arrow[ddr, "F_{\al}"', bend left=30, swap]    &  \\
+			\MD \arrow[dr, "\Prj^{\MD}_{\al}"']                        & \\
+			& \MD_{\al}
 		\end{tikzcd}
 		\]
+		By \tcr{ref definition of tuple map in intro section on products}, $\l F_{\al} \r_{\al \in A}^{\bCat} = \l F_{\al} \r_{\al \in A}$.
+	\end{proof}
+	
+	\begin{ex}
+		Let $(\MC_{\al})_{\al \in A}, (\MD_{\al})_{\al \in A} \in \Obj(\bCat)^A$ and $(F_{\al}) \in \prod\limits_{\al \in A} \Hom_{\bCat}(\MC_{\al}, \MD_{\al})$. Then $\prod^{\bCat}\limits_{\al \in A} F_{\al} = \prod\limits_{\al \in A} F_{\al}$.
+	\end{ex}
+	
+	\begin{proof}
+		Set $\MC \defeq \prod\limits_{\al \in A} \MC_{\al}$ and $\MD \defeq \prod\limits_{\al \in A} \MD_{\al}$. Then 
+		\begin{itemize}
+			\item for each $X \in \Obj(\MC)$,
+			\begin{align*}
+				\Prj^{\MD}_{\al_0} \circ_{\bCat} \prod\limits_{\al \in A} F_{\al}(X)
+				& = \Prj^{\MD}_{\al_0} (\prod\limits_{\al \in A} F_{\al}(X)) \\
+				& = \Prj^{\MD}_{\al_0} ((F_{\al}(X_{\al}))_{\al \in A}) \\
+				& = F_{\al_0}(X_{\al_0}) \\
+				& = F_{\al_0}(\Prj^{\MD}_{\al_0}(X)) \\
+				& = F_{\al_0} \circ_{\bCat} \Prj^{\MD}_{\al_0}(X).
+			\end{align*}
+			\item for each $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$, 
+			\begin{align*}
+				\Prj^{\MD}_{\al_0} \circ_{\bCat} \prod\limits_{\al \in A} F_{\al}(f)
+				& = \Prj^{\MD}_{\al_0} (\prod\limits_{\al \in A} F_{\al}(f)) \\
+				& = \Prj^{\MD}_{\al_0} ((F_{\al}(f_{\al}))_{\al \in A}) \\
+				& = F_{\al_0}(f_{\al_0}) \\
+				& = F_{\al_0}(\Prj^{\MC}_{\al_0}(f)) \\
+				& = F_{\al_0} \circ_{\bCat} \Prj^{\MC}_{\al_0}(f).
+			\end{align*}
+		\end{itemize}
+		Thus $\Prj^{\MD}_{\al_0} \circ_{\bCat} \prod\limits_{\al \in A} F_{\al} = F_{\al_0} \circ_{\bCat} \Prj^{\MC}_{\al_0}$. Since $\al_0 \in A$ is arbitrary, we have that for each $\al_0 \in A$, $\Prj^{\MD}_{\al_0} \circ_{\bCat} \prod\limits_{\al \in A} F_{\al} = F_{\al_0} \circ_{\bCat} \Prj^{\MC}_{\al_0}$. Since $(\MC, (\Prj^{\MC}_{\al})_{\al \in A}) \in \Prod_{\bCat}((\MC_{\al})_{\al \in A})$ and $(\MD, (\Prj^{\MD}_{\al})_{\al \in A}) \in \Prod_{\bCat}((\MD_{\al})_{\al \in A})$, $\prod\limits_{\al \in A} F_{\al}$ is the unique $\Phi \in \Hom_{\bCat}(\MC, \MD)$ such that for each $\al \in A$, $\Prj^{\MD}_{\al} \circ_{\bCat} \Phi = F_{\al} \circ_{\bCat} \Prj^{\MC}_{\al}$, i.e. the following diagram commutes:
+		\[
+		\begin{tikzcd}[baseline= 7]
+			\MC \arrow[d, "\Phi"', dashed]  \arrow[ddr, "F_{\al} \circ_{\bCat} \Prj^{\MC}_{\al}"', bend left=30, swap]    &  \\
+			\MD \arrow[dr, "\Prj^{\MD}_{\al}"']                        & \\
+			& \MD_{\al}
+		\end{tikzcd}
+		\]
+		By \tcr{ref definition of product map in intro section on products}, $\prod\limits^{\bCat}_{\al \in A} F_{\al} = \prod\limits_{\al \in A} F_{\al}$.
+	\end{proof}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\begin{defn} \ld{def:basics:contructs:products:0002.2}
+		Let $(\MC)_{\al \in A}$ be a collection of categories. We define the \textbf{coproduct category of $(\MC)_{\al \in A}$}, denoted $\coprod\limits_{\al \in A} \MC_{\al}$, by 
+		\begin{itemize}
+			\item $\Obj \bigg(\coprod\limits_{\al \in A} \MC_{\al} \bigg) \defeq \coprod\limits_{\al \in A} \Obj(\MC_{\al})$
+			\item for each $(\al_X, X), (\al_Y, Y) \in \Obj \bigg(\coprod\limits_{\al \in A} \MC_{\al} \bigg)$, 
+			\[
+			\Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_X, X), (\al_Y, Y)) \defeq 
+			\begin{cases}
+				\{\al \} \times \Hom_{\MC_{\al}}(X, Y), & \al_X = \al_Y \\
+				\varnothing, & \al_X \neq \al_Y 
+			\end{cases}
+			\]
+			\item for each $\al \in A$, $X,Y,Z \in \Obj(\MC_{\al}) $, $f \in \Hom_{\MC_{\al}}(X, Y)$ and $g \in \Hom_{\MC_{\al}}(Y, Z)$, 
+			$$(\al, g) \circ_{\coprod\limits_{\al' \in A} \MC_{\al'}} (\al, f) \defeq  (\al, g \circ_{\MC_{\al}} f)$$
+		\end{itemize}
 	\end{defn}
+	
+	\begin{note}\
+		\begin{itemize}
+			\item For each $(\al_X, X), (\al_Y, Y) \in \Obj \bigg( \coprod\limits_{\al \in A} \MC_{\al} \bigg)$ and $(\al_f, f) \in \Hom_{ \coprod\limits_{\al \in A} \MC_{\al}}$, we have that
+			\begin{align*}
+				(\al_f, f) \in \Hom_{ \coprod\limits_{\al \in A} \MC_{\al}}((\al_X, X), (\al_Y, Y))
+				& \implies \Hom_{ \coprod\limits_{\al \in A} \MC_{\al} }((\al_X, X), (\al_Y, Y)) \neq \varnothing \\
+				& \implies \al_X = \al_Y = \al_f.
+			\end{align*}
+			\item By definition, $\Hom_{\coprod\limits_{\al \in A} \MC_{\al}}  = \coprod\limits_{\al \in A} \Hom_{\MC_{\al}}$.
+		\end{itemize}
+	\end{note}
+	
+	\begin{ex} \lex{ex:basics:contructs:products:0002.3}
+		Let $(\MC)_{\al \in A}$ be a collection of categories. Then $\coprod\limits_{\al \in A} \MC_{\al}$ is a category. 
+	\end{ex}
+	
+	\begin{proof}\
+		\begin{itemize}
+			\item \textbf{well-definedness of composition: } \\ 
+			Let $(\al_1, X_1), (\al_2, X_2), (\al_3, X_3) \in \Obj \bigg( \coprod\limits_{\al \in A} \MC_{\al} \bigg)$, $(\al_{12}, f_{12}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_1, X_1), (\al_2, X_2))$ and $(\al_{23}, f_{23}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_2, X_2), (\al_3, X_3))$. Then $\al_1 = \al_2 = \al_3 = \al_{12} = \al_{23}$. Set $\al_0 \defeq \al_1$. Since $f_{12} \in \Hom_{\MC_{\al_0}}(X_1, X_2)$ and $f_{23} \in \Hom_{\MC_{\al_0}}(X_2, X_3)$, we have that $f_{23} \circ_{\MC_{\al_0}} f_{12} \in \Hom_{\MC_{\al_0}}(X_1, X_3)$ and
+			\begin{align*}
+				(\al_{23}, f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_{12}, f_{12})
+				& = (\al_0, f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{12}) \\
+				& = (\al_0, f_{23} \circ_{\MC_{\al_0}} f_{12}) \\
+				& \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_0, X_1), (\al_0, X_3)) \\
+				& = \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_1, X_1), (\al_3, X_3)).
+			\end{align*}  
+			Thus, composition is well defined. \\
+			\item \textbf{associativity of composition:} \\
+			Let $(\al_1, X_1), (\al_2, X_2), (\al_3, X_3), (\al_4, X_4) \in \Obj \bigg( \coprod\limits_{\al \in A} \MC_{\al} \bigg)$, $(\al_{12}, f_{12}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_1, X_1), (\al_2, X_2))$, $(\al_{23}, f_{23}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_2, X_2), (\al_3, X_3))$ and $(\al_{34}, f_{34}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_3, X_3), (\al_4, X_4))$. Then $\al_1 = \al_2 = \al_3 = \al_4 = \al_{12} = \al_{23} = \al_{34}$. Set $\al_0 \defeq \al_1$. Since $f_{12} \in \Hom_{\MC_{\al_0}}(X_1, X_2)$, $f_{23} \in \Hom_{\MC_{\al_0}}(X_2, X_3)$ and $f_{34} \in \Hom_{\MC_{\al_0}}(X_3, X_4)$, we have that 
+			\begin{align*}
+				(\al_{34}, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} [(\al_{23}, f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_{12}, f_{12})]
+				& = (\al_0, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} [(\al_0, f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{12})] \\
+				& = (\al_0, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{23} \circ_{\MC_{\al_0}} f_{12}) \\
+				& = (\al_0, f_{34} \circ_{\MC_{\al_0}} [f_{23} \circ_{\MC_{\al_0}} f_{12}]) \\
+				& = (\al_0, [f_{34} \circ_{\MC_{\al_0}} f_{23}] \circ_{\MC_{\al_0}} f_{12}) \\
+				& = (\al_0, f_{34} \circ_{\MC_{\al_0}} f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{12}) \\
+				& = [(\al_0, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{23})] \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{12}) \\
+				& = [(\al_{34}, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_{23}, f_{23})] \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_{21}, f_{12}).
+			\end{align*}  
+			Thus composition is associative. \\
+			\item \textbf{existence of identities: } \\
+			Let $(\al_X, X) \in \Obj \bigg(\coprod\limits_{\al \in A} \MC_{\al} \bigg)$, $(\al_f, f), (\al_g, g) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}$. Suppose that $\dom_{\coprod\limits_{\al \in A} \MC_{\al}}(\al_f, f) = (\al_X, X)$ and $\cod_{\coprod\limits_{\al \in A} \MC_{\al}}(\al_g, g) = (\al_X, X)$. Then $\al_X = \al_f = \al_g$, $f,g \in \Hom_{\MC_{\al_X}}$, $\dom_{\MC_{\al_X}}(f) = X$ and $\cod_{\MC_{\al_X}} (g) = X$. Hence
+			\begin{align*}
+				(\al_f, f) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_X, \id_X^{\MC_{\al_X}}) 
+				& = (\al_X, f) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_X, \id_X^{\MC_{\al_X}}) \\
+				& = (\al_X, f \circ_{\MC_{\al_X}} \id_X^{\MC_{\al_X}}) \\
+				& = (\al_X, f) \\
+				& = (\al_f, f)
+			\end{align*}
+			and
+			\begin{align*}
+				(\al_X, \id_X^{\MC_{\al_X}}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_g, g)
+				& = (\al_X, \id_X^{\MC_{\al_X}}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_X, g) \\
+				& = (\al_X , \id_X^{\MC_{\al_X}} \circ_{\MC_{\al_X}} g) \\
+				& = (\al_X, g) \\
+				& = (\al_g, g).
+			\end{align*}
+			Therefore $\id_{(\al_X, X)}^{\coprod\limits_{\al \in A} \MC_{\al}} = (\al_X, \id_X^{\MC_{\al_X}})$.
+		\end{itemize}
+	\end{proof}
+	
+	\begin{ex} \lex{ex:basics:contructs:products:0002.4}
+		Let $(\MC_{\al})_{\al \in A}$ be a collection of categories. Then for each $\al \in A$, $\MC_{\al}$ is small iff $\coprod\limits_{\al \in A} \MC_{\al}$ is small.
+	\end{ex}
+	
+	\begin{proof}
+		We have that 
+		\begin{align*}
+			\text{for each $\al \in A$, $\MC_{\al}$ is small}
+			& \iff \text{for each $\al \in A$, $\Obj(\MC_{\al}) \in \Obj(\Set)$ and $\Hom_{\MC_{\al}} \in \Obj(\Set)$} \\
+			& \iff \text{$ \coprod\limits_{\al \in A} \Obj(\MC_{\al}) \in \Obj(\bSet)$ and $\coprod\limits_{\al \in A} \Hom_{\MC} \in \Obj(\bSet)$} \\
+			& \iff \text{$ \Obj \bigg(\coprod\limits_{\al \in A} \MC_{\al} \bigg) \in \Obj(\bSet)$ and $\Hom_{\coprod\limits_{\al \in A} \MC_{\al}} \in \Obj(\bSet)$} \\
+			& \iff \text{$ \coprod\limits_{\al \in A} \MC_{\al}$ is small}.
+		\end{align*}
+	\end{proof}
+	
+	\begin{ex}
+		\tcr{given functors $F_{\al}$, define coptuple functor and coproduct functor and show that these are the coprod map and cotuple map in $\bCat$}
+	\end{ex}
+	
+	\begin{proof}
+		\tcr{FINISH!!!}
+	\end{proof}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\section{Categories with Products}
 	
 	\begin{defn}
 		Let $\MC$ be a category. Then $\MC$ is said to
 		\begin{itemize}
-			\item \tbf{have all products} if for each $A \in \Obj(\bSet)$ and $(X_{\al})_{\al \in A} \in \Obj(\MC)^A$, $\Prod_{\MC}((A_{\al})_{\al \in A}) \neq \varnothing$,
-			\item \tbf{have all coproducts} if for each $A \in \Obj(\bSet)$ and $(X_{\al})_{\al \in A} \in \Obj(\MC)^A$, $\Prod_{\MC}((A_{\al})_{\al \in A}) \neq \varnothing$,
-			\item \tbf{have all finite products} if for each $A, B \in \Obj(\MC)$, $\Prod_{\MC}(A,B) \neq \varnothing$,
-			\item \tbf{have all finite coproducts} if for each $A, B \in \Obj(\MC)$, $\Coprod_{\MC}(A,B) \neq \varnothing$,
+			\item \tbf{have products} if for each $A \in \Obj(\bSet)$ and $(X_{\al})_{\al \in A} \in \Obj(\MC)^A$, $\Prod_{\MC}((A_{\al})_{\al \in A}) \neq \varnothing$,
+			\item \tbf{have coproducts} if for each $A \in \Obj(\bSet)$ and $(X_{\al})_{\al \in A} \in \Obj(\MC)^A$, $\Prod_{\MC}((A_{\al})_{\al \in A}) \neq \varnothing$,
+			\item \tbf{have finite products} if for each $A, B \in \Obj(\MC)$, $\Prod_{\MC}(A,B) \neq \varnothing$,
+			\item \tbf{have finite coproducts} if for each $A, B \in \Obj(\MC)$, $\Coprod_{\MC}(A,B) \neq \varnothing$,
 		\end{itemize}
 	\end{defn}
 	
-	
-	
-	
-	
+	\begin{definition}
+		Let $\MC$ be a category. Suppose that 
+	\end{definition}
 	
 	
 	
@@ -3998,7 +4599,9 @@
 	
 	
 	\newpage
-	\section{Equalizers and Coequalizers}
+	\chapter{Equalizers and Coequalizers}
+	
+	\section{Introduction}
 	
 	\tcr{need to redo diagrams either with parallel arrows and describe some precise way to define them so that 'commuting' makes sense, or use commutative squares}
 	
@@ -4011,18 +4614,18 @@
 				\begin{enumerate}
 					\item $g \circ_{\MC} f = h \circ_{\MC} f$, i.e. the following diagram commutes:
 					\[ 
-					\begin{tikzcd}[baseline= 7]
-						&                                   & B \\
-						C \arrow[r, "f"]  & A \arrow[ur, "g"] \arrow[dr, "h"'] &   \\
-						&                                   & B \\
+					\begin{tikzcd}[baseline= -2]
+						C \arrow[r, "f"] \arrow[d, "f"'] & A \arrow[d, "g"] \\
+						A \arrow[r, "h"']                & B  
 					\end{tikzcd}
 					\]
 					\item for each $C' \in \Obj(\MC)$ and $f' \in \Hom_{\MC}(C', A)$, if $g \circ_{\MC} f' = h \circ_{\MC} f'$, then there exists a unique $\phi \in \Hom_{\MC}(C', C)$ such that $f \circ_{\MC} \phi = f'$, i.e. the following diagram commutes:
 					\[ 
-					\begin{tikzcd}[baseline= 7]
-						C' \arrow[dr, "f'"] \arrow[dd, "\phi"', dashed]&     & B \\
-						& A \arrow[ur, "g"] \arrow[dr, "h"'] &   \\
-						C \arrow[ur, "f"'] &                                  & B \\
+					\begin{tikzcd}
+						C'  \arrow[dr, "\phi", dashed] \arrow[bend left=60]{drr}{f'} \arrow[bend right=60, swap]{ddr}{f'} 
+											& 								   & \\
+						                    & C \arrow[r, "f"] \arrow[d, "f"'] & A \arrow[d, "g"] \\
+						                    & A \arrow[r, "h"']                & B  
 					\end{tikzcd}
 					\]
 				\end{enumerate} 
@@ -4030,18 +4633,17 @@
 				\begin{enumerate}
 					\item $f \circ_{\MC} g = f \circ_{\MC} h$, i.e. the following diagram commutes:
 					\[ 
-					\begin{tikzcd}[baseline= 7]
-						A \arrow[dr, "g"]  &                   &  \\
-						& B \arrow[r, "f"]  & C  \\
-						A \arrow[ur, "h"']  &                   & \\
+					\begin{tikzcd}
+						A \arrow[r, "g"] \arrow[d, "h"'] & B \arrow[d, "f"] \\
+						B \arrow[r, "f"']                & C  
 					\end{tikzcd}
 					\]
 					\item for each $C' \in \Obj(\MC)$ and $f' \in \Hom_{\MC}(B, C')$, if $ f' \circ_{\MC} g = f' \circ_{\MC} h$, then there exists a unique $\phi \in \Hom_{\MC}(C, C')$ such that $\phi \circ_{\MC} f = f'$, i.e. the following diagram commutes:
 					\[ 
-					\begin{tikzcd}[baseline= 7]
-						A \arrow[dr, "g"]  &                   & C \arrow[dd, "\phi", dashed]\\
-						& B \arrow[ur, "f"]  \arrow[dr, "f'"'] &   \\
-						A \arrow[ur, "h"']  &                  & C' \\
+					\begin{tikzcd}
+						A \arrow[r, "g"] \arrow[d, "h"']                       & B \arrow[d, "f"] \arrow[bend left=60]{ddr}{f'} & \\
+						B \arrow[r, "f"'] \arrow[bend right=60, swap]{drr}{f'} & C \arrow[dr, "\phi", dashed] & \\
+						                                					   &                  			  & C'
 					\end{tikzcd}
 					\]
 				\end{enumerate} 
@@ -4132,6 +4734,66 @@
 		\tcr{FINISH!!!}
 	\end{proof}
 	
+	\begin{ex}
+		Let $A,B \in \Obj(\bSet)$ and $f,g \in \Hom_{\bSet}(A,B)$. Then $(\Eqzr(f,g), \iota_{\Eqzr(f,g)}) \in \Eqzr_{\bSet}(f,g)$.
+	\end{ex}
+	
+	\begin{proof}\
+		Define $E \in \Obj(\bSet)$ by $E \defeq \Eqzr(f,g)$.
+		\begin{enumerate}
+			\item By definition, $E = \{x \in A: f(x) = g(x)\}$. Therefore for each $x \in E$,
+			\begin{align*}
+				f \circ_{\bSet} \iota_E(x)
+				& = f(\iota_E(x)) \\
+				& = f(x) \\
+				& = g(x) \\
+				& = g(\iota_E(x)) \\
+				& = g \circ_{\bSet} \iota_E (x).
+			\end{align*}
+			Thus $f \circ_{\bSet} \iota_E = g \circ_{\bSet} \iota_E$. 
+			\item Let $E' \in \Obj(\bSet)$ and $e' \in \Hom_{\bSet}(E',A)$. Suppose that $f \circ_{\bSet} e' = g \circ_{\bSet} e'$. Let $x \in E'$. Define $a \in A$ by $a \defeq e'(x)$. Then 
+			\begin{align*}
+				f(a)
+				& = f(e'(x)) \\
+				& = f \circ_{\bSet} e'(x) \\
+				& = f \circ_{\bSet} e'(x) \\
+				& = g(e'(x)) \\
+				& = g(a).
+			\end{align*}
+			Thus $a \in \Eqzr(f,g)$. Therefore
+			\begin{align*}
+				e'(x)
+				& = a \\
+				& \in \Eqzr(f,g) \\
+				& = E.
+			\end{align*}
+			Since $x \in E'$ is arbitrary, we have that for each $x \in E'$, $e'(x) \in E$.
+			Define $\phi \in \Hom_{\bSet}(E', E)$ by $\phi(x) \defeq e'(x)$. 
+			\begin{itemize}
+				\item For each $x \in E'$,
+				\begin{align*}
+					\iota_E \circ_{\bSet} \phi(x) 
+					& = \iota_E(\phi(x)) \\
+					& = \iota_E (e'(x)) \\
+					& = e'(x).
+				\end{align*}
+				Thus $\iota_E \circ_{\bSet} \phi = e'$.
+				\item Let $\phi' \in \Hom_{\bSet}(E', E)$. Suppose that $\iota_E \circ_{\bSet} \phi' = e'$. Then for each $x \in E'$,
+				\begin{align*}
+					\phi'(x)
+					& = \iota_E (\phi'(x)) \\
+					& = \iota_E \circ_{\bSet} \phi'(x) \\
+					& = e'(x) \\
+					& = \iota_E \circ_{\bSet} \phi(x) \\
+					& = \iota_E (\phi(x)) \\
+					& = \phi(x).
+				\end{align*}
+				Hence $\phi' = \phi$. Since $\phi' \in \Hom_{\bSet}(E', E)$ with $\iota_E \circ_{\bSet} \phi' = e'$ is arbitrary, we have that for each $\phi' \in \Hom_{\bSet}(E', E)$, $\iota_E \circ_{\bSet} \phi' = e'$ implies that $\phi' = \phi$.
+			\end{itemize} 
+			Thus there exists a unique $\phi \in \Hom_{\bSet}(E', E)$ such that $\iota_E \circ_{\bSet} \phi = e'$. Since $E' \in \Obj(\bSet)$ and $e' \in \Hom_{\bSet}(E',A)$ with $f \circ_{\bSet} e' = g \circ_{\bSet} e'$ are arbitrary, we have that for each $E' \in \Obj(\bSet)$ and $e' \in \Hom_{\bSet}(E',A)$, $f \circ_{\bSet} e' = g \circ_{\bSet} e'$ implies that there exists a unique $\phi \in \Hom_{\bSet}(E', E)$ such that $\iota_E \circ_{\bSet} \phi = e'$. 
+		\end{enumerate}
+		Thus $(E, \iota_E) \in \Eqzr_{\bSet}(f,g)$.  \tcr{draw some diagrams}
+	\end{proof}
 	
 	
 	
@@ -4179,8 +4841,9 @@
 	
 	
 	\newpage
-	\section{Pullbacks and Pushouts}
+	\chapter{Pullbacks and Pushouts}
 	
+	\section{Introduction}
 	
 	
 	
@@ -4229,7 +4892,9 @@
 	
 	
 	\newpage
-	\section{Exponentials}
+	\chapter{Exponentials}
+	
+	\section{Introduction}
 	
 	\begin{defn}
 		Let $\MC$ be a category and $B,C, D \in \Obj(\MC)$.
@@ -4244,15 +4909,15 @@
 				\end{tikzcd}
 				\]
 				\item We define 
-				$$\Exp_{\MC}(B, C) \defeq \bigg \{(D, \eval) \in \coprod\limits_{D \in \Obj(\MC)}\Hom_{\MC}(D \times B, C): \text{$(D, \eval)$ is a $\MC$-exponential of $B$ and $C$} \bigg \}.$$
+				$$\Exp_{\MC}(B, C) \defeq \bigg \{(D, \eval) \in \coprod\limits_{D' \in \Obj(\MC)}\Hom_{\MC}(D' \times B, C): \text{$(D, \eval)$ is a $\MC$-exponential object of $B$ and $C$} \bigg \}.$$
 			\end{itemize}
 			\item Suppose that $\MC$ has finite coproducts.
 			\begin{itemize}
 				\item Let $\coeval: C \rightarrow D + B$. Then $(D, \coeval)$ is said to be a \tbf{$\MC$-coexponential object of $B$ and $C$} if for each $A \in \Obj(\MC)$ and $f \in \Hom_{\MC}(C, A + B)$, there exists a unique $\phi \in \Hom_{\MC}(D, A)$ such that $ (\phi + \id_B^{\MC}) \circ_{\MC} \coeval = f$, i.e. the following diagram commutes: 
 				\[ 
 				\begin{tikzcd}[baseline= 7]
-					D \arrow[d, "\phi"', dashed] & D+B  \arrow[d, "\phi + \id_B^{\MC}"', dashed]  &  \\
-					A                           & A+B   & C \arrow[l, "f"]  \arrow[ul, "\coeval"']
+					D \arrow[d, "\phi"', dashed] & D \sqcup B  \arrow[d, "\phi \sqcup \id_B^{\MC}"', dashed]  &  \\
+					A                           & A \sqcup B   & C \arrow[l, "f"]  \arrow[ul, "\coeval"']
 				\end{tikzcd}
 				\]
 				\item We define 
@@ -4262,50 +4927,241 @@
 	\end{defn}
 	
 	\begin{ex}
-		Let $\MC$ be a category, $A$ a set \tcr{(class?)} and $(X_{\al})_{\al \in A} \in \Obj(\MC)^A$. Then 
+		Let $\MC$ be a category and $B, C \in \Obj(\MC)$. 
 		\begin{enumerate}
-			\item $\Exp_{\op{\MC}}(B, C) = \Coexp_{\MC}(B, C)$.
-			\item $\Coexp_{\op{\MC}}(B, C) = \Exp_{\MC}(B, C)$.
+			\item If $\MC$ has finite products, then $\Exp_{\op{\MC}}(B, C) = \Coexp_{\MC}(B, C)$.
+			\item If $\MC$ has finite coproducts, then $\Coexp_{\op{\MC}}(B, C) = \Exp_{\MC}(B, C)$.
 		\end{enumerate}
 	\end{ex}
 	
 	\begin{proof}\
 		\begin{enumerate}
-			\item 
+			\item Suppose that $\MC$ has finite products.
 			\begin{itemize}
-				\item Let $(D, \eval) \in \Exp_{\op{\MC}}(B, C)$. We note that $(X_{\al})_{\al \in A} \in \Obj(\MC)^A$, $X \in \Obj(\MC)$ and $(\pi_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, X)$. Let $Y \in \Obj(\MC)$ and $(i_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, Y)$. 
-				\begin{itemize}
-					\item \tbf{Existence:} \\
-					Then $Y \in \Obj(\op{\MC})$ and $(i_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\op{\MC}}(Y, X_{\al})$. Since $(X, (\pi_{\al})_{\al \in A}) \in \Prod_{\op{\MC}}((X_{\al})_{\al \in A})$, there exists a unique $\phi \in \Hom_{\op{\MC}}(Y,X)$ such that for each $\al \in A$, $\pi_{\al} \circ_{\op{\MC}} \phi = i_{\al}$. Then $\phi \in \Hom_{\MC}(X, Y)$ and for each $\al \in A$, $\phi \circ_{\MC} \pi_{\al} = i_{\al}$. 
-					\item \tbf{Uniqueness:} \\
-					Let $\phi' \in \Hom_{\MC}(X, Y)$. Suppose that for each $\al \in A$,  $\phi' \circ_{\MC} \pi_{\al} = i_{\al}$. Then $\phi' \in \Hom_{\op{\MC}}(Y, X)$ and for each $\al \in A$, $\pi_{\al} \circ_{\op{\MC}} \phi' = i_{\al}$. Uniqueness of $\phi$ implies that $\phi' = \phi$.
-				\end{itemize}
-				Since $Y \in \Obj(\MC)$ and $(i_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, Y)$ are arbitrary, we have that for each $Y \in \Obj(\MC)$ and $(i_{\al})_{\al \in A} \in \prod\limits_{\al \in A} \Hom_{\MC}(X_{\al}, Y)$, there exists a unique $\phi \in \Hom_{\MC}(X, Y)$ such that for each $\al \in A$, $\phi \circ_{\MC} \pi_{\al} = i_{\al}$. Thus $(X, (\pi_{\al})_{\al \in A}) \in \Coprod_{\MC}((X_{\al})_{\al \in A})$. Since $(X, (\pi_{\al})_{\al \in A}) \in \Prod_{\op{\MC}}((X_{\al})_{\al \in A})$ is arbitrary, we have that for each $(X, (\pi_{\al})_{\al \in A}) \in \Prod_{\op{\MC}}((X_{\al})_{\al \in A})$, $(X, (\pi_{\al})_{\al \in A}) \in \Coprod_{\MC}((X_{\al})_{\al \in A})$. Hence $\Prod_{\op{\MC}}((X_{\al})_{\al \in A}) \subset \Coprod_{\MC}((X_{\al})_{\al \in A})$.
-				\item \tcr{Similar, fill out!!!}
+				\item Let $(D, \eval) \in \Exp_{\op{\MC}}(B, C)$. \tcr{FINISH!!!} Thus $\Exp_{\op{\MC}}(B, C) \subset \Coexp_{\MC}(B, C)$.
+				\item \tcr{Similar, fill out!!!} Thus $\Coexp_{\MC}(B, C) \subset \Exp_{\op{\MC}}(B, C)$.
 			\end{itemize}
-			Since $\Prod_{\op{\MC}}((X_{\al})_{\al \in A}) \subset \Coprod_{\MC}((X_{\al})_{\al \in A})$ and $\Coprod_{\MC}((X_{\al})_{\al \in A}) \subset \Prod_{\op{\MC}}((X_{\al})_{\al \in A})$, we have that $\Prod_{\op{\MC}}((X_{\al})_{\al \in A}) = \Coprod_{\MC}((X_{\al})_{\al \in A})$. 
+			Since $\Exp_{\op{\MC}}(B, C) \subset \Coexp_{\MC}(B, C)$ and $\Coexp_{\MC}(B, C) \subset \Exp_{\op{\MC}}(B, C)$, we have that $\Exp_{\op{\MC}}(B, C) = \Coexp_{\MC}(B, C)$.
 			\item \tcr{The prev part (ref)} implies that 
 			\begin{align*}
-				\Coprod_{\op{\MC}}((X_{\al})_{\al \in A})
-				& = \Prod_{\op{(\op{\MC})}}((X_{\al})_{\al \in A}) \\
-				& = \Prod_{\MC}((X_{\al})_{\al \in A}).
+				\Coexp_{\op{\MC}}(B, C)
+				& = \Exp_{\op{(\op{\MC})}}(B, C) \\
+				& = \Exp_{\MC}(B,C).
 			\end{align*}
+			\item Suppose that $\MC$ has finite coproducts. \tcr{FINISH!!!}
 		\end{enumerate}
 	\end{proof}
 	
 \begin{ex}
-	Let $\MC$ be a category, $A$ a set \tcr{(class?)} and $(X_{\al})_{\al \in A} \in \Obj(\MC)^A$. Then 
+	Let $\MC$ be a category and $B, C \in \Obj(\MC)$. Then 
 	\begin{enumerate}
-		\item for each $(X, (\pi^X_{\al})_{\al \in A}), (Y, (\pi^Y_{\al})_{\al \in A}) \in \Prod_{\MC}((X_{\al})_{\al \in A})$, $X \cong_{\MC} Y$. 
-		\item for each $(X, (\iota^X_{\al})_{\al \in A}), (Y, (\iota^Y_{\al})_{\al \in A}) \in \Coprod_{\MC}((X_{\al})_{\al \in A})$, $X \cong_{\MC} Y$. 
+		\item Suppose that $\MC$ has finite products. Then for each $(D, \eval), (D', \eval') \in \Exp_{\MC}(B,C)$, $D \cong_{\MC} D'$ \tcr{and?}. 
+		\item Suppose that $\MC$ has finite coproducts. Then for each $(D, \coeval), (D', \coeval') \in \Coexp_{\MC}(B,C)$, $D \cong_{\MC} D'$ \tcr{and?}. 
 	\end{enumerate}
 \end{ex}
 
+\begin{proof}\
+	\begin{enumerate}
+		\item Let 
+		\item 
+	\end{enumerate}
+\end{proof}
+
+\begin{note}\
+	\begin{itemize}
+		\item If $(D, \eval) \in \Exp_{\MC}(B,C)$, we may write $C^B$ in place of $D$.
+		\item \tcr{notation for coexponential?}
+	\end{itemize}
+\end{note}
+
+\begin{defn}
+	Let $\MC$ be a category. Suppose that $\MC$ has finite products. Let $A, B, C \in \Obj(\MC)$, $(C^B, e) \in \Exp_{\MC}(B,C)$ and $f \in \Hom_{\MC}(A \times B, C)$. We define the \tbf{$e$-exponential transpose of $f$}, denoted $\lam_e (f) \in \Hom_{\MC}(A, C^B)$, to be the unique $\phi \in \Hom_{\MC}(A, C^B)$ such that $e \circ (\phi \times \id_B^{\MC}) = f$. 
+\end{defn}
+
+\begin{note}
+	When the context is clear, we may write $\lam f$ in place of $\lam_ef$. 
+\end{note}
+
 \begin{ex}
-	content...
+	Let $\MC$ be a category. Suppose that $\MC$ has finite products. Let $A, X, Y \in \Obj(\MC)$, $f \in \Hom_{\MC}(X, Y)$, $(X^A, e_X) \in \Exp_{\MC}(X, A)$ and $(Y^A, e_Y) \in \Exp_{\MC}(Y, A)$. Then $\lam_{e_Y} (f \circ e_X) \in \Hom_{\MC}(X^A, Y^A)$.
 \end{ex}
+
+\begin{proof}
+	Define $Z \in \Obj(\MC)$ and $g \in \Hom_{\MC}(Z \times A, Y)$ by $Z \defeq X^A$ and $g \defeq f \circ_{\MC} e_X$. By \tcr{ref definition}, $\lam_{e_Y}(g)$ is the unique $\phi \in \Hom_{\MC}(Z, Y^A)$ such that $e_Y \circ_{\MC} \phi \times \id^{\MC}_A = g$, i.e the following diagram commutes: 
+	\[
+	\begin{tikzcd}
+		Z \arrow[d, "\phi"', dashed] \\
+		Y^A 
+	\end{tikzcd}
+	\begin{tikzcd}
+		Z \times A  \arrow[d, "\phi \times \id^{\MC}_A"', dashed]  \arrow[dr, "g"] &  \\
+		Y^A \times A  \arrow[r, "e_Y"'] & Y 
+	\end{tikzcd}
+	\]
+	Thus 
+	\begin{align*}
+		\lam_{e_Y}(f \circ_{\MC} e_X)
+		& = \lam_{e_Y}(g) \\
+		& \in \Hom_{\MC}(Z, Y^A) \\
+		& = \Hom_{\MC}(X^A, Y^A).
+	\end{align*}
+\end{proof}
 	
-	
+\begin{defn}
+	Let $\MC$ be a category. Suppose that $\MC$ has finite products. Let $A, X, Y \in \Obj(\MC)$, $f \in \Hom_{\MC}(X, Y)$, $(X^A, e_X) \in \Exp_{\MC}(X, A)$ and $(Y^A, e_Y) \in \Exp_{\MC}(Y, A)$. We define the \tbf{$(e_X, e_Y)$-exponentiation of $f$ by $A$}, denoted $\exp_{e_X,e_Y}(f), \in \Hom_{\MC}(X^A, Y^A)$, by 
+	$$\exp_{e_X,e_Y}(f) \defeq \lam_{e_Y}(f \circ_{\MC} e_X, e_Y).$$
+\end{defn}
+
+\begin{note}
+	When the context is clear, we may write $f^A$ in place of $\exp_{e_X,e_Y}(f)$.
+\end{note}
+
+\begin{ex}
+	\tcr{Shift proof of functor below to exercises about $\exp_{e_X, e_Y}$ so that it is not a waste of space, then just cite this exercise in the proof that $(-)^A$ is a functor}
+\end{ex}
+
+\begin{proof}\
+	\begin{enumerate}
+		\item 
+		\item 
+		\item 
+	\end{enumerate}
+	\tcr{FINISH!!!}
+\end{proof}
+
+\begin{defn}
+	Let $\MC$ be a category. Suppose that $\MC$ is cartesian closed. We define the \tbf{exponentiation by $A$ functor}, denoted $(-)^A: \MC \rightarrow \MC$, by 
+	\begin{itemize}
+		\item $(-)^A(X) \defeq X^A$ 
+		\item $(-)^A(f) \defeq f^A$
+	\end{itemize}
+\end{defn}
+
+\begin{ex}
+	Let $\MC$ be a category. Suppose that $\MC$ is cartesian closed. Then for each $A \in \Obj(\MC)$, $(-)^A: \MC \rightarrow \MC$ is a functor.
+\end{ex}
+
+\begin{proof}\
+	\begin{itemize}
+		\item Let $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X, Y)$. Since $e_X \in \Hom_{\MC}(X^A \times A, X)$, we have that $f \circ_{\MC} e_X \in \Hom_{\MC}(X^A \times A, Y)$. By \tcr{ref definition}, 
+		\begin{align*}
+			(-)^A(f)
+			& = \exp_{e_X,e_Y}(f) \\
+			& = \lam_{e_Y}(f \circ_{\MC} e_X) \\
+			& \in \Hom_{\MC}(X^A, Y^A) \quad \text{(by \tcr{ref prev ex})} \\
+			& \in \Hom_{\MC}((-)^A(X), (-)^A(Y)).
+		\end{align*}
+		Since $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X, Y)$ are arbitrary, we have that for each $X,Y \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X, Y)$, $(-)^A(f) \in  \Hom_{\MC}((-)^A(X), (-)^A(Y))$.
+		\item Let $X, Y, Z \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$. Define $\phi_{X,Y} \in \Hom_{\MC}(X^A, Y^A)$, $\phi_{Y.Z} \in \Hom_{\MC}(Y^A, Z^A)$ and $\phi_{X,Z} \in \Hom_{\MC}(X^A, Z^A)$ by $\phi_{X,Y} \defeq \lam_{e_Y}(f \circ e_X)$,$\phi_{Y,Z} \defeq \lam_{e_Z}(g \circ e_Y)$ and $\phi_{X,Z} \defeq \phi_{Y,Z} \circ_{\MC} \phi_{X,Y}$. By \tcr{ref definition}, $e_Y \circ_{\MC} [\phi \times \id^{\MC}_A] = f \circ_{\MC} e_X$ and $e_Z \circ_{\MC} [\psi \times \id^{\MC}_A] = g \circ_{\MC} e_Y$, i.e. the following diagrams commute: 
+		\[ 
+		\begin{tikzcd}
+			X^A \arrow[d, "\phi_{X,Y}"', dashed] \\
+			Y^A 
+		\end{tikzcd}
+		\begin{tikzcd}
+			X^A \times A  \arrow[d, "\phi_{X,Y} \times \id^{\MC}_A"', dashed]  \arrow[dr, "f \circ_{\MC} e_X"] &  \\
+			Y^A \times A  \arrow[r, "e_Y"'] & Y 
+		\end{tikzcd}
+		\quad \quad \quad \quad 
+		\begin{tikzcd}
+			Y^A \arrow[d, "\phi_{Y,Z}"', dashed] \\
+			Z^A 
+		\end{tikzcd}
+		\begin{tikzcd}
+			Y^A \times A  \arrow[d, "\phi_{Y,Z} \times \id^{\MC}_A"', dashed]  \arrow[dr, "g \circ_{\MC} e_Y"] &  \\
+			Z^A \times A  \arrow[r, "e_Z"'] & Z 
+		\end{tikzcd}
+		\]
+		Therefore 
+		\begin{align*}
+			e_Z \circ_{\MC} (\phi_{X,Z} \times \id^{\MC}_A) 
+			& = e_Z \circ_{\MC} ([\phi_{Y,Z} \circ_{\MC} \phi_{X,Y}] \times \id^{\MC}_A) \\
+			& = e_Z \circ_{\MC} ([\phi_{Y,Z} \times \id^{\MC}_A] \circ_{\MC} [\phi_{X,Y} \times \id^{\MC}_A]) \quad \text{(by \tcr{ref ex in product section})} \\
+			& = (e_Z \circ_{\MC} [\phi_{Y,Z} \times \id^{\MC}_A]) \circ_{\MC} [\phi_{X,Y} \times \id^{\MC}_A] \\
+			& = (g \circ_{\MC} e_Y) \circ_{\MC} [\phi_{X,Y} \times \id^{\MC}_A] \\
+			& = g \circ_{\MC} (e_Y \circ_{\MC} [\phi_{X,Y} \times \id^{\MC}_A]) \\
+			& = g \circ_{\MC} (f \circ_{\MC} e_X) \\
+			& = (g \circ_{\MC} f) \circ_{\MC} e_X,
+		\end{align*}
+		i.e. the following diagram commutes: 
+		\[
+		\begin{tikzcd}
+			X^A \arrow[d, "\phi_{X,Z}"', dashed] \\
+			Z^A
+		\end{tikzcd}
+		\begin{tikzcd}
+			X^A \times A  \arrow[d, "{\phi_{X,Z} \times \id^{\MC}_A}"', dashed]  \arrow[dr, "(g \circ_{\MC} f) \circ_{\MC} e_X"] &  \\
+			Z^A \times A  \arrow[r, "e_X"'] & X 
+		\end{tikzcd}
+		\]
+		Since $\lam_{e_Z}((g \circ_{\MC} f) \circ_{\MC} e_X)$ is the unique $\phi \in \Hom_{\MC}(X^A, Z^A)$ such that $e_Z \circ_{\MC} [\phi \times \id^{\MC}_A] = (g \circ_{\MC} f) \circ_{\MC} e_X$, we have that 
+		\begin{align*}
+			(-)^A(g \circ_{\MC} f)
+			& = \exp_{e_X,e_Z}(g \circ_{\MC} f) \\
+			& = \lam_{e_Z}((g \circ_{\MC} f) \circ_{\MC} e_X) \\
+			& = \phi_{X,Z} \\
+			& = \phi_{Y,Z} \circ_{\MC} \phi_{X,Y} \\
+			& = \lam_{e_Z} (g \circ_{\MC} e_Y) \circ_{\MC} \lam_{e_Y} (f \circ_{\MC} e_X) \\
+			& = (-)^A(g) \circ_{\MC} (-)^A(f).
+		\end{align*}
+		Since $X, Y, Z \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$ are arbitrary, we have that for each $X, Y, Z \in \Obj(\MC)$ and $f \in \Hom_{\MC}(X,Y)$ and $g \in \Hom_{\MC}(Y,Z)$, $(-)^A(g \circ_{\MC} f) = (-)^A(g) \circ_{\MC} (-)^A(f)$.
+		\item Let $X \in \Obj(\MC)$. By \tcr{ref definition}, $\lam_{e_X}(\id^{\MC}_X \circ_{\MC} e_X)$ is the unique $\phi \in \Hom_{\MC}(X^A, X^A)$ such that $e_X \circ [\phi \times \id^{\MC}_A] = \id^{\MC}_X \circ_{\MC} e_X$, i.e. the following diagram commutes:
+		\[
+		\begin{tikzcd}
+			X^A \arrow[d, "\phi"', dashed] \\
+			X^A
+		\end{tikzcd}
+		\quad  
+		\begin{tikzcd}
+			X^A \times A  \arrow[d, "{\phi \times \id^{\MC}_A}"', dashed]  \arrow[dr, "\id^{\MC}_X \circ_{\MC} e_X"] &  \\
+			X^A \times A  \arrow[r, "e_X"'] & X 
+		\end{tikzcd}
+		\]
+		Since 
+		\begin{align*}
+			e_X \circ_{\MC} [\id^{\MC}_{X^A} \times \id^{\MC}_A] 
+			& = e_X \circ_{\MC} \id^{\MC}_{X^A \times A} \quad \text{(by \tcr{ref ex in prod section})} \\
+			& = e_X \\
+			& = \id^{\MC}_X \circ_{\MC} e_X,
+		\end{align*} 
+		we have that 
+		\begin{align*}
+			(-)^A(\id^{\MC}_X) 
+			& = \exp_{e_X,e_X}(\id^{\MC}_X) \\
+			& = \lam_{e_X}(\id^{\MC}_X \circ_{\MC} e_X) \\
+			& = \id^{\MC}_{X^A} \\
+			& = \id^{\MC}_{(-)^A(X)}.
+		\end{align*}
+		Since $X \in \Obj(\MC)$ is arbitrary, we have that for each $X \in \Obj(\MC)$, $(-)^A(\id^{\MC}_X) = \id^{\MC}_{(-)^A(X)}$.
+	\end{itemize}
+	Thus $(-)^A:\MC \rightarrow \MC$ is a functor.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Functor Categories}
 	
 	
 	
@@ -4358,10 +5214,9 @@
 			\item 
 			a \textbf{monomorphism} if for each $C \in \Obj(C)$ and $g,h \in \Hom_{\MC}(C, A)$, $f \circ g = f \circ h$ implies that $g = h$, i.e. we have the following implication of commutative diagrams: 
 			\[ 
-			\begin{tikzcd}[baseline= 7]
-				C \arrow[dr, "g"]&                                   & \\
-				& A \arrow[r, "f"] & B  \\
-				C \arrow[ur, "h"']&                                   & \\
+			\begin{tikzcd}[baseline= -2]
+				C \arrow[r, "g"] \arrow[d, "h"'] & A \arrow[d, "f"] \\
+				A \arrow[r, "f"']                & B  
 			\end{tikzcd}
 			\implies
 			\begin{tikzcd}[baseline= 7]
@@ -4371,10 +5226,9 @@
 			\item 
 			an \textbf{epimorphism} if for each $C \in \Obj(C)$ and $g,h \in \Hom_{\MC}(B, C)$, $g \circ f = h \circ f$ implies that $g = h$, i.e. we have the following implication of commutative diagrams: \\
 			\[ 
-			\begin{tikzcd}[baseline= 7]
-				&                                   & C \\
-				A \arrow[r, "f"]  & B \arrow[ur, "g"] \arrow[dr, "h"'] &   \\
-				&                                   & C \\
+			\begin{tikzcd}[baseline= -2]
+				A \arrow[r, "f"] \arrow[d, "f"'] & B \arrow[d, "g"] \\
+				B \arrow[r, "h"']                & C  
 			\end{tikzcd}
 			\implies
 			\begin{tikzcd}[baseline= 7]
@@ -4798,22 +5652,20 @@
 	\subsection{Regular Monomorphisms and Epimorphisms}
 	
 	\begin{ex}
-		Let $\MC$ be a category, $A,B \in \Obj(\MC)$ and $f,g \in \Hom_{\MC}(A,B)$.
-		\tcr{Rewrite using notation $\Eqzr_{\MC}$}
+		Let $\MC$ be a category, $A,B \in \Obj(\MC)$ and $f,g \in \Hom_{\MC}(A,B)$. Then
 		\begin{enumerate}
-			\item Let $M \in \Obj(\MC)$ and $m \in \Hom_{\MC}(M, A)$. If $(M, m)$ is an equalizer of $f$ and $g$, then $m \in \Mono_{\MC}(M, A)$. 
-			\item Let $E \in \Obj(\MC)$ and $e \in \Hom_{\MC}(B, E)$. If $(E, e)$ is a coequalizer of $f$ and $g$, then $e \in \Epi_{\MC}(B, E)$. 
+			\item for each $(M, m) \in \Eqzr_{\MC}(f,g)$, $m \in \Mono_{\MC}(M, A)$,
+			\item for each $(E, e) \in \Coeqzr(f,g)$, $e \in \Epi_{\MC}(B, E)$. 
 		\end{enumerate}
 	\end{ex}
 	
 	\begin{proof}\
 		\begin{enumerate}
-			\item Suppose that $(M, m)$ is an equalizer of $f$ and $g$. Let $C \in \Obj(\MC)$ and $\al, \be \in \Hom_{\MC}(C, M)$. Suppose that $m \circ_{\MC} \al = m \circ_{\MC} \be$. Since $(M, m)$ is an equalizer of $f$ and $g$, we have that $f \circ_{\MC} m = g \circ_{\MC} m$, i.e. the following diagram commutes: 
+			\item Let $(M, m) \in \Eqzr_{\MC}(f,g)$, $C \in \Obj(\MC)$ and $\al, \be \in \Hom_{\MC}(C, M)$. Suppose that $m \circ_{\MC} \al = m \circ_{\MC} \be$. Since $(M, m) \in \Eqzr_{\MC}(f,g)$, we have that $f \circ_{\MC} m = g \circ_{\MC} m$, i.e. the following diagram commutes: 
 			\[ 
-			\begin{tikzcd}[baseline= 7]
-				&                                   & B \\
-				M \arrow[r, "m"]  & A \arrow[ur, "f"] \arrow[dr, "g"'] &   \\
-				&                                   & B \\
+			\begin{tikzcd}
+				M \arrow[r, "m"] \arrow[d, "m"'] & A \arrow[d, "f"] \\
+				A \arrow[r, "g"']                & B  
 			\end{tikzcd}
 			\]
 			Define $M' \in \Obj(\MC)$ and $m' \in \Hom_{\MC}(M', A)$ by $M' \defeq C$ and $m' \defeq m \circ_{\MC} \al$. Then 
@@ -4825,33 +5677,45 @@
 				& = g \circ_{\MC} (m \circ_{\MC} \al) \\
 				& = g \circ_{\MC} m'.
 			\end{align*}
-			Since $(E,m)$ is an equalizer of $f$ and $g$, there exists a unique $\phi \in \Hom_{\MC}(E', E)$ such that $m \circ_{\MC} \phi = m'$, i.e. the following diagram commutes:
+			Since $(M,m)$ is an $\MC$-equalizer of $f$ and $g$, there exists a unique $\phi \in \Hom_{\MC}(M', M)$ such that $m \circ_{\MC} \phi = m'$, i.e. the following diagram commutes:
 			\[ 
-			\begin{tikzcd}[baseline= 7]
-				E' \arrow[dr, "m'"] \arrow[dd, "\phi"', dashed]&     & B \\
-				& A \arrow[ur, "f"] \arrow[dr, "g"'] &   \\
-				E \arrow[ur, "m"'] &                                  & B \\
+			\begin{tikzcd}
+				M'  \arrow[dr, "\phi", dashed] \arrow[bend left=60]{drr}{m'} \arrow[bend right=60, swap]{ddr}{m'} 
+				& 								   & \\
+				& M \arrow[r, "m"] \arrow[d, "m"'] & A \arrow[d, "f"] \\
+				& A \arrow[r, "g"']                & B  
 			\end{tikzcd}
 			\]
-			Since $m \circ_{\MC} \al = m'$, uniqueness of $\phi$ implies that $\phi = \al$. Since 
+			Since 
 			\begin{align*}
-				m \circ_{\MC} \be 
-				& = m \circ_{\MC} \al \\
-				& = m',
+				m \circ_{\MC} \phi 
+				& = m' \\
+				& = m \circ_{\MC} \al,
 			\end{align*}
-			uniqueness of $\phi$ implies that $\phi = \be$. Hence $\al = \be$. Since $C \in \Obj(\MC)$ and $\al,\be \Hom_{\MC}(C,E)$ with $m \circ_{\MC} \al = m \circ_{\MC} \be$ are arbitrary, we have that for each $C \in \Obj(\MC)$ and $\al, \be \in \Hom_{\MC}(C, E)$, $m \circ_{\MC} \al = m \circ_{\MC} \be$ implies that $\al = \be$, i.e. we have the following implication of commutative diagrams: 
+			uniqueness of $\phi$ implies that $\phi = \al$. Similarly, since 
+			\begin{align*}
+				m \circ_{\MC} \phi 
+				& = m \circ_{\MC} \al \\
+				& = m \circ_{\MC} \be,
+			\end{align*}
+			uniqueness of $\phi$ implies that $\phi = \be$. Hence  
+			\begin{align*}
+				\al 
+				& = \phi \\
+				& = \be.
+			\end{align*}
+			Since $C \in \Obj(\MC)$ and $\al,\be \in \Hom_{\MC}(C,M)$ with $m \circ_{\MC} \al = m \circ_{\MC} \be$ are arbitrary, we have that for each $C \in \Obj(\MC)$ and $\al, \be \in \Hom_{\MC}(C, M)$, $m \circ_{\MC} \al = m \circ_{\MC} \be$ implies that $\al = \be$, i.e. we have the following implication of commutative diagrams: 
 			\[ 
-			\begin{tikzcd}[baseline= 7]
-				C \arrow[dr, "\al"]&                                   & \\
-				& E \arrow[r, "m"] & A  \\
-				C \arrow[ur, "\be"']&                                   & \\
+			\begin{tikzcd}[baseline= -2]
+				C \arrow[r, "\al"] \arrow[d, "\be"'] & M \arrow[d, "m"] \\
+				M \arrow[r, "m"']                & A  
 			\end{tikzcd}
 			\implies
 			\begin{tikzcd}[baseline= 7]
-				C \arrow[bend right=60, swap]{r}{\be} \arrow[bend right=-60]{r}{\al} & E  \\
+				C \arrow[bend right=60, swap]{r}{\be} \arrow[bend right=-60]{r}{\al} & M  \\
 			\end{tikzcd}
 			\]
-			Thus $m \in \Mono_{\MC}(E, A)$.
+			Thus $m \in \Mono_{\MC}(M, A)$. Since $(M, m) \in \Eqzr_{\MC}(f,g)$ is arbitrary, we have that for each $(M, m) \in \Eqzr_{\MC}(f,g)$, $m \in \Mono_{\MC}(M, A)$. 
 			\item \tcr{FINISH!!!}
 		\end{enumerate}
 	\end{proof}
@@ -4917,67 +5781,6 @@
 	\end{proof}
 	
 	\begin{ex}
-		Let $A,B \in \Obj(\bSet)$ and $f,g \in \Hom_{\bSet}(A,B)$. Then $(\Eqzr(f,g), \iota_{\Eqzr(f,g)}) \in \Eqzr_{\bSet}(f,g)$.
-	\end{ex}
-	
-	\begin{proof}\
-		Define $E \in \Obj(\bSet)$ by $E \defeq \Eqzr(f,g)$.
-		\begin{enumerate}
-			\item By definition, $E = \{x \in A: f(x) = g(x)\}$. Therefore for each $x \in E$,
-			\begin{align*}
-				f \circ_{\bSet} \iota_E(x)
-				& = f(\iota_E(x)) \\
-				& = f(x) \\
-				& = g(x) \\
-				& = g(\iota_E(x)) \\
-				& = g \circ_{\bSet} \iota_E (x).
-			\end{align*}
-			Thus $f \circ_{\bSet} \iota_E = g \circ_{\bSet} \iota_E$. 
-			\item Let $E' \in \Obj(\bSet)$ and $e' \in \Hom_{\bSet}(E',A)$. Suppose that $f \circ_{\bSet} e' = g \circ_{\bSet} e'$. Let $x \in E'$. Define $a \in A$ by $a \defeq e'(x)$. Then 
-			\begin{align*}
-				f(a)
-				& = f(e'(x)) \\
-				& = f \circ_{\bSet} e'(x) \\
-				& = f \circ_{\bSet} e'(x) \\
-				& = g(e'(x)) \\
-				& = g(a).
-			\end{align*}
-			Thus $a \in \Eqzr(f,g)$. Therefore
-			\begin{align*}
-				e'(x)
-				& = a \\
-				& \in \Eqzr(f,g) \\
-				& = E.
-			\end{align*}
-			Since $x \in E'$ is arbitrary, we have that for each $x \in E'$, $e'(x) \in E$.
-			Define $\phi \in \Hom_{\bSet}(E', E)$ by $\phi(x) \defeq e'(x)$. 
-			\begin{itemize}
-				\item For each $x \in E'$,
-				\begin{align*}
-					\iota_E \circ_{\bSet} \phi(x) \\
-					& = \iota_E(\phi(x)) \\
-					& = \iota_E (e'(x)) \\
-					& = e'(x).
-				\end{align*}
-				Thus $\iota_E \circ_{\bSet} \phi = e'$.
-				\item Let $\phi' \in \Hom_{\bSet}(E', E)$. Suppose that $\iota_E \circ_{\bSet} \phi' = e'$. Then for each $x \in E'$,
-				\begin{align*}
-					\phi'(x)
-					& = \iota_E (\phi'(x)) \\
-					& = \iota_E \circ_{\bSet} \phi'(x) \\
-					& = e'(x) \\
-					& = \iota_E \circ_{\bSet} \phi(x) \\
-					& = \iota_E (\phi(x)) 
-					& = \phi(x).
-				\end{align*}
-				Hence $\phi' = \phi$. Since $\phi' \in \Hom_{\bSet}(E', E)$ with $\iota_E \circ_{\bSet} \phi' = e'$ is arbitrary, we have that for each $\phi' \in \Hom_{\bSet}(E', E)$, $\iota_E \circ_{\bSet} \phi' = e'$ implies that $\phi' = \phi$.
-			\end{itemize} 
-			Thus there exists a unique $\phi \in \Hom_{\bSet}(E', E)$ such that $\iota_E \circ_{\bSet} \phi = e'$. Since $E' \in \Obj(\bSet)$ and $e' \in \Hom_{\bSet}(E',A)$ with $f \circ_{\bSet} e' = g \circ_{\bSet} e'$ are arbitrary, we have that for each $E' \in \Obj(\bSet)$ and $e' \in \Hom_{\bSet}(E',A)$, $f \circ_{\bSet} e' = g \circ_{\bSet} e'$ implies that there exists a unique $\phi \in \Hom_{\bSet}(E', E)$ such that $\iota_E \circ_{\bSet} \phi = e'$. 
-		\end{enumerate}
-		Thus $(E, \iota_E) \in \Eqzr_{\bSet}(f,g)$. 
-	\end{proof}
-	
-	\begin{ex}
 		We have that $\RegMono_{\bSet} = \Mono_{\bSet}$.
 	\end{ex}
 	
@@ -4989,13 +5792,14 @@
 			f(x) \defeq 
 			\begin{cases}
 				x, & x \in m(M) \\
-				0, & x \in m(M)^c,
-			\end{cases}
+				0, & x \in m(M)^c
+			\end{cases},
+			\quad \quad 
 			g(x) \defeq 
 			\begin{cases}
 				x, & x \in m(M) \\
-				1, & x \in m(M)^c.
-			\end{cases}
+				1, & x \in m(M)^c
+			\end{cases}.
 			\]
 			Define $E \in \Obj(\bSet)$ by $E \defeq \Eqzr(f,g)$. Then 
 			\begin{align*}
@@ -5014,75 +5818,109 @@
 				\end{align*}
 				Thus $f \circ_{\bSet} m = g \circ_{\bSet} m$, i.e. the following diagram commutes: 
 				\[ 
-				\begin{tikzcd}[baseline= 7]
-					&                                   & B \\
-					M \arrow[r, "m"]  & A \arrow[ur, "f"] \arrow[dr, "g"'] &   \\
-					&                                   & B \\
+				\begin{tikzcd}[baseline= -2]
+					M \arrow[r, "m"] \arrow[d, "m"'] & A \arrow[d, "f"] \\
+					A \arrow[r, "g"']                & B  
 				\end{tikzcd}
 				\]
-				\item Let $M' \in \Obj(\bSet)$ and $m' \in \Hom_{\bSet}(M', A)$. Suppose that $f \circ_{\bSet} m' = g \circ_{\bSet} m'$. \rex{} \tcr{ref prev ex} implies that $(E, \iota_E) \in \Eqzr_{\bSet}(f,g)$. Thus 
+				\item Let $M' \in \Obj(\bSet)$ and $m' \in \Hom_{\bSet}(M', A)$. Suppose that $f \circ_{\bSet} m' = g \circ_{\bSet} m'$. \rex{} \tcr{ref prev ex in section on equalizers} implies that $(E, \iota_E) \in \Eqzr_{\bSet}(f,g)$. 
 				\begin{itemize}
-					\item there exists a unique $\al \in \Hom_{\bSet}(M, E)$ such that $\iota_E \circ_{\bSet} \al = m$,
-					\item there exists a unique $\al' \in \Hom_{\bSet}(M', E)$ such that $\iota_E \circ_{\bSet} \al' = m'$,
-				\end{itemize}
-				i.e. the following diagram commutes:
-				\[ 
-				\begin{tikzcd}[baseline= 7]
-					M' \arrow[dr, "m'"] \arrow[bend right=60, swap, dashed]{dd}{\al'}&     & B \\
-					M \arrow[r, "m"] \arrow[d, "\al"', dashed] & A \arrow[ur, "f"] \arrow[dr, "g"'] &   \\
-					E \arrow[ur, "\iota_E"'] &                                  & B \\
-				\end{tikzcd}
-				\]
-				Since $\iota_E \circ m|^E = m$, uniqueness of $\al$ implies that $\al = m|^E$. Since $m$ is injective, $m|^E \in \Iso_{\bSet}(M, E)$. 
-				\begin{itemize}
-					\item Define $\phi \in \Hom_{\bSet}(M', M)$ by $\phi' \defeq \al^{-1} \circ_{\bSet} \al'$. Then 
-					\begin{align*}
-						m \circ_{\bSet} \phi 
-						& = (\iota_E \circ_{\bSet} m|^E) \circ_{\bSet} (\al^{-1} \circ_{\bSet} \al') \\
-						& = \iota_E \circ_{\bSet} (m|^E \circ_{\bSet} \al^{-1}) \circ_{\bSet} \al' \\
-						& = \iota_E \circ_{\bSet} (\al \circ_{\bSet} \al^{-1}) \circ_{\bSet} \al' \\
-						& = \iota_E \circ_{\bSet} \id_E \circ_{\bSet} \al' \\
-						& = \iota_E \circ_{\bSet} \al' \\
-						& = m'.
-					\end{align*}
-					\item  
+					\item 
 					\begin{itemize}
-						\item Let $\phi_0 \in \Hom_{\bSet}(M', M)$. Suppose that $m \circ \phi_0 = m'$. Then 
+						\item Since $f \circ_{\bSet} m = g \circ_{\bSet} m$, there exists a unique $\al \in \Hom_{\bSet}(M, E)$ such that $\iota_E \circ_{\bSet} \al = m$,
+						i.e. the following diagram commutes:
+						\[ 
+						\begin{tikzcd}
+							M  \arrow[dr, "\al", dashed] \arrow[bend left=60]{drr}{m} \arrow[bend right=60, swap]{ddr}{m} 
+							& 								   & \\
+							& E \arrow[r, "\iota_E"] \arrow[d, "\iota_E"'] & A \arrow[d, "f"] \\
+							& A \arrow[r, "g"']                & B  
+						\end{tikzcd}
+						\]
+						\item By construction, for each $x \in M$, 
 						\begin{align*}
-							\iota_E \circ_{\bSet} (\al \circ_{\bSet} \phi_0) 
-							& = (\iota_E \circ_{\bSet} \al) \circ_{\bSet} \phi_0 \\
-							& = (\iota_E \circ_{\bSet} m|^E) \circ_{\bSet} \phi_0 \\
-							& = m \circ_{\bSet} \phi_0 \\
-							& = m'.
+							f \circ_{\bSet} m|^E(x)
+							& = f(m|^E(x)) \\
+							& = f(m(x)) \\
+							& = g(m(x)) \\
+							& = g(m|^E(x)) \\
+							& = g \circ_{\bSet} m|^E(x).
 						\end{align*}
-						Uniqueness of $\al'$ implies that $\al \circ_{\bSet} \phi_0 = \al'$. Since $\phi_0 \in \Hom_{\bSet}(M', M)$ such that $m \circ \phi_0 = m'$ is arbitrary, we have that for each $\phi_0 \in \Hom_{\bSet}(M', M)$, $m \circ \phi_0 = m'$ implies that $\al \circ_{\bSet} \phi_0 = \al'$.
-						\item In particular, \tcr{ref prev part (above)} implies that $\al \circ_{\bSet} \phi = \al'$.
-						\item Let $\phi' \in \Hom_{\bSet}(M', M)$. Suppose that $m \circ \phi' = m'$. \tcr{ref above prev parts} implies that
+						Thus $f \circ_{\bSet} m|^E = g \circ_{\bSet} m|^E$, i.e. the following diagram commutes: 
+						\[ 
+						\begin{tikzcd}[baseline= -2]
+							M \arrow[r, "m|^E"] \arrow[d, "m|^E"'] & A \arrow[d, "f"] \\
+							A \arrow[r, "g"']                & B  
+						\end{tikzcd}
+						\]
+						Therefore there exists a unique $\be \in \Hom_{\bSet}(M, E)$ such that $\iota_E \circ_{\bSet} \be = m|^E$, i.e. the following diagram commutes:
+						\[ 
+						\begin{tikzcd}
+							M  \arrow[dr, "\be", dashed] \arrow[bend left=60]{drr}{m|^E} \arrow[bend right=60, swap]{ddr}{m|^E} 
+							& 								   & \\
+							& E \arrow[r, "\iota_E"] \arrow[d, "\iota_E"'] & A \arrow[d, "f"] \\
+							& A \arrow[r, "g"']                & B  
+						\end{tikzcd}
+						\] 
+						\item Since $f \circ_{\bSet} m' = g \circ_{\bSet} m'$, there exists a unique $\al' \in \Hom_{\bSet}(M', E)$ such that $\iota_E \circ_{\bSet} \al' = m'$, i.e. the following diagram commutes:
+						\[ 
+						\begin{tikzcd}
+							M'  \arrow[dr, "\al'", dashed] \arrow[bend left=60]{drr}{m'} \arrow[bend right=60, swap]{ddr}{m'} 
+							& 								   & \\
+							& E \arrow[r, "\iota_E"] \arrow[d, "\iota_E"'] & A \arrow[d, "f"] \\
+							& A \arrow[r, "g"']                & B  
+						\end{tikzcd}
+						\]
+						\end{itemize}
+						\item Since $m$ is injective, $m|^E \in \Iso_{\bSet}(M, E)$. Since $\iota_E \circ m|^E = m$, uniqueness of $\al$ implies that 
 						\begin{align*}
-							\al \circ_{\bSet} \phi' 
-							& = \al' \\
-							& = \al \circ_{\bSet} \phi.
-						\end{align*}
-						Since 
-						\begin{align*}
-							\al
+							\al 
 							& = m|^E \\
-							& \in \Iso_{\bSet}(M,E) \\
-							& \subset \Mono_{\bSet}(M, E),
-						\end{align*}
-						we have that $\phi' = \phi$. Since $\phi' \in \Hom_{\bSet}(M', M)$ with $m \circ \phi' = m'$ is arbitrary, we have that for each $\phi' \in \Hom_{\bSet}(M', M)$, $m \circ \phi' = m'$ implies that $\phi' = \phi$.
+							& \in \Iso_{\bSet}(M, E).
+						\end{align*} 
+						\begin{itemize}
+							\item \tbf{Existence:} \\
+							Define $\phi \in \Hom_{\bSet}(M', M)$ by $\phi \defeq \al^{-1} \circ_{\bSet} \al'$. Then 
+							\begin{align*}
+								m \circ_{\bSet} \phi 
+								& = (\iota_E \circ_{\bSet} m|^E) \circ_{\bSet} (\al^{-1} \circ_{\bSet} \al') \\
+								& = \iota_E \circ_{\bSet} (m|^E \circ_{\bSet} \al^{-1}) \circ_{\bSet} \al' \\
+								& = \iota_E \circ_{\bSet} (\al \circ_{\bSet} \al^{-1}) \circ_{\bSet} \al' \\
+								& = \iota_E \circ_{\bSet} \id_E \circ_{\bSet} \al' \\
+								& = \iota_E \circ_{\bSet} \al' \\
+								& = m'.
+							\end{align*}
+							\item \tbf{Uniqueness:} \\
+							Let $\phi_0 \in \Hom_{\bSet}(M', M)$. Suppose that $m \circ \phi_0 = m'$. Then 
+							\begin{align*}
+								\iota_E \circ_{\bSet} (\al \circ_{\bSet} \phi_0) 
+								& = (\iota_E \circ_{\bSet} \al) \circ_{\bSet} \phi_0 \\
+								& = (\iota_E \circ_{\bSet} m|^E) \circ_{\bSet} \phi_0 \\
+								& = m \circ_{\bSet} \phi_0 \\
+								& = m'.
+							\end{align*}
+							Uniqueness of $\al'$ implies that $\al \circ_{\bSet} \phi_0 = \al'$. Therefore 
+							\begin{align*}
+								\phi_0
+								& = \al^{-1} \circ_{\bSet} \al' \\
+								& = \phi.
+							\end{align*}
+							Since $\phi_0 \in \Hom_{\bSet}(M', M)$ such that $m \circ \phi_0 = m'$ is arbitrary, we have that for each $\phi_0 \in \Hom_{\bSet}(M', M)$, $m \circ \phi_0 = m'$ implies that $\phi_0 = \phi$.
+						\end{itemize}
+						Thus there exists a unique $\phi \in \Hom_{\bSet}(M', M)$ such that $m \circ_{\bSet} \phi = m'$. Since $M' \in \Obj(\bSet)$ and $m' \in \Hom_{\bSet}(M', A)$ with $f \circ_{\bSet} m' = g \circ_{\bSet} m'$ are arbitrary, we have that for each $M' \in \Obj(\bSet)$ and $m' \in \Hom_{\bSet}(M', A)$, $f \circ_{\bSet} m' = g \circ_{\bSet} m'$ implies that there exists a unique $\phi \in \Hom_{\bSet}(M', M)$ such that $m \circ_{\bSet} \phi = m'$, i.e. the following diagram commutes:
+						\[ 
+						\begin{tikzcd}
+							M'  \arrow[dr, "\phi", dashed] \arrow[bend left=60]{drr}{m'} \arrow[bend right=60, swap]{ddr}{m'} 
+							& 								   & \\
+							& M \arrow[r, "m"] \arrow[d, "m"'] & A \arrow[d, "f"] \\
+							& A \arrow[r, "g"']                & B  
+						\end{tikzcd}
+						\]
 					\end{itemize}
-				\end{itemize}
-				Thus there exists a unique $\phi \in \Hom_{\bSet}(M', M)$ such that $m \circ_{\bSet} \phi = m'$. Since $M' \in \Obj(\bSet)$ and $m' \in \Hom_{\bSet}(M', A)$ with $f \circ_{\bSet} m' = g \circ_{\bSet} m'$ are arbitrary, we have that for each $M' \in \Obj(\bSet)$ and $m' \in \Hom_{\bSet}(M', A)$, $f \circ_{\bSet} m' = g \circ_{\bSet} m'$ implies that there exists a unique $\phi \in \Hom_{\bSet}(M', M)$ such that $m \circ_{\bSet} \phi = m'$, i.e. the following diagram commutes:
-				\[ 
-				\begin{tikzcd}[baseline= 7]
-					M' \arrow[dr, "m'"] \arrow[dd, "\phi"', dashed]&     & B \\
-					& A \arrow[ur, "f"] \arrow[dr, "g"'] &   \\
-					M \arrow[ur, "m"'] &                                  & B \\
-				\end{tikzcd}
-				\]
+				
+				
 			\end{enumerate}
-			Therefore $(M, m) \in \Eqzr_{\bSet}(f,g)$. Hence $m \in \RegMono_{\bSet}$. Since $m \in \Mono_{\bSet}$ is arbitrary, we have that for each $m \in \Mono_{\bSet}$, $m \in \RegMono_{\bSet}$. Thus $\Mono_{\bSet} \subset \RegMono_{\bSet}$. 
+			Therefore $(M, m) \in \Eqzr_{\bSet}(f,g)$ and $m \in \RegMono_{\bSet}$. Since $m \in \Mono_{\bSet}$ is arbitrary, we have that for each $m \in \Mono_{\bSet}$, $m \in \RegMono_{\bSet}$. Thus $\Mono_{\bSet} \subset \RegMono_{\bSet}$. 
 		\end{itemize}
 		Since $\RegMono_{\bSet} \subset \Mono_{\bSet}$ and $\Mono_{\bSet} \subset \RegMono_{\bSet}$, we have that $\RegMono_{\bSet} = \Mono_{\bSet}$.
 	\end{proof}
@@ -5885,177 +6723,7 @@
 	
 	\subsection{Introduction}
 	
-	\begin{note}
-		\tcr{there may be an issue with the definition of infinite products/coproducts of categories}. The idea is that if for some $\al_0 \in A$, $\Obj(C_{\al_0})$ is not a set, then $\bigcup\limits_{\al \in A} \Obj(\MC_{\al})$ is not a set. So it might be fine to define a single (or finitely many) object(s) of the product category: $(X_{\al})_{\al \in A}:A \rightarrow \bigcup \limits_{\al \in A} \Obj(\MC_{\al})$ such that for each $\al_0 \in A$, $(X_{\al})_{\al \in A}(\al_0) \in \Obj(\MC_{\al_0})$, but this single object may be in fact not a set. In which case, we can not make a 'class' of these objects since classes contained as members in other classes are sets. So we either iterate the von Neumann-Bernays-Godel set theory to higher level classes, or we use universes or something, but this needs to be made precise and needs to be applied to all constructions going forward.\tcr{FINISH!!!}
-	\end{note}
 	
-	\begin{defn} \ld{def:basics:contructs:products:0001}
-		Let $(\MC)_{\al \in A}$ be a collection of categories. We define the \textbf{product category of $(\MC)_{\al \in A}$}, denoted $\prod\limits_{\al \in A} \MC_{\al}$, by 
-		\begin{itemize}
-			\item $\Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg) \defeq \prod\limits_{\al \in A} \Obj(\MC_{\al})$
-			\item for each $(X_{\al})_{\al \in A}, (Y_\al)_{\al \in A} \in \Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg)$, 
-			\[
-			\Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X_{\al})_{\al \in A}, (Y_\al)_{\al \in A}) \defeq \prod\limits_{\al \in A} \Hom_{\MC_{\al}}(X_{\al}, Y_{\al})
-			\]
-			\item $(X_{\al})_{\al \in A}, (Y_\al)_{\al \in A}, (Z_\al)_{\al \in A} \in \Obj\bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg) $, $(f_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X_{\al})_{\al \in A}, (Y_\al)_{\al \in A})$ and $(g_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((Y_{\al})_{\al \in A}, (Z_\al)_{\al \in A})$,
-			$$(g_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f_{\al})_{\al \in A} \defeq  (g_{\al} \circ_{\MC_{\al}} f_{\al})_{\al \in A}$$
-		\end{itemize}
-	\end{defn}
-	
-	\begin{note}
-		When $A = \{1,2\}$, we may write $\MC_1 \times \MC_2$ in place of $\prod\limits_{\al \in A} \MC_{\al}$.
-	\end{note}
-
-	\begin{ex} \lex{ex:basics:contructs:products:0002}
-		Let $(\MC)_{\al \in A}$ be a collection of categories. Then $\prod\limits_{\al \in A} \MC_{\al}$ is a category. 
-	\end{ex}
-	
-	\begin{proof}\
-		\begin{itemize}
-			\item \textbf{well-definedness of composition: } \\ 
-			Let $(X^1_{\al})_{\al \in A}, (X^2_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A} \in \Obj \bigg( \prod\limits_{\al \in A} \MC_{\al} \bigg)$, $(f^{12}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^1_{\al})_{\al \in A}, (X^2_{\al})_{\al \in A})$ and $(f^{23}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^2_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A})$. Then 
-			\begin{align*}
-				(f^{23}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{12}_{\al})_{\al \in A}
-				& = (f^{23}_{\al} \circ_{\MC_{\al}} f^{12}_{\al})_{\al \in A} \\
-				& \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^1_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A}).
-			\end{align*}  
-			Thus, composition is well defined. \\
-			\item \textbf{associativity of composition:} \\
-			Let $(X^1_{\al})_{\al \in A}, (X^2_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A}, (X^4_{\al})_{\al \in A} \in \Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg)$, $(f^{12}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^1_{\al})_{\al \in A}, (X^2_{\al})_{\al \in A})$, $(f^{23}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^2_{\al})_{\al \in A}, (X^3_{\al})_{\al \in A})$ and $(f^{34}_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}((X^3_{\al})_{\al \in A}, (X^4_{\al})_{\al \in A})$. Then 
-			\begin{align*}
-				[(f^{34}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{23}_{\al})_{\al \in A}] \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{12}_{\al})_{\al \in A}
-				& = (f^{34}_{\al} \circ_{\MC_{\al}} f^{12}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{12}_{\al})_{\al \in A} \\
-				& = ([f^{34}_{\al} \circ_{\MC_{\al}} f^{23}_{\al}] \circ_{\MC_{\al}} f^{12}_{\al})_{\al \in A} \\
-				& (f^{34}_{\al} \circ_{\MC_{\al}} [f^{23}_{\al} \circ_{\MC_{\al}} f^{12}_{\al}])_{\al \in A} \\
-				& = (f^{34}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{23}_{\al} \circ_{\MC_{\al}} f^{12}_{\al})_{\al \in A} \\
-				& = (f^{34}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} [(f^{23}_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (f^{34}_{\al})_{\al \in A}].
-			\end{align*}  
-			Thus composition is associative. \\
-			\item \textbf{existence of identities: } \\
-			Let $(X_{\al})_{\al \in A} \in \Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg)$, $(f_{\al})_{\al \in A}, (g_{\al})_{\al \in A} \in \Hom_{\prod\limits_{\al \in A} \MC_{\al}}$. Suppose that $\dom_{\prod\limits_{\al \in A} \MC_{\al}}((f_{\al})_{\al \in A}) = (X_{\al})_{\al \in A}$ and $\cod_{\prod\limits_{\al \in A} \MC_{\al}}((g_{\al})_{\al \in A}) = (X_{\al})_{\al \in A}$. Then 
-			\begin{align*}
-				(f_{\al})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (\id_{X_{\al}}^{\MC_{\al}})_{\al \in A}
-				& = (f_{\al} \circ_{\MC_{\al}} \id_{X_{\al}}^{\MC_{\al}})_{\al \in A} \\
-				& = (f_{\al})_{\al \in A} 
-			\end{align*}
-			and
-			\begin{align*}
-				(\id_{X_{\al}}^{\MC_{\al}})_{\al \in A} \circ_{\prod\limits_{\al \in A} \MC_{\al}} (g_{\al})_{\al \in A}
-				& = (\id_{X_{\al}}^{\MC_{\al}} \circ_{\MC_{\al}} g_{\al})_{\al \in A} \\
-				& = (g_{\al})_{\al \in A}.
-			\end{align*}
-			Therefore $\id_{(X_{\al})_{\al \in A}}^{\prod\limits_{\al \in A} \MC_{\al}} = (\id_{X_{\al}}^{\MC_{\al}})_{\al \in A}$.
-		\end{itemize}
-	\end{proof}
-	
-	\begin{ex} \lex{ex:basics:contructs:products:0002.1}
-		Let $(\MC_{\al})_{\al \in A}$ be a collection of categories. Then for each $\al \in A$, $\MC_{\al}$ is small iff $\prod\limits_{\al \in A} \MC_{\al}$ is small.
-	\end{ex}
-	
-	\begin{proof}
-		We have that 
-		\begin{align*}
-			\text{for each $\al \in A$, $\MC_{\al}$ is small}
-			& \iff \text{for each $\al \in A$, $\Obj(\MC_{\al}) \in \Obj(\Set)$ and $\Hom_{\MC_{\al}} \in \Obj(\Set)$} \\
-			& \iff \text{$ \prod\limits_{\al \in A} \Obj(\MC_{\al}) \in \Obj(\bSet)$ and $\prod\limits_{\al \in A} \Hom_{\MC} \in \Obj(\bSet)$} \\
-			& \iff \text{$ \Obj \bigg(\prod\limits_{\al \in A} \MC_{\al} \bigg) \in \Obj(\bSet)$ and $\Hom_{\prod\limits_{\al \in A} \MC_{\al}} \in \Obj(\bSet)$} \\
-			& \iff \text{$ \prod\limits_{\al \in A} \MC_{\al}$ is small}.
-		\end{align*}
-	\end{proof}
-	
-	\begin{defn} \ld{def:basics:contructs:products:0002.2}
-		Let $(\MC)_{\al \in A}$ be a collection of categories. We define the \textbf{coproduct category of $(\MC)_{\al \in A}$}, denoted $\coprod\limits_{\al \in A} \MC_{\al}$, by 
-		\begin{itemize}
-			\item $\Obj \bigg(\coprod\limits_{\al \in A} \MC_{\al} \bigg) \defeq \coprod\limits_{\al \in A} \Obj(\MC_{\al})$
-			\item for each $(\al_X, X), (\al_Y, Y) \in \Obj \bigg(\coprod\limits_{\al \in A} \MC_{\al} \bigg)$, 
-			\[
-			\Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_X, X), (\al_Y, Y)) \defeq 
-			\begin{cases}
-				\{\al \} \times \Hom_{\MC_{\al}}(X, Y), & \al_X = \al_Y \\
-				\varnothing, & \al_X \neq \al_Y 
-			\end{cases}
-			\]
-			\item for each $\al \in A$, $X,Y,Z \in \Obj(\MC_{\al}) $, $f \in \Hom_{\MC_{\al}}(X, Y)$ and $g \in \Hom_{\MC_{\al}}(Y, Z)$, 
-			$$(\al, g) \circ_{\coprod\limits_{\al' \in A} \MC_{\al'}} (\al, f) \defeq  (\al, g \circ_{\MC_{\al}} f)$$
-		\end{itemize}
-	\end{defn}
-	
-	\begin{note}\
-		\begin{itemize}
-			\item For each $(\al_X, X), (\al_Y, Y) \in \Obj \bigg( \coprod\limits_{\al \in A} \MC_{\al} \bigg)$ and $(\al_f, f) \in \Hom_{ \coprod\limits_{\al \in A} \MC_{\al}}$, we have that
-			\begin{align*}
-				(\al_f, f) \in \Hom_{ \coprod\limits_{\al \in A} \MC_{\al}}((\al_X, X), (\al_Y, Y))
-				& \implies \Hom_{ \coprod\limits_{\al \in A} \MC_{\al} }((\al_X, X), (\al_Y, Y)) \neq \varnothing \\
-				& \implies \al_X = \al_Y = \al_f.
-			\end{align*}
-			\item By definition, $\Hom_{\coprod\limits_{\al \in A} \MC_{\al}}  = \coprod\limits_{\al \in A} \Hom_{\MC_{\al}}$.
-		\end{itemize}
-	\end{note}
-	
-	\begin{ex} \lex{ex:basics:contructs:products:0002.3}
-		Let $(\MC)_{\al \in A}$ be a collection of categories. Then $\coprod\limits_{\al \in A} \MC_{\al}$ is a category. 
-	\end{ex}
-	
-	\begin{proof}\
-		\begin{itemize}
-			\item \textbf{well-definedness of composition: } \\ 
-			Let $(\al_1, X_1), (\al_2, X_2), (\al_3, X_3) \in \Obj \bigg( \coprod\limits_{\al \in A} \MC_{\al} \bigg)$, $(\al_{12}, f_{12}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_1, X_1), (\al_2, X_2))$ and $(\al_{23}, f_{23}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_2, X_2), (\al_3, X_3))$. Then $\al_1 = \al_2 = \al_3 = \al_{12} = \al_{23}$. Set $\al_0 \defeq \al_1$. Since $f_{12} \in \Hom_{\MC_{\al_0}}(X_1, X_2)$ and $f_{23} \in \Hom_{\MC_{\al_0}}(X_2, X_3)$, we have that $f_{23} \circ_{\MC_{\al_0}} f_{12} \in \Hom_{\MC_{\al_0}}(X_1, X_3)$ and
-			\begin{align*}
-				(\al_{23}, f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_{12}, f_{12})
-				& = (\al_0, f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{12}) \\
-				& = (\al_0, f_{23} \circ_{\MC_{\al_0}} f_{12}) \\
-				& \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_0, X_1), (\al_0, X_3)) \\
-				& = \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_1, X_1), (\al_3, X_3)).
-			\end{align*}  
-			Thus, composition is well defined. \\
-			\item \textbf{associativity of composition:} \\
-			Let $(\al_1, X_1), (\al_2, X_2), (\al_3, X_3), (\al_4, X_4) \in \Obj \bigg( \coprod\limits_{\al \in A} \MC_{\al} \bigg)$, $(\al_{12}, f_{12}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_1, X_1), (\al_2, X_2))$, $(\al_{23}, f_{23}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_2, X_2), (\al_3, X_3))$ and $(\al_{34}, f_{34}) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}((\al_3, X_3), (\al_4, X_4))$. Then $\al_1 = \al_2 = \al_3 = \al_4 = \al_{12} = \al_{23} = \al_{34}$. Set $\al_0 \defeq \al_1$. Since $f_{12} \in \Hom_{\MC_{\al_0}}(X_1, X_2)$, $f_{23} \in \Hom_{\MC_{\al_0}}(X_2, X_3)$ and $f_{34} \in \Hom_{\MC_{\al_0}}(X_3, X_4)$, we have that 
-			\begin{align*}
-				(\al_{34}, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} [(\al_{23}, f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_{12}, f_{12})]
-				& = (\al_0, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} [(\al_0, f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{12})] \\
-				& = (\al_0, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{23} \circ_{\MC_{\al_0}} f_{12}) \\
-				& = (\al_0, f_{34} \circ_{\MC_{\al_0}} [f_{23} \circ_{\MC_{\al_0}} f_{12}]) \\
-				& = (\al_0, [f_{34} \circ_{\MC_{\al_0}} f_{23}] \circ_{\MC_{\al_0}} f_{12}) \\
-				& = (\al_0, f_{34} \circ_{\MC_{\al_0}} f_{23}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{12}) \\
-				& = [(\al_0, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{23})] \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_0, f_{12}) \\
-				& = [(\al_{34}, f_{34}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_{23}, f_{23})] \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_{21}, f_{12}).
-			\end{align*}  
-			Thus composition is associative. \\
-			\item \textbf{existence of identities: } \\
-			Let $(\al_X, X) \in \Obj \bigg(\coprod\limits_{\al \in A} \MC_{\al} \bigg)$, $(\al_f, f), (\al_g, g) \in \Hom_{\coprod\limits_{\al \in A} \MC_{\al}}$. Suppose that $\dom_{\coprod\limits_{\al \in A} \MC_{\al}}(\al_f, f) = (\al_X, X)$ and $\cod_{\coprod\limits_{\al \in A} \MC_{\al}}(\al_g, g) = (\al_X, X)$. Then $\al_X = \al_f = \al_g$, $f,g \in \Hom_{\MC_{\al_X}}$, $\dom_{\MC_{\al_X}}(f) = X$ and $\cod_{\MC_{\al_X}} (g) = X$. Hence
-			\begin{align*}
-				(\al_f, f) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_X, \id_X^{\MC_{\al_X}}) 
-				& = (\al_X, f) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_X, \id_X^{\MC_{\al_X}}) \\
-				& = (\al_X, f \circ_{\MC_{\al_X}} \id_X^{\MC_{\al_X}}) \\
-				& = (\al_X, f) \\
-				& = (\al_f, f)
-			\end{align*}
-			and
-			\begin{align*}
-				(\al_X, \id_X^{\MC_{\al_X}}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_g, g)
-				& = (\al_X, \id_X^{\MC_{\al_X}}) \circ_{\coprod\limits_{\al \in A} \MC_{\al}} (\al_X, g) \\
-				& = (\al_X , \id_X^{\MC_{\al_X}} \circ_{\MC_{\al_X}} g) \\
-				& = (\al_X, g) \\
-				& = (\al_g, g).
-			\end{align*}
-			Therefore $\id_{(\al_X, X)}^{\coprod\limits_{\al \in A} \MC_{\al}} = (\al_X, \id_X^{\MC_{\al_X}})$.
-		\end{itemize}
-	\end{proof}
-	
-	\begin{ex} \lex{ex:basics:contructs:products:0002.4}
-		Let $(\MC_{\al})_{\al \in A}$ be a collection of categories. Then for each $\al \in A$, $\MC_{\al}$ is small iff $\coprod\limits_{\al \in A} \MC_{\al}$ is small.
-	\end{ex}
-	
-	\begin{proof}
-		We have that 
-		\begin{align*}
-			\text{for each $\al \in A$, $\MC_{\al}$ is small}
-			& \iff \text{for each $\al \in A$, $\Obj(\MC_{\al}) \in \Obj(\Set)$ and $\Hom_{\MC_{\al}} \in \Obj(\Set)$} \\
-			& \iff \text{$ \coprod\limits_{\al \in A} \Obj(\MC_{\al}) \in \Obj(\bSet)$ and $\coprod\limits_{\al \in A} \Hom_{\MC} \in \Obj(\bSet)$} \\
-			& \iff \text{$ \Obj \bigg(\coprod\limits_{\al \in A} \MC_{\al} \bigg) \in \Obj(\bSet)$ and $\Hom_{\coprod\limits_{\al \in A} \MC_{\al}} \in \Obj(\bSet)$} \\
-			& \iff \text{$ \coprod\limits_{\al \in A} \MC_{\al}$ is small}.
-		\end{align*}
-	\end{proof}
 	
 	
 	
@@ -6916,7 +7584,9 @@
 	
 	
 	\newpage
-	\section{Opposition}
+	\chapter{Duality}
+	
+	\section{Introduction}
 	
 	\tcr{relabel and organize}
 	
@@ -6987,7 +7657,7 @@
 		Let $\MC \in \Obj(\bCat)$. Then $\op{\id_{\MC}^{\bCat}} = \id_{\op{\MC}}^{\bCat}$.
 	\end{ex}
 	
-	\begin{proof}
+	\begin{proof}\
 		\begin{itemize}
 			\item For each $A \in \Obj(\op{\MC})$,
 			\begin{align*}
@@ -8535,15 +9205,15 @@
 		\begin{itemize}
 			\item 
 			\begin{itemize}
-				\item Let $(X, \phi) \in \Obj(\bCone(D))$. Then $(X, \phi)$ is said to be a \textbf{$D$-limit}, denoted $(X, \phi) = \lim D$, if $(X, \phi)$ is a universal morphism from $\Del^{\MJ}$ to $D$.  
+				\item Let $(X, \phi) \in \Obj(\bCone(D))$. Then $(X, \phi)$ is said to be a \textbf{$D$-limit} if $(X, \phi)$ is a universal morphism from $\Del^{\MJ}$ to $D$.  
 				\item We define the \tbf{limit set of $D$}, denoted $\limSet(D)$, by 
-				$$\limSet D \defeq \{(X, \phi) \in \Obj(\bCone(D)): \text{$\Obj(\bCone(D))$ is a $D$-limit}\}.$$
+				$$\limSet D \defeq \{(X, \phi) \in \Obj(\bCone(D)): \text{$(X, \phi)$ is a $D$-limit}\}.$$
 			\end{itemize}
 			\item 
 			\begin{itemize}
-				\item Let $(X, \phi) \in \Obj(\bCocone(D))$. Then $(X, \phi)$ is said to be a \textbf{$D$-colimit}, denoted $(X, \phi) = \colim D$, if $(X, \phi)$ is a universal morphism from $D$ to $\Del^{\MJ}$.  
+				\item Let $(X, \phi) \in \Obj(\bCocone(D))$. Then $(X, \phi)$ is said to be a \textbf{$D$-colimit} if $(X, \phi)$ is a universal morphism from $D$ to $\Del^{\MJ}$.  
 				\item We define the \tbf{colimit set of $D$}, denoted $\colimSet(D)$, by 
-				$$\colimSet D \defeq \{(X, \phi) \in \Obj(\bCocone(D)): \text{$\Obj(\bCocone(D))$ is a $D$-colimit}\}.$$
+				$$\colimSet D \defeq \{(X, \phi) \in \Obj(\bCocone(D)): \text{$(X, \phi)$ is a $D$-colimit}\}.$$
 			\end{itemize}
 		\end{itemize}
 		\tcr{maybe define $\lim$ set, but maybe not, we want to be able to write $(X, \phi) = \lim D$, but we need some guarantee that anything we would possibly want to say is invariant under isomorphism, other wise different limits of $D$ may always be interchangeable, ask someone if we need to be careful here and define limit sets. For instance \href{https://ncatlab.org/nlab/show/commutativity+of+limits+and+colimits}{commutativity}}
@@ -8814,7 +9484,7 @@
 \begin{defn} \ld{def:limits:completeness:0003}
 	Let $\MC$ be a category and $\MJ \in \Obj(\bCat)$.
 	\begin{enumerate}
-		\item Suppose that $\MC$ has all $\MJ$-limits. Let $L \in \limChoice(\MC^{\MJ})$, $D_1, D_2 \in \Obj(\MC^{\MJ})$ and $\al \in \Hom_{\MC^{\MJ}}(D_1, D_2)$. Write $\Cn_{\al}(L_{D_1} = (X, \phi)$ and $L_{D_2} = (Y, \psi)$. We define the \tbf{cone morphism induced by $L$ and $\al$}, denoted $\eta_{\al}^L \in \Hom_{\MC}$ to be the unique $f \in \Hom_{\MC}(X, Y)$ such that $\Hom_{\bCone(D_2)}(\Cn_{\al}(L_{D_1}), L_{D_2}) = \{f\}$.
+		\item Suppose that $\MC$ has all $\MJ$-limits. Let $L \in \limChoice(\MC^{\MJ})$, $D_1, D_2 \in \Obj(\MC^{\MJ})$ and $\al \in \Hom_{\MC^{\MJ}}(D_1, D_2)$. Write $\Cn_{\al}(L_{D_1}) = (X, \phi)$ and $L_{D_2} = (Y, \psi)$. We define the \tbf{cone morphism induced by $L$ and $\al$}, denoted $\eta_{\al}^L \in \Hom_{\MC}$ to be the unique $f \in \Hom_{\MC}(X, Y)$ such that $\Hom_{\bCone(D_2)}(\Cn_{\al}(L_{D_1}), L_{D_2}) = \{f\}$.
 		\item \tcr{do somethign similar for colimits}
 	\end{enumerate}
 \end{defn}
@@ -8822,14 +9492,10 @@
 \begin{defn} \ld{def:limits:completeness:0004}
 	Let $\MC$ be a category and $\MJ \in \Obj(\bCat)$. 
 	\begin{itemize}
-		\item Suppose that $\MC$ has all $\MJ$-limits. Let $L \in \limChoice(\MC^{\MJ})$.
+		\item Suppose that $\MC$ has all $\MJ$-limits. Let $L \in \limChoice(\MC^{\MJ})$. We define the \tbf{$L$-limit functor}, denoted $\lim\limits_L: \MC^{\MJ} \rightarrow \MC$, by
 		\begin{itemize}
-			\item For $D_1, D_2 \in \Obj(\MC^{\MJ})$ and $\al \in \Hom_{\MC^{\MJ}}(D_1, D_2)$, we define $\eta^L_{\al} \in \Hom_{\bCone(D_2)}(\Cn_{\al}(L_{D_1}), L_{D_2})$ as in \rex{ex:limits:completeness:0003}. 
-			\item We define the \tbf{$L$-limit functor}, denoted $\lim\limits_L: \MC^{\MJ} \rightarrow \MC$, by
-			\begin{itemize}
-				\item $\lim\limits_L(D) \defeq \prj_{\Obj(\MC)}(L_D), \quad D \in \Obj(\MC^{\MJ})$ 
-				\item $\lim\limits_L(\al) \defeq \eta^L_{\al}, \quad \al \in \Hom_{\MC^{\MJ}}$.
-			\end{itemize}
+			\item $\lim\limits_L(D) \defeq \prj_{\Obj(\MC)}(L_D), \quad D \in \Obj(\MC^{\MJ})$ 
+			\item $\lim\limits_L(\al) \defeq \eta^L_{\al}, \quad \al \in \Hom_{\MC^{\MJ}}$.
 		\end{itemize}
 		\item \tcr{define something similar for colimits, might need to change notation from $\eta^L_{\al}$ to something else}
 	\end{itemize}
@@ -8938,7 +9604,9 @@
 \begin{ex} \lex{ex:limits:completeness:0006}
 	Let $\MC$ be a category and $\MJ \in \Obj(\bCat)$. 
 	\begin{enumerate}
-		\item Suppose that $\MC$ has all $\MJ$-limits. Let $L_1, L_2 \in \limChoice(\MC^{\MJ})$. We have that $\prod\limits_{D \in \Obj(\MC^{\MJ})} \Hom_{\Cone(D)}(L_1(D), L_2(D)) = \prod\limits_{D \in \Obj(\MC^{\MJ})} \Iso_{\Cone(D)}(L_1(D), L_2(D))$ and there exists $f: \Obj(\MC^{\MJ}) \rightarrow \Hom_{\MC}$ such that $\prod\limits_{D \in \Obj(\MC^{\MJ})} \Hom_{\Cone(D)}(L_1(D), L_2(D)) = \{f\}$.
+		\item Suppose that $\MC$ has all $\MJ$-limits. Let $L_1, L_2 \in \limChoice(\MC^{\MJ})$. We have that 
+		$$\prod\limits_{D \in \Obj(\MC^{\MJ})} \Hom_{\Cone(D)}(L_1(D), L_2(D)) = \prod\limits_{D \in \Obj(\MC^{\MJ})} \Iso_{\Cone(D)}(L_1(D), L_2(D))$$ 
+		and there exists $f: \Obj(\MC^{\MJ}) \rightarrow \Hom_{\MC}$ such that $\prod\limits_{D \in \Obj(\MC^{\MJ})} \Hom_{\Cone(D)}(L_1(D), L_2(D)) = \{f\}$.
 		\item \tcr{something similar for colimits.}
 	\end{enumerate}
 \end{ex}
@@ -8970,7 +9638,7 @@
 \begin{ex} \lex{ex:limits:completeness:0008}
 	Let $\MC$ be a category and $\MJ \in \Obj(\bCat)$. 
 	\begin{enumerate}
-		\item Suppose that $\MC$ has all $\MJ$-limits. Let $L_1, L_2 \in \limChoice(\MC^{\MJ})$. Then $f^{L_1, L_2} \in \Iso_{\MC^{\MC^{\MJ}}}(\lim\limits_{L_1}, \lim\limits_{L_2})$.
+		\item Suppose that $\MC$ has all $\MJ$-limits. Let $L_1, L_2 \in \limChoice(\MC^{\MJ})$. Then $f^{L_1, L_2} \in \Iso_{\MC^{(\MC^{\MJ})}}(\lim\limits_{L_1}, \lim\limits_{L_2})$.
 		\item \tcr{something similar for colimits.}
 	\end{enumerate}
 \end{ex}
@@ -9045,7 +9713,7 @@
 				X^E \arrow[r, "f^{L_1, L_2}_E"'] &  Y^E
 			\end{tikzcd}
 			\] 
-			Since $D,E \in \Obj(\MC^{\MJ})$ and $\al \in \Hom_{\MC^{\MJ}}(D, E)$ are arbitrary, we have that for each $D,E \in \Obj(\MC^{\MJ})$ and $\al \in \Hom_{\MC^{\MJ}}(D, E)$, $\lim_{L_2}(\al) \circ_{\MC} f^{L_1, L_2}_D  = f^{L_1, L_2}_E \circ_{\MC} \lim_{L_1}(\al)$. Thus $f^{L_1, L_2} \in \Hom_{\MC^{\MC^{\MJ}}}(\lim\limits_{L_1}, \lim\limits_{L_2})$. 
+			Since $D,E \in \Obj(\MC^{\MJ})$ and $\al \in \Hom_{\MC^{\MJ}}(D, E)$ are arbitrary, we have that for each $D,E \in \Obj(\MC^{\MJ})$ and $\al \in \Hom_{\MC^{\MJ}}(D, E)$, $\lim_{L_2}(\al) \circ_{\MC} f^{L_1, L_2}_D  = f^{L_1, L_2}_E \circ_{\MC} \lim_{L_1}(\al)$. Thus $f^{L_1, L_2} \in \Hom_{\MC^{(\MC^{\MJ})}}(\lim\limits_{L_1}, \lim\limits_{L_2})$. 
 			\item Since for each $D \in \Obj(\MC^{\MJ})$, 
 			\begin{align*}
 				f^{L_1, L_2}_D 
@@ -9053,7 +9721,7 @@
 				& = \Iso_{\Cone(D)}((L_1(D), L_2(D)) \\
 				& \subset \Iso_{\MC}(\lim\limits_{L_1}(D), \lim\limits_{L_2}(D)) \quad \text{(by \tcr{make/ref ex in comma cat section})}, 
 			\end{align*}
-			we have that $f^{L_1, L_2} \in \Iso_{\MC^{\MC^{\MJ}}}(\lim\limits_{L_1}, \lim\limits_{L_2})$. 
+			we have that $f^{L_1, L_2} \in \Iso_{\MC^{(\MC^{\MJ})}}(\lim\limits_{L_1}, \lim\limits_{L_2})$. 
 		\end{itemize}
 		\item \tcr{colimits}
 	\end{enumerate}
@@ -9128,10 +9796,10 @@
 
 
 
-\part{Basic Results}
+\part{Fundamental Results}
 
 \newpage
-\chapter{Yoneda Lemma}
+\chapter{$\Hom$-Functors and the Yoneda Lemma}
 
 \section{Representable Functors}
 
@@ -9444,70 +10112,651 @@
 
 
 	\newpage
-	\chapter{Adjunctions}
-	
-	\begin{ex}
-		Let 
-	\end{ex}
-	
-	\begin{defn}
-		Let $\MC$, $\MD$ be categories, $F: \MC \rightarrow \MD$ and $G: \MD \rightarrow \MC$. Then $(F,G)$ is said to be an \tbf{adjunction} if 
-	\end{defn}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	\chapter{Monads}
+	\chapter{Adjunctions and the Adjoint Functor Theorem}
 	
 	\section{Introduction}
+	
+	\begin{defn}
+		Let $\MC$, $\MD$ be categories, $F: \MC \rightarrow \MD$ and $G: \MD \rightarrow \MC$. Then $(F,G)$ is said to be an \tbf{adjunction} if $\Iso_{\bSet^{\op{\MC} \times \MD}}(\Hom_{\MD}(\op{F}(-), -), \Hom_{\MC}(-, G(-))) \neq \varnothing$.
+	\end{defn}
+	
+	\begin{ex}
+		\tcr{show galois connections are adjunctions}
+	\end{ex}
+	
+	\begin{proof}
+		
+	\end{proof}
+	
+	\begin{ex}
+		Let $\MC$, $\MD$ be categories, $F: \MC \rightarrow \MD$ and $G: \MD \rightarrow \MC$. Then $(F,G)$ is and adjunction iff $(\op{G}, \op{F})$ is an adjunction.
+	\end{ex}
+	
+	\begin{proof}\
+		\begin{itemize}
+			\item $(\implies)$: \\
+			Suppose that $(F,G)$ is and adjunction. Then there exists $\al \in \Iso_{\bSet^{\op{\MC} \times \MD}}(\Hom_{\MD}(\op{F}(-), -), \Hom_{\MC}(-, G(-)))$. \tcr{ref exercise about opposite functor and exercise about functors preserving isomorphisms} implies that 
+			\begin{align*}
+				\op{\al} 
+				& = \\
+				& = 
+			\end{align*}
+			\tcr{FINISH!!!}
+			\item $(\impliedby)$: \\
+			Conversely, suppose that $(\op{G}, \op{F})$ is an adjunction. \tcr{The prev part} then implies that $(\op{(\op{F})}, \op{(\op{G})})$ is an adjunction. Since $\op{(\op{F})} = F$ and $\op{(\op{G})} = G$, we have that $(F, G)$ is an adjunction.
+		\end{itemize}
+	\end{proof}
+	
+	\begin{ex}
+		Let $\MC$, $\MD$ be categories, $F: \MC \rightarrow \MD$ and $G: \MD \rightarrow \MC$. Then $(F,G)$ is an adjunction iff there exist $\eta \in \Hom_{\MC^{\MC}}(\id_{\MC}, G \circ F)$ and $\ep \in \Hom_{\MD^{\MD}}(F \circ G, \id_{\MD})$ such that $\ep F \circ F \eta = \id_F$ and $G \ep \circ \eta G = \id_G$. \\
+		\tbf{Hint:}
+		\begin{itemize}
+			\item To obtain $\ep, \eta$, it may be helpful to consider the specific instance of $\MC, \MD \in \Obj(\bPos)$ and $f,g \in \Hom_{\bPos}$ and $(f,g)$ is a monotone Galois connection.
+			\item Given $\al \in \Iso_{\bSet^{\op{\MC} \times \MD}}(\Hom_{\MD}(\op{F}(-), -), \Hom_{\MC}(-, G(-)))$, show that 
+			\begin{itemize}
+				\item for each $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $f \in \Hom_{\MC}(A, G(X))$, $\ep_{X} \circ_{\MD} F(f) = \al^{-1}_{(A, X)}(f)$,
+				\item for each $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $g \in \Hom_{\MD}(F(A), X)$, $G(g) \circ_{\MC} \eta_A = \al_{(A,X)}(g)$.
+			\end{itemize}
+		\end{itemize}
+	\end{ex}
+	
+	\begin{proof}\
+		\begin{itemize}
+			\item $(\implies)$: \\
+			Suppose that $(F,G)$ is an adjunction. Then $\Iso_{\bSet^{\op{\MC} \times \MD}}(\Hom_{\MD}(\op{F}(-), -), \Hom_{\MC}(-, G(-))) \neq \varnothing$. Thus there exists $\al \in \Iso_{\bSet^{\op{\MC} \times \MD}}(\Hom_{\MD}(\op{F}(-), -), \Hom_{\MC}(-, G(-)))$. 
+			\begin{itemize}
+				\item 
+				\begin{itemize}
+					\item \tcr{make/ref ex in section on natural isomorphisms about whiskering with natural iso} implies that 
+					$$\al(\id_{\MC} \times F) \in \Iso_{\bSet^{\op{\MC} \times \MC}}(\Hom_{\MD}(\op{F}(-), F(-)), \Hom_{\MC}(-, G \circ F(-))).$$  
+					Then for each $A,B \in \Obj(\MC)$ and $f \in \Hom_{\MC}(A,B)$, $\Hom_{\MC}(A, G \circ F(f)) \circ \al_{(A,F(A))} = \al_{(A,F(B))} \circ \Hom_{\MD}(F(A), F(f))$ and $\Hom_{\MC}(f, G \circ F(B)) \circ \al_{(B,F(B))} = \al_{(A,B)} \circ \Hom_{\MD}(F(f), F(B))$, i.e. the following diagram commutes:
+					\[
+					\begin{tikzcd}
+						\Hom_{\MD}(F(A), F(A))  \arrow[r, "\al_{(A,F(A))}"]  \arrow[d, "{\Hom_{\MD}(F(A), F(f))}"'] & \Hom_{\MC}(A, G \circ F(A))   \arrow[d, "{\Hom_{\MC}(A, G \circ F(f))}"] \\
+						\Hom_{\MD}(F(A), F(B)) \arrow[r, "\al_{(A,F(B))}"'] &  \Hom_{\MC}(A, G \circ F(B)) \\
+						\Hom_{\MD}(F(B), F(B)) \arrow[r, "\al_{(B,F(B))}"'] \arrow[u, "{\Hom_{\MD}(F(f), F(B))}"] & \Hom_{\MC}(B, G \circ F(B)) \arrow[u, "{\Hom_{\MC}(f, G \circ F(B))}"']
+					\end{tikzcd}
+					\]
+					Define $\eta:\Obj(\MC) \rightarrow \Hom_{\MC}$ by $\eta_A \defeq \al_{(A,F(A))}(\id_{F(A)})$. 
+					\begin{enumerate}
+						\item Since for each $A \in \Obj(\MC)$, $\al_{(A,F(A))} \in \Hom_{\bSet}(\Hom_{\MD}(F(A), F(A)), \Hom_{\MC}(A, G \circ F(A)))$ and $\id_{F(A)} \in \Hom_{\MD}(F(A), F(A))$, we have that for each $A \in \Obj(\MC)$, 
+						\begin{align*}
+							\eta_A 
+							& = \al_{(A,F(A))}(\id_{F(A)}) \\
+							& \in \Hom_{\MC}(A, G \circ F(A)) \\
+							& = \Hom_{\MC}(\id_{\MC}(A), G \circ F(A)).
+						\end{align*} 
+						\item Let $A,B \in \Obj(\MC)$ and $f \in \Hom_{\MC}(A,B)$. Then 
+						\begin{align*}
+							[G \circ F(f)] \circ_{\MC} \eta_A 
+							& = \Hom_{\MC}(A, G \circ F(f))(\eta_A) \\
+							& = \Hom_{\MC}(A, G \circ F(f))(\al_{(A,F(A))}(\id_{F(A)})) \\
+							& = \Hom_{\MC}(A, G \circ F(f)) \circ_{\bSet} \al_{(A,F(A))}(\id_{F(A)}) \\
+							& = \al_{(A,F(B))} \circ_{\bSet} \Hom_{\MD}(F(A), F(f))(\id_{F(A)}) \\
+							& = \al_{(A,F(B))}(\Hom_{\MD}(F(A), F(f))(\id_{F(A)})) \\
+							& = \al_{(A,F(B))}(F(f) \circ \id_{F(A)}) \\
+							& = \al_{(A,B)}(F(f)). 
+						\end{align*}
+						Similarly, 
+						\begin{align*}
+							\eta_B \circ_{\MC} \id_{\MC}(f)
+							& = \eta_B \circ_{\MC} f \\
+							& = \Hom_{\MD}(f, G \circ F(B))(\eta_B) \\
+							& = \Hom_{\MD}(f, G \circ F(B))(\al_{(B,F(B))}(\id_{F(B)})) \\
+							& = \Hom_{\MD}(f, G \circ F(B)) \circ_{\bSet} \al_{(B,F(B))}(\id_{F(B)}) \\
+							& = \al_{(A,F(B))} \circ_{\bSet} \Hom_{\MD}(F(f), F(B))(\id_{F(B)}) \\
+							& = \al_{(A,F(B))}(\Hom_{\MD}(F(f), F(B))(\id_{F(B)})) \\
+							& = \al_{(A,F(B))}(\id_{F(B)} \circ_{\MD} F(f)) \\
+							& = \al_{(A,F(B))}(F(f)). 
+						\end{align*}
+						Thus 
+						\begin{align*}
+							[G \circ F(f)] \circ_{\MC} \eta_A
+							& = \al_{(A,F(B))}(F(f)) \\
+							& = \eta_B \circ_{\MC} \id_{\MC}(f).
+						\end{align*}
+						Since $A,B \in \Obj(\MC)$ and $f \in \Hom_{\MC}(A,B)$ are arbitrary, we have that for each $A,B \in \Obj(\MC)$ and $f \in \Hom_{\MC}(A,B)$, $[G \circ F(f)] \circ_{\MC} \eta_A = \eta_B \circ_{\MC} \id_{\MC}(f)$, i.e. the following diagram commutes:
+						\[ 
+						\begin{tikzcd}
+							\id_{\MC}(A)  \arrow[r, "\eta_A"]  \arrow[d, "\id_{\MC}(f)"']  & G \circ F(A)   \arrow[d, "G \circ F(f)"] \\
+							\id_{\MC}(B) \arrow[r, "\eta_B"'] &  G \circ F(B) 
+						\end{tikzcd}
+						\]
+					\end{enumerate}
+					Thus $\eta \in \Hom_{\MC^{\MC}}(\id_{\MC}, G \circ F)$.
+					\item \tcr{make/ref ex in section on natural isomorphisms about whiskering with natural iso} implies that 
+					\begin{align*}
+						\al(\op{G} \times \id_{\MD}) 
+						& \in \Iso_{\bSet^{\op{\MD} \times \MD}}(\Hom_{\MD}(\op{F} \circ \op{G}(-), -), \Hom_{\MC}(\op{G}(-), G(-))) \\
+						& = \Iso_{\bSet^{\op{\MD} \times \MD}}(\Hom_{\MD}(\op{[F \circ G]}(-), -), \Hom_{\MC}(\op{G}(-), G(-))).
+					\end{align*}
+					and
+					\begin{align*}
+						[\al(\op{G} \times \id_{\MD}) ]^{-1} 
+						& = \al^{-1}(\op{G} \times \id_{\MD}) \\
+						& \in \Iso_{\bSet^{\op{\MD} \times \MD}}(\Hom_{\MC}(\op{G}(-), G(-)), \Hom_{\MD}(\op{[F \circ G]}(-), -)).
+					\end{align*}
+					Then for each $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$,
+					$\Hom_{\MD}(F \circ G(X), g) \circ_{\bSet} \al^{-1}_{(G(X),X)} = \al^{-1}_{(G(X),Y)} \circ_{\bSet} \Hom_{\MC}(G(X), G(g))$ and $\al^{-1}_{(G(X),Y)} \circ_{\bSet} \Hom_{\MC}(G(g), G(Y)) = \Hom_{\MD}(F \circ G(g), Y) \circ_{\bSet} \al^{-1}_{(G(Y),Y)}$, i.e. the following diagram commutes:
+					\[
+					\begin{tikzcd}
+						\Hom_{\MC}(G(X), G(X))  \arrow[r, "\al^{-1}_{(G(X),X)}"]  \arrow[d, "{\Hom_{\MC}(G(X), G(g))}"'] & \Hom_{\MD}(F \circ G(X), X)   \arrow[d, "{\Hom_{\MD}(F \circ G(X), g)}"] \\
+						\Hom_{\MC}(G(X), G(Y)) \arrow[r, "\al^{-1}_{(G(X),Y)}"'] &  \Hom_{\MD}(F \circ G(X), Y) \\
+						\Hom_{\MC}(G(Y), G(Y)) \arrow[r, "\al^{-1}_{(G(Y),Y)}"'] \arrow[u, "{\Hom_{\MC}(G(g), G(Y))}"] & \Hom_{\MD}(F \circ G(Y), Y) \arrow[u, "{\Hom_{\MD}(F \circ G(g), Y)}"']
+					\end{tikzcd}
+					\]
+					Define $\ep:\Obj(\MD) \rightarrow \Hom_{\MD}$ by $\ep_X \defeq \al^{-1}_{(G(X),X)}(\id_{G(X)})$. 
+					\begin{enumerate}
+						\item Since for each $X \in \Obj(\MD)$, $\al^{-1}_{(G(X),X)} \in \Hom_{\bSet}(\Hom_{\MC}(G(X), G(X)), \Hom_{\MD}(F \circ G(X), X))$ and $\id_{G(X)} \in \Hom_{\MC}(G(X), G(X))$, we have that for each $X \in \Obj(\MD)$, 
+						\begin{align*}
+							\ep_X 
+							& = \al^{-1}_{(G(X),X)}(\id_{G(X)}) \\
+							& \in \Hom_{\MD}(F \circ G(X), X) \\
+							& = \Hom_{\MD}(F \circ G(X), \id_{\MD}(X)).
+						\end{align*} 
+						\item Let $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$. Then 
+						\begin{align*}
+							\id_{\MD}(g) \circ_{\MC} \ep_X 
+							& = g \circ [\al^{-1}_{(G(X), X)}(\id_{G(X)})] \\
+							& = \Hom_{\MD}(F \circ G(X), g)(\al^{-1}_{(G(X),X)}(\id_{G(X)})) \\
+							& = \Hom_{\MD}(F \circ G(X), g) \circ_{\bSet} \al^{-1}_{(G(X),X)}(\id_{G(X)}) \\
+							& = \al^{-1}_{(G(X),Y)} \circ_{\bSet} \Hom_{\MC}(G(X), G(g))(\id_{G(X)}) \\
+							& = \al^{-1}_{(G(X),Y)} (\Hom_{\MC}(G(X), G(g))(\id_{G(X)})) \\
+							& = \al^{-1}_{(G(X),Y)} (G(g) \circ_{\MC} \id_{G(X)}) \\ 
+							& = \al^{-1}_{(G(X),Y)} (G(g)).
+						\end{align*}
+						Similarly, 
+						\begin{align*}
+							\ep_Y \circ_{\MC} [F \circ G(g)] 
+							& = \Hom_{\MD}(F \circ G(g), Y) (\ep_Y) \\
+							& = \Hom_{\MD}(F \circ G(g), Y) (\al^{-1}_{(G(Y),Y)}(\id_{G(Y)})) \\
+							& = \Hom_{\MD}(F \circ G(g), Y) \circ_{\bSet} \al^{-1}_{(G(Y),Y)}(\id_{G(Y)}) \\
+							& = \al^{-1}_{(G(X),Y)} \circ_{\bSet} \Hom_{\MC}(G(g), G(Y))(\id_{G(Y)}) \\
+							& = \al^{-1}_{(G(X),Y)}(\Hom_{\MC}(G(g), G(Y))(\id_{G(Y)})) \\
+							& = \al^{-1}_{(G(X),Y)}(\id_{G(Y) \circ_{\MC} G(g)}) \\
+							& = \al^{-1}_{(G(X),Y)} (G(g)).
+						\end{align*}
+						Thus 
+						\begin{align*}
+							\id_{\MD}(g) \circ_{\MC} \ep_X 
+							& = \al^{-1}_{(G(X),Y)} (G(g)) \\
+							& = \ep_Y \circ_{\MC} [F \circ G(g)].
+						\end{align*}
+						Since $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$ are arbitrary, we have that for each $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$, $\id_{\MD}(g) \circ_{\MD} \ep_X  = \ep_Y \circ_{\MD} [F \circ G(g)]$, i.e. the following diagram commutes:
+						\[ 
+						\begin{tikzcd}
+							F \circ G(X)  \arrow[r, "\ep_X"]  \arrow[d, "F \circ G(g)"']  & \id_{\MD}(X)  \arrow[d, "\id_{\MD}(g)"] \\
+							F \circ G(Y) \arrow[r, "\ep_Y"'] &  \id_{\MD}(Y).  
+						\end{tikzcd}
+						\]
+					\end{enumerate}
+					Thus $\ep \in \Hom_{\MD^{\MD}}(F \circ G, \id_{\MD})$. 
+				\end{itemize}
+				\item 
+				\begin{itemize}
+					\item Let $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $f \in \Hom_{\MC}(A, G(X))$. Then $\Hom_{\MD}(F(f), X) \circ_{\bSet} \al^{-1}_{(G(X),X)} = \al^{-1}_{(A,X)} \circ_{\bSet} \Hom_{\MD}(f, G(X))$, i.e. the following diagram commutes:
+					\[
+					\begin{tikzcd}
+						\Hom_{\MC}(A, G(X)) \arrow[rr, "\al^{-1}_{(A,X)}"] & & \Hom_{\MD}(F(A), X) \\
+						\Hom_{\MC}(G(X), G(X)) \arrow[rr, "\al^{-1}_{(G(X), X)}"'] \arrow[u, "{\Hom_{\MC}(f, G(X))}"] && \Hom_{\MD}(F \circ G(X),  X) \arrow[u, "{\Hom_{\MD}(F(f), X)}"']
+					\end{tikzcd}
+					\]
+					Thus 
+					\begin{align*}
+						\ep_{X} \circ_{\MD} F(f) 
+						& = \Hom_{\MD}(F(f), X) (\ep_{X}) \\
+						& = \Hom_{\MD}(F(f), X) (\al^{-1}_{(G(X), X)}(\id_{G(X)})) \\
+						& = \Hom_{\MD}(F(f), X) \circ_{\bSet} \al^{-1}_{(G(X), X)}(\id_{G(X)}) \\
+						& = \al^{-1}_{(A, X)} \circ_{\bSet} \Hom_{\MC}(f, G(X)) (\id_{G(X)}) \\
+						& = \al^{-1}_{(A, X)}(\Hom_{\MC}(f, G(X)) (\id_{G(X)})) \\
+						& = \al^{-1}_{(A, X)}(\id_{G(X)} \circ_{\MC} f) \\
+						& = \al^{-1}_{(A, X)}(f).
+					\end{align*}
+					Since $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $f \in \Hom_{\MC}(A, G(X))$ are arbitrary, we have that for each $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $f \in \Hom_{\MC}(A, G(X))$, $\ep_{X} \circ_{\MD} F(f) = \al^{-1}_{(A, X)}(f)$. In particular, for each $A \in \Obj(\MC)$, 
+					\begin{align*}
+						(\ep F \circ F \eta)_A
+						& = (\ep F)_A \circ_{\MD} (F \eta)_A \\
+						& = \ep_{F(A)} \circ_{\MD} F(\eta_A) \\
+						& = \al^{-1}_{(A, F(A))}(\eta_A) \quad \text{(since $\eta_A \in \Hom_{\MC}(A, G \circ F(A))$)} \\
+						& = \al^{-1}_{(A, F(A))}(\al_{(A, F(A))}(\id_{F(A)})) \\
+						& = \al^{-1}_{(A, F(A))} \circ_{\bSet} \al_{(A, F(A))}(\id_{F(A)}) \\
+						& = \id_{F(A)} \\
+						& = (\id_F)_A.
+					\end{align*}
+					Hence $\ep F \circ F \eta = \id_F$. 
+					\item Let $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $g \in \Hom_{\MD}(F(A), X)$. Then $\Hom_{\MC}(A, G(g)) \circ_{\bSet} \al_{(A,F(A))} = \al_{(A,X)} \circ_{\bSet} \Hom_{\MD}(F(A), g)$, i.e. the following diagram commutes:
+					\[
+					\begin{tikzcd}
+						\Hom_{\MD}(F(A), F(A))  \arrow[rr, "\al_{(A,F(A))}"]  \arrow[d, "{\Hom_{\MD}(F(A), g)}"'] & & \Hom_{\MC}(A, G \circ F(A)) \arrow[d, "{\Hom_{\MC}(A, G(g))}"] \\
+						\Hom_{\MD}(F(A), X) \arrow[rr, "\al_{(A,X)}"'] & & \Hom_{\MC}(A, G(X)) \\
+					\end{tikzcd}
+					\]
+					Thus 
+					\begin{align*}
+						G(g) \circ_{\MC} \eta_A 
+						& = \Hom_{\MC}(A, G(g)) (\eta_A) \\
+						& = \Hom_{\MC}(A, G(g))(\al_{(A, F(A))}(\id_{F(A)})) \\
+						& = \Hom_{\MC}(A, G(g)) \circ_{\bSet} \al_{(A, F(A))}(\id_{F(A)}) \\
+						& = \al_{(A,X)} \circ_{\bSet} \Hom_{\MD}(F(A), g)(\id_{F(A)}) \\
+						& = \al_{(A,X)}(\Hom_{\MD}(F(A), g)(\id_{F(A)})) \\
+						& = \al_{(A,X)}(g \circ_{\MD} \id_{F(A)}) \\
+						& = \al_{(A,X)}(g).
+					\end{align*}
+					Since $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $g \in \Hom_{\MD}(F(A), X)$ are arbitrary, we have that for each $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $g \in \Hom_{\MD}(F(A), X)$, $G(g) \circ_{\MC} \eta_A = \al_{(A,X)}(g)$. In particular, for each $X \in \Obj(\MD)$, 
+					\begin{align*}
+						(G \ep \circ \eta G)_X 
+						& = (G \ep)_X \circ_{\MC} (\eta G)_X \\
+						& = G(\ep_X) \circ_{\MC} (\eta_{G(X)}) \\
+						& = \al_{(G(X), X)}(\ep_X) \quad \text{(since $\ep_X \in \Hom_{\MD}(F \circ G(X), X)$)} \\
+						& = \al_{(G(X), X)} (\al^{-1}_{(G(X), X)}(\id_{G(X)})) \\
+						& = \al_{(G(X), X)} \circ_{\bSet} \al^{-1}_{(G(X), X)}(\id_{G(X)}) \\
+						& = \id_{G(X)} \\
+						& = (\id_G)_X.
+					\end{align*}
+					Hence $G \ep \circ \eta G = \id_G$.
+				\end{itemize}
+			\end{itemize}
+			\item $(\impliedby)$: \\
+			Suppose that there exist $\eta \in \Hom_{\MC^{\MC}}(\id_{\MC}, G \circ F)$ and $\ep \in \Hom_{\MD^{\MD}}(F \circ G, \id_{\MD})$ such that $\ep F \circ F \eta = \id_F$ and $G \ep \circ \eta G = \id_G$. 
+			\begin{itemize}
+				\item We note that for each $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $h \in \Hom_{\MD}(F(A), X)$, $G(h) \circ_{\MC} \eta_A \in \Hom_{\MC}(A, G(X))$. For each $A \in \Obj(\MC)$ and $X \in \Obj(\MD)$ define, define $\al_{(A,X)} \in \Hom_{\bSet}(\Hom_{\MD}(F(A), X), \Hom_{\MC}(A, G(X)))$ by $\al_{(A,X)}(h) \defeq G(h) \circ_{\MC} \eta_A$. Define $\al: \Obj(\op{\MC} \times \MD) \rightarrow \Hom_{\bSet}$ by $\al(A,X) \defeq \al_{(A, X)}$.
+				\begin{enumerate}
+					\item By construction, for each $(A,X) \in \Obj(\op{\MC} \times \MD)$, $\al_{(A,X)} \in \Hom_{\bSet}(\Hom_{\MD}(F(A), X), \Hom_{\MC}(A, G(X)))$.
+					\item Let $A,B \in \Obj(\MC)$, $X,Y \in \Obj(\MD)$, $f \in \Hom_{\MC}(A,B)$ and $g \in \Hom_{\MD}(X,Y)$. 
+					Let $h \in \Hom_{\MD}(F(B), X)$. Then
+					\begin{align*}
+						\Hom_{\MC}(f, G(g)) \circ_{\bSet} \al_{(B, X)}(h) 
+						& = \Hom_{\MC}(f, G(g))(\al_{(B, X)}(h)) \\
+						& = \Hom_{\MC}(f, G(g))(G(h) \circ_{\MC} \eta_B) \\
+						& = G(g) \circ_{\MC} (G(h) \circ_{\MC} \eta_B) \circ_{\MC} f \\
+						& = G(g \circ_{\MD} h) \circ_{\MC} (\eta_B \circ_{\MC} f) 
+					\end{align*}
+					and 
+					\begin{align*}
+						\al_{(A,Y)} \circ_{\bSet} \Hom_{\MD} (F(f), g)(h)
+						& = \al_{(A,Y)}(\Hom_{\MD} (F(f), g)(h)) \\
+						& = \al_{(A,Y)}(g \circ_{\MD} h \circ_{\MD} F(f)) \\
+						& = G(g \circ_{\MD} h \circ_{\MD} F(f)) \circ_{\MC} \eta_A \\
+						& = G(g \circ_{\MD} h) \circ_{\MC} ([G \circ F(f)] \circ_{\MC} \eta_A).
+					\end{align*}
+					Since $\eta: \id_{\MC} \Rightarrow G \circ F$, we have that $[G \circ F(f)] \circ_{\MC} \eta_A = \eta_B \circ_{\MC} f$, i.e. the following diagram commutes:
+					\[ 
+					\begin{tikzcd}
+						A  \arrow[r, "\eta_A"]  \arrow[d, "f"']  & G \circ F(A)   \arrow[d, "G \circ F(f)"] \\
+						B \arrow[r, "\eta_B"'] &  G \circ F(B) 
+					\end{tikzcd}
+					\]
+					Therefore 
+					\begin{align*}
+						\Hom_{\MC}(f, G(g)) \circ_{\bSet} \al_{(B, X)}(h) 
+						& = G(g \circ_{\MD} h) \circ_{\MC} (\eta_B \circ_{\MC} f) \\
+						& = G(g \circ_{\MD} h) \circ_{\MC} ([G \circ F(f)] \circ_{\MC} \eta_A) \\
+						& = \al_{(A,Y)} \circ_{\bSet} \Hom_{\MD} (F(f), g)(h).
+					\end{align*}
+					Since $h \in \Hom_{\MD}(F(B), X)$ is arbitrary, we have that for each $h \in \Hom_{\MD}(F(B), X)$, $\Hom_{\MC}(f, G(g)) \circ_{\bSet} \al_{(B, X)}(h) = \al_{(A,Y)} \circ_{\bSet} \Hom_{\MD} (F(f), g)(h)$. Thus $\Hom_{\MC}(f, G(g)) \circ_{\bSet} \al_{(B, X)} = \al_{(A,Y)} \circ_{\bSet} \Hom_{\MD} (F(f), g)$. Since $A,B \in \Obj(\MC)$, $X,Y \in \Obj(\MD)$, $f \in \Hom_{\MC}(A,B)$ and $g \in \Hom_{\MD}(X,Y)$ are arbitrary, we have that for each $A,B \in \Obj(\MC)$, $X,Y \in \Obj(\MD)$, $f \in \Hom_{\MC}(A,B)$ and $g \in \Hom_{\MD}(X,Y)$, $\Hom_{\MC}(f, G(g)) \circ_{\bSet} \al_{(B, X)} = \al_{(A,Y)} \circ_{\bSet} \Hom_{\MD} (F(f), g)$, i.e. the following diagram commutes:
+					\[ 
+					\begin{tikzcd}
+						\Hom_{\MD}(\op{F}(B), X)  \arrow[r, "\al_{(B,X)}"]  \arrow[d, "{\Hom_{\MD}(\op{F}(f), g)}"']  & \Hom_{\MC}(B, G(X)) \arrow[d, "{\Hom_{\MC}(f, G(g))}"] \\
+						\Hom_{\MD}(\op{F}(A), Y) \arrow[r, "\al_{(A,Y)}"'] & \Hom_{\MC}(A, G(Y)).
+					\end{tikzcd}
+					\]
+				\end{enumerate}
+				Hence $\al \in \Hom_{\bSet^{\op{\MC} \times \MD}}(\Hom_{\MD}(\op{F}(-), -), \Hom_{\MC}(-, G(-)))$.
+				\item Let $A \in \Obj(\MC)$, $X \in \Obj(\MD)$. We note that for each $g \in \Hom_{\MD}(A, G(X))$, $\ep_X \circ_{\MD} F(g) \in \Hom_{\MD}(F(A), X)$. Define $\be_{(A,X)} \in \Hom_{\bSet}(\Hom_{\MD}(A, G(X)), \Hom_{\MD}(F(A), X))$ by $\be_{(A,X)}(g) \defeq \ep_X \circ_{\MD} F(g)$. 
+				\begin{itemize}
+					\item Let $g \in \Hom_{\MD}(F(A), X)$. Since $\ep:F \circ G \Rightarrow \id_{\MD}$, we have that $g \circ_{\MD} \ep_{F(A)} = \ep_X \circ_{\MD} F \circ G(g)$, i.e. the following diagram commutes:
+					\[ 
+					\begin{tikzcd}
+						F \circ G(F(A))  \arrow[r, "\ep_{F(A)}"]  \arrow[d, "F \circ G(g)"']  & F(A)   \arrow[d, "g"] \\
+						F \circ G(X) \arrow[r, "\ep_X"'] &  X 
+					\end{tikzcd}
+					\]
+					Therefore
+					\begin{align*}
+						\be_{(A,X)} \circ_{\bSet} \al_{(A,X)}(g)
+						& = \be_{(A,X)}(\al_{(A,X)}(g)) \\
+						& = \ep_X \circ_{\MD} F(\al_{(A,X)}(g)) \\
+						& = \ep_X \circ_{\MD} F(G(g) \circ_{\MC} \eta_A) \\
+						& = \ep_X \circ_{\MD} ([F \circ G(g)] \circ_{\MD} F(\eta_A)) \\
+						& = (\ep_X \circ_{\MD} [F \circ G(g)]) \circ_{\MD} F(\eta_A) \\
+						& = (g \circ_{\MD} \ep_{F(A)}) \circ_{\MD} F(\eta_A) \\
+						& = g \circ_{\MD} (\ep_{F(A)} \circ_{\MD} F(\eta_A)) \\
+						& = g \circ_{\MD} (\ep F \circ F \eta)_A \\
+						& = g \circ_{\MD} (\id_F)_A \\
+						& = g \circ_{\MD} \id_{F(A)} \\
+						& = g \\
+						& = \id_{\Hom_{\MD}(F(A), X)}(g). 
+					\end{align*}
+					Since $g \in \Hom_{\MD}(F(A), X)$ is arbitrary, we have that for each $g \in \Hom_{\MD}(F(A), X)$, $\be_{(A,X)} \circ_{\bSet} \al_{(A,X)}(g) = \id_{\Hom_{\MD}(F(A), X)}(g)$. Thus $\be_{(A,X)} \circ_{\bSet} \al_{(A,X)} = \id_{\Hom_{\MD}(F(A), X)}$.
+					\item Let $f \in \Hom_{\MC}(A, G(X))$. Since $\eta: \id_{\MC} \Rightarrow G \circ F$, we have that $[G \circ F(f)] \circ_{\MC} \eta_A = \eta_{G(X)} \circ_{\MC} f$, i.e. the following diagram commutes:
+					\[ 
+					\begin{tikzcd}
+						A  \arrow[r, "\eta_A"]  \arrow[d, "f"']  & G \circ F(A)   \arrow[d, "G \circ F(f)"] \\
+						G(X) \arrow[r, "\eta_{G(X)}"'] &  G \circ F(G(X)) 
+					\end{tikzcd}
+					\]
+					Therefore
+					\begin{align*}
+						\al_{(A,X)} \circ_{\bSet} \be_{(A,X)}(f)
+						& = \al_{(A,X)}(\be_{(A,X)}(f)) \\
+						& = G(\be_{(A,X)}(f)) \circ_{\MC} \eta_A \\
+						& = G(\ep_X \circ_{\MD} F(f)) \circ_{\MC} \eta_A \\
+						& = (G(\ep_X) \circ_{\MC} [G \circ F(f)]) \circ_{\MC} \eta_A \\
+						& = G(\ep_X) \circ_{\MC} ([G \circ F(f)] \circ_{\MC} \eta_A) \\
+						& = G(\ep_X) \circ_{\MC} (\eta_{G(X)} \circ_{\MC} f) \\
+						& = (G \ep \circ \eta G)_X \circ_{\MC} f) \\
+						& = (\id_G)_X \circ_{\MC} f) \\
+						& = \id_{G(X)} \circ_{\MC} f) \\ 
+						& = f \\
+						& = \id_{\Hom_{\MC}(A, G(X))}(f).
+					\end{align*}
+					Since $f \in \Hom_{\MC}(A, G(X))$ is arbitrary, we have that for each $f \in \Hom_{\MC}(A, G(X))$, $\al_{(A,X)} \circ_{\bSet} \be_{(A,X)}(f) = \id_{\Hom_{\MC}(A, G(X))}(f)$. Thus $\al_{(A,X)} \circ_{\bSet} \be_{(A,X)} = \id_{\Hom_{\MC}(A, G(X))}$. 
+				\end{itemize}
+				Since $\be_{(A,X)} \circ_{\bSet} \al_{(A,X)} = \id_{\Hom_{\MD}(F(A), X)}$ and $\al_{(A,X)} \circ_{\bSet} \be_{(A,X)} = \id_{\Hom_{\MC}(A, G(X))}$, we have that $\al_{(A,X)} \in \Iso_{\bSet}(\Hom_{\MD}(F(A), X), \Hom_{\MC}(A, G(X)))$. Since $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ are arbitrary, we have that for each $A \in \Obj(\MC)$, $X \in \Obj(\MD)$, $\al_{(A,X)} \in \Iso_{\bSet}(\Hom_{\MD}(F(A), X), \Hom_{\MC}(A, G(X)))$. \tcr{ref ex in section on natural isomorphisms} implies that $\al \in \Iso_{\bSet^{\op{\MC} \times \MD}}(\Hom_{\MD}(\op{F}(-), -), \Hom_{\MC}(-, G(-)))$. Therefore $(F,G)$ is an adjunction.
+			\end{itemize}
+		\end{itemize}
+	\end{proof}
+	
+	\begin{defn}
+		Let $\MC$, $\MD$ be categories.
+		\begin{itemize}
+			\item 
+			\begin{itemize}
+				\item Let $F: \MC \rightarrow \MD$. Then $F$ is said to be a \tbf{left adjoint} if there exists $G: \MD \rightarrow \MC$ such that $(F,G)$ is an adjunction.
+				\item Let $G: \MD \rightarrow \MC$. Then $G$ is said to be a \tbf{right adjoint} if there exists $F: \MC \rightarrow \MD$ such that $(F,G)$ is an adjunction.
+			\end{itemize}
+			\item Let $F: \MC \rightarrow \MD$ and $G: \MD \rightarrow \MC$. Then 
+			\begin{itemize}
+				\item $F$ is said to be a \tbf{left adjoint of $G$} if $(F, G)$ is an adjunction,
+				\item $G$ is said to be a \tbf{right adjoint of $F$} if $(F, G)$ is an adjunction.
+			\end{itemize}
+		\end{itemize}
+	\end{defn}
+	
+	\begin{ex}
+		Let $\MC$, $\MD$ be categories, $F: \MC \rightarrow \MD$ and $G: \MD \rightarrow \MC$. Then
+		\begin{enumerate}
+			\item $F$ is a left adjoint iff for each $X \in \Obj(\MD)$, there exists $A \in \Obj(\MC)$ and $f \in \Hom_{\MD}(F(A), X)$ such that $(A, f)$ is a universal morphism from $F$ to $X$.
+			\item $G$ is a right adjoint iff for each $A \in \Obj(\MC)$, there exists $X \in \Obj(\MD)$ and $g \in \Hom_{\MC}(A, G(X))$ such that $(X, g)$ is a universal morphism from $A$ to $G$.
+		\end{enumerate}
+	\end{ex}
+	
+	\begin{proof}\
+		\begin{enumerate}
+			\item 
+			\begin{itemize}
+				\item $(\implies)$: \\
+				Suppose that $F$ is a left adjoint. Let $X \in \Obj(\MD)$. Since $F:\MC \rightarrow \MD$ is a left adjoint, there exists $G: \MD \rightarrow \MC$ such that $(F, G)$ is an adjunction. Thus there exists $\al \in \Iso_{\bSet^{\op{\MC} \times \MD}}(\Hom_{\MD}(F(-), -), \Hom_{\MC}(-, G(-)))$. \tcr{ref prev ex} implies that there exists $\eta \in \Hom_{\MC^{\MC}}(\id_{\MC}, G \circ F)$ and $\ep \in \Hom_{\MD^{\MD}}(F \circ G, \id_{\MD})$ such that $\ep F \circ F \eta = \id_F$ and $G \ep \circ \eta G = \id_G$. Define $A \in \Obj(\MC)$ and  
+				\begin{align*}
+					g 
+					& \in \Hom_{\MD}(F(A), X) \\
+					& = \Hom_{\MD}(F \circ G(X), X)
+				\end{align*}
+				by $A \defeq G(X)$ and $g \defeq \ep_X$. Let $A' \in \Obj(\MC)$ and $g' \in \Hom_{\MD}(F(A'), X)$. 
+				\begin{itemize}
+					\item \tbf{existence:} \\
+					Define 
+					\begin{align*}
+						\phi 
+						& \in \Hom_{\MC}(A', A) \\
+						& = \Hom_{\MC}(A', G(X))
+					\end{align*}
+					by $\phi \defeq \al_{(A', X)}(g')$. Then \tcr{ref hint in prev ex} implies that
+					\begin{align*}
+						g \circ_{\MD} F(\phi)
+						& = \ep_X \circ_{\MD} F(\al_{(A', X)}(g')) \\
+						& = \al_{(A',X)}^{-1}(\al_{(A', X)}(g')) \\
+						& = \al_{(A',X)}^{-1} \circ_{\bSet} \al_{(A', X)}(g') \\
+						& = g'. 
+					\end{align*}
+					\item \tbf{uniqueness:} \\
+					Let $\phi_0 \in \Hom_{\MD}(F(A'), X)$. Suppose that $g \circ_{\MD} F(\phi_0) = g'$. Then \tcr{ref hint in prev ex} again implies that
+					\begin{align*}
+						\al_{(A',X)}^{-1}(\phi_0)
+						& = \ep_X \circ_{\MD} F(\phi_0) \\
+						& = g \circ_{\MD} F(\phi_0) \\
+						& = g' \\
+						& = g \circ_{\MD} F(\phi) \\
+						& = \ep_X \circ_{\MD} F(\phi) \\
+						& = \al_{(A',X)}^{-1}(\phi).
+					\end{align*}  
+					Thus $\phi_0 = \phi$. Since $\phi_0 \in \Hom_{\MD}(F(A'), X)$ with $g \circ_{\MD} F(\phi_0) = g'$ is arbitrary, we have that for each $\phi_0 \in \Hom_{\MD}(F(A'), X)$, $g \circ_{\MD} F(\phi_0) = g'$ implies that $\phi_0 = \phi$.
+				\end{itemize}
+				Since $A' \in \Obj(\MC)$ and $g' \in \Hom_{\MD}(F(A'), X)$ are arbitrary, we have that for each $A' \in \Obj(\MC)$ and $g' \in \Hom_{\MD}(F(A'), X)$, there exists a unique $\phi \in \Hom_{\MC}(A', A)$ such that $g \circ_{\MD} F(\phi) = g$, i.e. the following diagram commutes:
+				\[ 
+				\begin{tikzcd}
+					A' \arrow[d, "\phi"', dashed] \\
+					A  
+				\end{tikzcd}
+				\quad
+				\begin{tikzcd}[baseline= 7]
+					F(A')  \arrow[d, "F(\phi)"', dashed]  \arrow[dd, "g'"', bend left=60, swap]   \\
+					F(A) \arrow[d, "g"']                       \\
+					X
+				\end{tikzcd}
+				\] 
+				Thus $(A, g)$ is a universal morphism from $F$ to $X$. Since $X \in \Obj(\MD)$ is arbitrary, we have that for each $X \in \Obj(\MD)$, there exists $A \in \Obj(\MC)$ and $g \in \Hom_{\MD}(F(A), X)$ such that $(A, g)$ is a universal morphism from $F$ to $X$.
+				\item $(\impliedby)$: \\
+				Suppose that for each $X \in \Obj(\MD)$, there exists $A \in \Obj(\MC)$ and $g \in \Hom_{\MD}(F(A), X)$ such that $(A, g)$ is a universal morphism from $F$ to $X$. 
+				\begin{itemize}
+					\item \tcr{The axiom of choice} implies that there exists $G_0:\Obj(\MD) \rightarrow \Obj(\MC)$ and $\ep:\Obj(\MD) \rightarrow \Hom_{\MD}$ such that for each $X \in \Obj(\MD)$, $\ep_X \in \Hom_{\MD}(F(G_0(X)), X)$ and $(G_0(X), \ep_X)$ is a universal morphism from $F$ to $X$. 
+					\item Let $X,Y \in \Obj(\MD)$. For each $g \in \Hom_{\MD}(X,Y)$, define $\MG^{X,Y}_g \subset \Hom_{\MC}(G_0(X), G_0(Y))$ by 
+					$$\MG^{X,Y}_g \defeq \{\phi \in \Hom_{\MC}(G_0(X), G_0(Y)): \ep_Y \circ_{\MD} F(\phi) = g \circ_{\MD} \ep_X\}$$ 
+					Let $g \in \Hom_{\MD}(X,Y)$. Since $(G_0(Y), \ep_Y)$ is a universal morphism from $F$ to $Y$, $G_0(X) \in \Obj(\MC)$ and $g \circ_{\MD} \ep_X \in \Hom_{\MD}(F(G_0(X)), Y)$, we have that $\# \MG^{X,Y}_g = 1$. Since $g \in \Hom_{\MD}(X,Y)$ is arbitrary, we have that for each $g \in \Hom_{\MD}(X,Y)$, $\# \MG^{X,Y}_g = 1$. \tcr{ref ex about axiom of choice in set theory section} implies that there exists a unique $G_1^{X,Y}: \Hom_{\MD}(X,Y) \rightarrow \Hom_{\MC}(G_0(X), G_0(Y))$ such that for each $g \in \Hom_{\MD}(X,Y)$, $\MG^{X,Y}_g = \{G_1^{X,Y}(g)\}$. Define $G_1: \Hom_{\MD} \rightarrow \Hom_{\MC}$ by $G_1 \defeq  \l G_1^{X,Y} \r_{(X,Y) \in \Obj(\MD)^2}$ \tcr{(decide on notation for (internal) cotuple)} \\
+					\tcr{make note in beginning that $(X,Y) \neq (X',Y')$ implies $\Hom_{\MD}(X,Y) \cap \Hom_{X',Y'} = \varnothing$ since $\Hom_{\MD}(X,Y) = \dom_{\MD}^{-1}(\{X\}) \cap \cod_{\MD}^{-1}(\{Y\}) = \l \dom_{\MD}, \cod_{\MD}\r^{-1}(\{(X,Y)\})$ and $\Hom_{\MD} = \coprod\limits_{(X,Y) \in \Obj(\MD)^2}^{\circ} \Hom_{\MD}(X,Y)$ } \\
+					\begin{enumerate}
+						\item By construction, for each $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$, 
+						\begin{align*}
+							G_1(g) 
+							& = G_1^{X,Y}(g) \\
+							& \in \Hom_{\MC}(G_0(X), G_0(Y)).
+						\end{align*}
+						\item Let $X,Y,Z \in \Obj(\MD)$, $g \in \Hom_{\MD}(X,Y)$ and $h \in \Hom_{\MD}(Y,Z)$. Since
+						\begin{align*}
+							\ep_Z \circ_{\MD} F(G_1(h) \circ_{\MC} G_1(g)) 
+							& = \ep_Z \circ_{\MD} [F(G_1(h)) \circ_{\MD} F(G_1(g))] \\
+							& = [\ep_Z \circ_{\MD} F(G_1(h))] \circ_{\MD} F(G_1(g)) \\
+							& = [h \circ_{\MD} \ep_Y]  \circ_{\MD} F(G_1(g)) \\
+							& = h \circ_{\MD} [\ep_Y \circ_{\MD} F(G_1(g))] \\
+							& = h \circ_{\MD} [g \circ_{\MD} \ep_X] \\
+							& = [h \circ_{\MD} g] \circ_{\MD} \ep_X,
+						\end{align*}
+						we have that
+						\begin{align*}
+							G_1(h) \circ_{\MC} G_1(g)
+							& \in \MG^{X,Z}_{h \circ_{\MD} g} \\
+							& = \{G_1(h \circ_{\MD} g)\}.
+						\end{align*}
+						Therefore $G_1(h \circ_{\MD} g) = G_1(h) \circ_{\MC} G_1(g)$. Since $X,Y,Z \in \Obj(\MD)$, $g \in \Hom_{\MD}(X,Y)$ and $h \in \Hom_{\MD}(Y,Z)$ are arbitrary, we have that for each $X,Y,Z \in \Obj(\MD)$, $g \in \Hom_{\MD}(X,Y)$ and $h \in \Hom_{\MD}(Y,Z)$, $G_1(h \circ_{\MD} g) = G_1(h) \circ_{\MC} G_1(g)$.
+						\item Let $X \in \Obj(\MC)$. Since 
+						\begin{align*}
+							\ep_X \circ_{\MD} F(\id_{G_0(X)})
+							& = \ep_X \circ_{\MD} \id_{F(G_0(X))} \\
+							& = \ep_X \\
+							& = \id_X \circ \ep_X,
+						\end{align*} 
+						we have that 
+						\begin{align*}
+							\id_{G_0(X)}
+							& \in \MG^{X,X}_{\id_X} \\
+							& = \{G_1(\id_X)\}.
+						\end{align*}
+						Therefore $G_1(\id_X) = \id_{G_0(X)}$. Since $X \in \Obj(\MC)$ is arbitrary, we have that for each $X \in \Obj(\MC)$, $G_1(\id_X) = \id_{G_0(X)}$. 
+					\end{enumerate}
+					Thus $(G_0, G_1):\MD \rightarrow \MC$ is a functor. Write $G = (G_0, G_1)$. 
+				\end{itemize}
+				Let $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$. Since $\MG^{X,Y}_g = \{G(g)\}$, we have that 
+				\begin{align*}
+					\ep_Y \circ_{\MD} F \circ G(g) 
+					& = \ep_Y \circ_{\MD} F(G(g)) \\
+					& = g \circ_{\MD} \ep_X \\
+					& = \id_{\MD}(g) \circ_{\MD} \ep_X.
+				\end{align*} 
+				Since $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$ are arbitrary, we have that for each $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$, $\ep_Y \circ_{\MD} F \circ G(g) = \id_{\MD}(g) \circ_{\MD} \ep_X$, i.e. the following diagram commutes:
+				\[ 
+				\begin{tikzcd}
+					F \circ G(X)  \arrow[r, "\ep_X"]  \arrow[d, "F \circ G(g)"']  & \id_{\MD}(X)  \arrow[d, "\id_{\MD}(g)"] \\
+					F \circ G(Y) \arrow[r, "\ep_Y"'] &  \id_{\MD}(Y).  
+				\end{tikzcd}
+				\]
+				Hence $\ep : F \circ G \Rightarrow \id_{\MD}$. We note that for each $A \in \Obj(\MC)$, $X \in \Obj(\MD)$ and $h \in \Hom_{\MC}(A, G(X))$, $\ep_X \circ_{\MD} F(h) \in  \Hom_{\MD}(F(A), X)$. For each $A \in \Obj(\MC)$ and $X \in \Obj(\MD)$ define $\be_{(A,X)}: \Hom_{\MC}(A, G(X)) \rightarrow \Hom_{\MD}(F(A), X)$ by $\be_{(A,X)}(h) \defeq \ep_X \circ_{\MD} F(h)$. Define $\be: \Obj(\op{\MC} \times \MD) \rightarrow \Hom_{\bSet}$ by $\be(A,X) \defeq \be_{(A, X)}$. 
+				\begin{enumerate}
+					\item By construction, for each $(A,X) \in \Obj(\op{\MC}, \MD)$, $\be_{(A,X)}: \Hom_{\MC}(A, G(X)) \rightarrow \Hom_{\MD}(F(A), X)$.
+					\item Let $A,B \in \Obj(\MC)$, $X,Y \in \Obj(\MD)$, $f \in \Hom_{\MC}(A,B)$ and $g \in \Hom_{\MD}(X,Y)$. Since for each $h \in \Hom_{\MC}(B, G(X))$, 
+					\begin{align*}
+						\Hom_{\MD}(F(f), g) \circ_{\bSet} \beta_{(B,X)}(h)
+						& = \Hom_{\MD}(F(f), g)(\beta_{(B,X)}(h)) \\
+						& = \Hom_{\MD}(F(f), g)(\ep_X \circ_{\MD} F(h)) \\
+						& = g \circ_{\MD} [\ep_X \circ_{\MD} F(h)] \circ_{\MD} F(f) \\
+						& = [g \circ_{\MD} \ep_X] \circ_{\MD} F(h) \circ_{\MD} F(f) \\
+						& = [\ep_Y \circ_{\MD} F \circ G(g)] \circ_{\MD} F(h) \circ_{\MD} F(f) \quad \text{(since $\ep: F \circ G \Rightarrow \id_{\MD}$)} \\
+						& = \ep_Y \circ_{\MD} [F \circ G(g) \circ_{\MD} F(h) \circ_{\MD} F(f)] \\
+						& = \ep_Y \circ_{\MD} F(G(g) \circ_{\MC} h \circ_{\MC} f) \\
+						& = \be_{(B,Y)}(G(g) \circ_{\MC} h \circ_{\MC} f) \\
+						& = \be_{(B,Y)}(\Hom_{\MD}(f, G(g))(h)) \\
+						& = \be_{(B,Y)} \circ_{\bSet} \Hom_{\MD}(f, G(g))(h),
+					\end{align*}
+					we have that $\Hom_{\MD}(F(f), g) \circ_{\bSet} \beta_{(B,X)} = \be_{(B,Y)} \circ_{\bSet} \Hom_{\MD}(f, G(g))$. Since $A,B \in \Obj(\MC)$, $X,Y \in \Obj(\MD)$, $f \in \Hom_{\MC}(A,B)$ and $g \in \Hom_{\MD}(X,Y)$ are arbitrary, we have that for each $A,B \in \Obj(\MC)$, $X,Y \in \Obj(\MD)$, $f \in \Hom_{\MC}(A,B)$ and $g \in \Hom_{\MD}(X,Y)$, $\Hom_{\MD}(F(f), g) \circ_{\bSet} \beta_{(B,X)} = \be_{(B,Y)} \circ_{\bSet} \Hom_{\MD}(f, G(g))$, i.e. the following diagram commutes:
+					\[ 
+					\begin{tikzcd}
+						\Hom_{\MC}(B, G(X))  \arrow[r, "\be_{(B,X)}"]  \arrow[d, "{\Hom_{\MC}(f, G(g))}"']  & \Hom_{\MD}(\op{F}(B), X) \arrow[d, "{\Hom_{\MD}(\op{F}(f), g)}"] \\
+						\Hom_{\MC}(A, G(Y)) \arrow[r, "\be_{(A,Y)}"'] & \Hom_{\MD}(\op{F}(A), Y).
+					\end{tikzcd}
+					\]
+				\end{enumerate}
+				Hence $\be \in \Hom_{\bSet^{\op{\MC} \times \MD}} (\Hom_{\MC}(-, G(-)), \Hom_{\MD}(\op{F}(-), -))$. Let $(A, X) \in \Obj(\op{\MC} \times \MD)$. 
+				\begin{itemize}
+					\item \tbf{Injectivity:}
+					Let $h_1, h_2 \in \Hom_{\MC}(A, G(X))$. Suppose that $\be_{(A,X)}(h_1) = \be_{(A,X)}(h_2)$. Define $g_1 \in \Hom_{\MC}(F(A), X)$ by $g_1 \defeq \be_{(A,X)}(h_1)$. Then 
+					\begin{align*}
+						\ep_X \circ_{\MD} F(h_1) 
+						& = \be_{(A,X)}(h_1) \\
+						& = g_1
+					\end{align*}
+					and 
+					\begin{align*}
+						\ep_X \circ_{\MD} F(h_2)
+						& = \be_{(A,X)}(h_2) \\
+						& = \be_{(A,X)}(h_1) \\
+						& = \ep_X \circ_{\MD} F(h_1) \\
+						& = g_1,
+					\end{align*}
+					i.e. the following diagrams commute:
+					\[ 
+					\begin{tikzcd}
+						A \arrow[d, "h_1"', dashed] \\
+						G(X)  
+					\end{tikzcd}
+					\quad
+					\begin{tikzcd}[baseline= 7]
+						F(A)  \arrow[d, "F(h_1)"', dashed]  \arrow[dd, "g_1"', bend left=60, swap]   \\
+						F (G(X)) \arrow[d, "\ep_X"']                       \\
+						X
+					\end{tikzcd}
+					\quad \quad \quad \quad 
+					\begin{tikzcd}
+						A \arrow[d, "h_2"', dashed] \\
+						G(X)  
+					\end{tikzcd}
+					\quad
+					\begin{tikzcd}[baseline= 7]
+						F(A)  \arrow[d, "F(h_2)"', dashed]  \arrow[dd, "g_1"', bend left=60, swap]   \\
+						F (G(X)) \arrow[d, "\ep_X"']                       \\
+						X
+					\end{tikzcd}
+					\] 
+					Since $(G(X), \ep_X)$ is a universal morphism from $F$ to $X$, we have that $h_1 = h_2$. Since $h_1, h_2 \in \Hom_{\MC}(A, G(X))$ with $\be_{(A,X)}(h_1) = \be_{(A,X)}(h_2)$ are arbitrary, we have that for each $h_1, h_2 \in \Hom_{\MC}(A, G(X))$, $\be_{(A,X)}(h_1) = \be_{(A,X)}(h_2)$ implies that $h_1 = h_2$. Thus $\be_{(A,X)}$ is injective.  
+					\item \tbf{Surjectivity:}
+					Let $g \in \Hom_{\MC}(F(A), X)$. Since Since $(G(X), \ep_X)$ is a universal morphism from $F$ to $X$, there exists a unique $\phi \in \Hom_{\MD}(A, G(X))$ such that 
+					\begin{align*}
+						\be_{(A,X)}(\phi)
+						& = \ep_X \circ_{\MD} F(\phi) \\
+						& = g.
+					\end{align*}
+					Since $g \in \Hom_{\MC}(F(A), X)$ is arbitrary, we have that for each $g \in \Hom_{\MC}(F(A), X)$, there exists $\phi \in \Hom_{\MD}(A, G(X))$ such that $\be_{(A,X)}(\phi) = g$. Thus $\be_{(A,X)}$ is surjective.
+				\end{itemize}
+				Hence $\be_{(A,X)}$ is a bijection. Since $(A, X) \in \Obj(\op{\MC} \times \MD)$ is arbitrary, we have that for each $(A, X) \in \Obj(\op{\MC} \times \MD)$, $\be_{(A,X)} \in \Iso_{\bSet}(\Hom_{\MC}(A, G(X)), \Hom_{\MC}(\op{F}(A), X))$. \tcr{ref ex in natural isomorphism section} then implies that $\be \in \Iso_{\bSet^{\op{\MC} \times \MD}} (\Hom_{\MC}(-, G(-)), \Hom_{\MD}(\op{F}(-), -))$. Thus $(F, G)$ is an adjunction and $F$ is a left adjoint.
+			\end{itemize}
+			\item \tcr{Use duality, make/ref exercise that $G$ is right adjoint iff $\op{G}$ is a left adjoint or something like that }
+		\end{enumerate}
+		\tcr{FINISH!!!}
+	\end{proof}
+	
+	\begin{ex}
+		Let $\MC$, $\MD$ be categories, $F, F': \MC \rightarrow \MD$ and $G, G': \MD \rightarrow \MC$.
+		\begin{enumerate}
+			\item If $G, G'$ are right adjoints of $F$, then $\Iso_{\MC^{\MD}}(G, G') \neq \varnothing$.
+			\item If $F, F'$ are leftt adjoints of $G$, then $\Iso_{\MD^{\MC}}(F, F') \neq \varnothing$.
+		\end{enumerate}
+	\end{ex}
+	
+	\begin{proof}\
+		\begin{enumerate}
+			\item Suppose that $G, G'$ are right adjoints of $F$. Then $(F, G)$ and $(F, G')$ are adjunctions. Thus there exists $\eta \in \Hom_{\MC^{\MC}}(\id_{\MC}, G \circ F)$, $\ep \in \Hom_{\MD^{\MD}}(F \circ G, \id_{\MD})$, $\eta \in \Hom_{\MC^{\MC}}(\id_{\MC}, G' \circ F)$, $\ep' \in \Hom_{\MD^{\MD}}(F \circ G', \id_{\MD})$ such that $\ep F \circ F \eta = \id_F$, $G \ep \circ \eta G = \id_G$, $\ep' F \circ F \eta' = \id_F$ and $G' \ep' \circ \eta' G' = \id_G$. 
+			\begin{itemize}
+				\item \tcr{ref ex about whiskering natural transformations} then implies that $\eta'G \in \Hom_{\MD^{\MD}}(G, G' \circ F \circ G)$ and $G'\ep \in \Hom_{\MD^{\MD}}(G' \circ F \circ G, G')$. Thus $G'\ep \circ \eta'G \in \Hom_{\MD^{\MD}}(G, G')$.
+				\item Similarly, \tcr{ref ex about whiskering natural transformations} implies that 
+			\end{itemize}
+			
+			Let $X,Y \in \Obj(\MD)$ and $g \in \Hom_{\MD}(X,Y)$. Since $G'$
+			\begin{align*}
+				d
+			\end{align*}
+			\item 
+		\end{enumerate}
+		\tcr{FINISH!!!}
+	\end{proof}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\newpage
+	\section{Monads}
 	
 	\begin{defn}
 		Let $\MC \in \Obj(\bCat)$, $T \in \End_{\bCat}(X)$, $\eta: \id_{\MC} \Rightarrow T$ and $\mu: T^2 \Rightarrow T$. Then $(T, \eta, \mu)$ is said to be a \tbf{monad on $\MC$} if 
@@ -9618,12 +10867,22 @@
 	
 	
 	
-	
 	\chapter{Monoidal Categories}
 	
 	\begin{defn}
 		Let $\MC$ be a category, $\otimes : \MC \times \MC \rightarrow \MC$, $\rho: (- \otimes -) \otimes \cdot \Rightarrow - \otimes (- \otimes -)$.
 	\end{defn}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
@@ -9647,6 +10906,47 @@
 	\begin{itemize}
 		\item look into the schroder bernstein property \href{https://en.wikipedia.org/wiki/Schr%C3%B6der%E2%80%93Bernstein_property}{wikipedia}
 	\end{itemize}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\part{Enriched Category Theory}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	

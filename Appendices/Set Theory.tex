@@ -615,7 +615,7 @@
 \end{defn}
 
 \begin{ex}
-	Let $A, B$ be sets, $E \subset A$, $F \subset B$ and $R \in \MR(A, B)$. Then $R|_B$ is a restriction of $R$.
+	Let $A, B$ be sets, $E \subset A$, $F \subset B$ and $R \in \MR(A, B)$. Then $R|_{E \times F}$ is a restriction of $R$.
 \end{ex}
 
 \begin{proof}
@@ -670,7 +670,7 @@
 
 \subsection{Products of Relations}
 
-\begin{defn}
+\begin{defn} 
 	Let $(A_j)_{j \in [n]}, (B_j)_{j \in [n]}$ be sets and $(R_j)_{j \in [n]} \in \prod\limits_{j \in [n]} \MR(A_j,B_j)$. We define the \tbf{product relation of $(R_j)_{j \in [n]}$}, denoted $\prodrel\limits_{j \in [n]} R_j \in \MR \bigg( \prod\limits_{j \in [n]} A_j, \prod\limits_{j \in [n]} B_j \bigg)$, by 
 	$$ \prodrel\limits_{j \in [n]} R_j \defeq \bigg \{ ((a_j)_{j \in [n]}, (b_j)_{j \in [n]}) \in \bigg( \prod\limits_{j \in [n]} A_j \bigg) \times \bigg( \prod\limits_{j \in [n]} B_j \bigg): \text{for each $j \in [n]$, $(a_j,b_j) \in R_j$} \bigg \}.$$
 \end{defn}
@@ -828,115 +828,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-\subsection{Subrelations}
-
-\begin{ex}
-	Let $A$ be a set, $B \subset A$ and $R \in \MR^2(A)$. Then 
-	$(R^*)|_B = (R|_B)^*$
-\end{ex}
-
-\begin{proof}
-	Clear by \tcr{prev ex in section on binary hetero relations}. 
-\end{proof}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 \newpage
 \chapter{Operations}
 
@@ -1019,7 +910,7 @@
 
 \section{Introduction}
 
-\begin{note}
+\begin{note} \tcr{move to section on homogeneous binary relations?}
 	Let $X$ be a set and $\nu \in \MR^2(X)$. When the context is clear, we may write $a \nu b$ in place of $(a,b) \in \nu$.
 \end{note}
 
@@ -1386,6 +1277,125 @@
 
 
 
+\newpage
+\section{Subrelations}
+
+\begin{ex}
+	Let $X$ be a set, $\th \in \Equi(X)$ and $U \subset X$. Then $\th|_U \in \Equi(U)$.
+\end{ex}
+
+\begin{proof}\
+	\begin{enumerate}
+		\item Since $\th \in \Equi(X)$ and $U \subset X$, we have that $\th$ is reflexive and for each $a \in U$,
+		\begin{align*}
+			(a,a)
+			& \in \Del_U \\
+			& = \Del_U \cap U^2 \\
+			& \subset \Del_X \cap U^2 \\
+			& \subset \th \cap U^2 \\
+			& = \th|_U.
+		\end{align*}
+		\item Since $\th \in \Equi(X)$, we have that $\th$ is symmetric and for each $a,b \in U$
+		\begin{align*}
+			(a,b) \in \th|_U 
+			& \iff (a,b) \in \th \cap U^2 \\
+			& \iff \text{$(a,b) \in \th$ and $(a,b) \in U^2$} \\
+			& \implies \text{$(b,a) \in \th$ and $(a,b) \in U^2$} \\
+			& \iff (b,a) \in \th \cap U^2 \\
+			& \iff (b,a) \in \th|_U.
+		\end{align*}
+		\item 
+		Since $\th \in \Equi(X)$, we have that $\th$ is transitive and for each $a,b,c \in U$, 
+		\begin{align*}
+			\text{$(a,b) \in \th|_U$ and $(b,c) \in \th|_U$}
+			& \text{$(a,b) \in \th \cap U^2$ and $(b,c) \in \th \cap U^2$} \\  
+			& \text{$(a,b), (b,c) \in \th$ and $(a,b), (b,c) \in U^2$} \\ 
+			& \implies \text{$(a,c) \in \th$ and $(a,c) \in U^2$} \\
+			& \iff (a,c) \in \th \cap U^2 \\
+			& \iff (a,c) \in \th|_U.
+		\end{align*}
+	\end{enumerate}
+	Thus $\th|_U \in \Equi(U)$.
+\end{proof}
+
+\begin{ex}
+	Let $X$ be a set, $\th \in \Equi(X)$ and $U \subset X$, Then for each $x \in U$, $[x]_{\th|_U} = [x]_{\th} \cap U$. \tcr{maybe need to define equivalence classes or reference intro to math notes}
+\end{ex}
+
+\begin{proof}
+	Let $x \in U$.
+	\begin{itemize}
+		\item Let $a \in [x]_{\th|_U}$. Then  
+		\begin{align*}
+			(a,x) 
+			& \in \th|_U \\
+			& = \th \cap U^2.
+		\end{align*}
+		Thus $(a,x) \in \th$ and $a,x \in U$. Hence $a \in [x]_{\th} \cap U$. Since $a \in [x]_{\th|_U}$ is arbitrary, we have that for each $a \in [x]_{\th|_U}$, $a \in [x]_{\th} \cap U$. Therefore $[x]_{\th|_U} \subset [x]_{\th} \cap U$.
+		\item Let $a \in [x]_{\th} \cap U$. Then $(a,x) \in \th$ and $a \in U$. Since $x \in U$, we have that 
+		\begin{align*}
+			(a,x) 
+			& \in \th \cap U^2 \\
+			& = \th|_U.
+		\end{align*}
+		Thus $a \in [x]_{\th|_U}$. Since $a \in [x]_{\th} \cap U$ is arbitrary, we have that for each $a \in [x]_{\th} \cap U$, $[x]_{\th|_U}$. Therefore $[x]_{\th} \cap U \subset [x]_{\th|_U}$.
+	\end{itemize}
+	Since $[x]_{\th|_U} \subset [x]_{\th} \cap U$ and $[x]_{\th} \cap U \subset [x]_{\th|_U}$, we have that $[x]_{\th|_U} = [x]_{\th} \cap U$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1570,6 +1580,80 @@
 	\end{itemize}
 \end{proof}
 
+\begin{ex}
+	Let $X$ be a set, $\th \in \Equi(X)$ and $U,V \subset X$. Suppose that $U \subset V$. Then 
+	\begin{enumerate}
+		\item $\iota_U^V$ is $(\th|_U, \th|_V)$-invariant,
+		\item 
+		\begin{enumerate}
+			\item $\iota_U^V / (\th|_U, \th|_V)$ is injective.
+			\item $V = \Sat(U, \pi_{\th})$ implies that $\iota_U^V / (\th|_U, \th|_V)$ is surjective.
+		\end{enumerate}
+	\end{enumerate}
+	\tcr{make/ref ex that if $V = \Sat(U, \pi_{\th})$, then for each $y \in V$, there exists $x \in U$ such that $[y]_{\th} = [x]_{\th}$.}
+\end{ex}
+
+\begin{proof}\
+	\begin{enumerate}
+		\item For each $a,b \in U$, 
+		\begin{align*}
+			(a,b) \in \th|_U
+			& \iff (a,b) \in \th \cap U^2 \\
+			& \iff \text{$(a,b) \in \th$ and $(a,b) \in U^2$} \\
+			& \implies \text{$(a,b) \in \th$ and $(a,b) \in V^2$} \quad \text{since $U \subset V$} \\
+			& \iff (a,b) \in \th \cap V^2 \\
+			& \iff (a,b) \in \th|_V \\
+			& \iff (\iota_U^V(a), \iota_U^V(b)) \in \th|_V \quad \text{since for each $x \in U$, $\iota_U^V(x) = x$}.
+		\end{align*}  
+		Thus $\iota_U^V$ is $(\th|_U, \th|_V)$-invariant.
+		\item Set $\ol{\iota}_U^V \defeq \iota_U^V / (\th|_U, \th|_V)$. By \tcr{definition}, for each $x \in U$, 
+		\begin{align*}
+			\ol{\iota}_U^V([x]_{\th|_U}) \\
+			& = \ol{\iota}_U^V \circ \pi_{\th|_U}(x) \\
+			& = \pi_{\th|_V} \circ \iota_U^V(x) \\
+			& = \pi_{\th|_V} (x) \\
+			& = [x]_{\th|_V}.
+		\end{align*}
+		Suppose that $V = \Sat(U, \pi_{\th})$. 
+		\begin{enumerate}
+			\item Let $a_1, a_2 \in U/\th|_U$. Suppose that $\ol{\iota}_U^V(a_1) = \ol{\iota}_U^V(a_2)$. Then there exists $x_1, x_2 \in U$ such that $a_1 = [x_1]_{\th|_U}$ and $a_2 = [x_2]_{\th|_U}$. \tcr{ref ex in subrelation subsection of equivalence relations section about $[x_1]_{\th|_U} = [x_1]_{\th} \cap U$} implies that 
+			\begin{align*}
+				[x_1]_{\th} \cap V
+				& = [x_1]_{\th|_V} \\
+				& = \ol{\iota}_U^V([x_1]_{\th|_U}) \\
+				& = \ol{\iota}_U^V(a_1) \\
+				& = \ol{\iota}_U^V(a_2) \\
+				& = [x_2]_{\th|_V} \\
+				& = [x_2]_{\th} \cap V. 
+			\end{align*}
+			Thus 
+			\begin{align*}
+				x_1
+				& \in [x_2]_{\th} \cap V \\
+				& \subset [x_2]_{\th}.
+			\end{align*}
+			Since $X/\th \in \Part(X)$, we have that $[x_1]_{\th} = [x_2]_{\th}$ and therefore 
+			\begin{align*}
+				a_1
+				& = [x_1]_{\th|_U} \\
+				& = [x_1]_{\th} \cap U \\
+				& = [x_2]_{\th} \cap U \\
+				& = [x_2]_{\th|_U} \\
+				& = a_2. 
+			\end{align*}
+			Since $a_1, a_2 \in U/\th|_U$ with $\ol{\iota}_U^V(a_1) = \ol{\iota}_U^V(a_2)$ are arbitrary, we have that for each $a_1, a_2 \in U/\th|_U$, $\ol{\iota}_U^V(a_1) = \ol{\iota}_U^V(a_2)$ implies that $a_1 = a_2$. Thus $\ol{\iota}_U^V$ is injective.  
+			\item Suppose that $V = \Sat(U, \pi_{\th})$. Let $b \in V/ \th|_V$. Then there exists $y \in V$ such that $b = [x]_{\th|_V}$. Since $V = \Sat(U, \pi_{\th})$, \tcr{ref ex in set theory quotients section of algebra notes} implies that there exists $x \in U$ such that $b = [y]_{\th} = [x]_{\th}$. Define $a \in U/ \th|_U$ by $a \defeq [x]_{\th|_U}$. Then 
+			\begin{align*}
+				\ol{\iota}_U^V(a)
+				& = \ol{\iota}_U^V([x]_{\th|_U}) \\
+				& = [x]_{\th|_V} \\
+				& = b.
+			\end{align*}
+			Since $b \in V/ \th|_V$ is arbitrary, we have that for each $b \in V/ \th|_V$, there exists $a \in U/ \th|_U$ such that $\ol{\iota}_U^V(a) = b$. Thus $\ol{\iota}_U^V$ is surjective. 
+		\end{enumerate}
+	\end{enumerate}
+\end{proof}
+
 \begin{defn}
 	Let $X, Y \in \Set$, $\th_X \in \Equi(X)$, $\th_Y \in \Equi(Y)$ and $f:X \rightarrow Y$. Suppose that $f$ is $(\th_X, \th_Y)$-invariant. We define the \tbf{quotient of $f$ by $(\th_X, \th_Y)$}, denoted $f/(\th_X, \th_Y):X/\th_X \rightarrow Y/\th_Y$, to be the unique $\bar{f}:X/\th_X \rightarrow Y/\th_Y$ such that $\pi_{\th_Y} \circ f = \bar{f} \circ \pi_{\th_X}$.
 \end{defn}
@@ -1680,7 +1764,7 @@
 		\item \tbf{Existence:} \\
 		\tcr{A prev ex} implies that $\pi'$ is $\th$-invariant. \tcr{The prev ex} implies that $(\pi')/\th \in \Iso_{\bSet}(X/\th, X')$. Define $\bar{f}: X' \rightarrow Y/\th_Y$ by  $\bar{f} \defeq f/(\th, \th_Y) \circ [(\pi')/\th]^{-1}$. Then
 		\begin{align*}
-			\bar{f} \circ \pi' \\
+			\bar{f} \circ \pi' 
 			& = (f/(\th, \th_Y) \circ [(\pi')/\th]^{-1}) \circ ((\pi')/\th \circ \pi_{\th}) \\
 			& = f/(\th, \th_Y) \circ ([(\pi')/\th]^{-1} \circ (\pi')/\th) \circ \pi_{\th} \\
 			& = f/(\th, \th_Y) \circ \id_{X/\th} \circ  \pi_{\th} \\

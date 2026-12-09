@@ -6321,6 +6321,164 @@ ka	\end{defn}
 
 
 
+\section{Atomic Measures}
+
+\begin{definition}
+	Let $(X, \MA) \in \Obj(\bMeas)$, $\mu \in M_+(X, \MA)$ and $A \in \MA$. Then $A$ is said to be an \tbf{atom of $\mu$} if   
+\end{definition}
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Nikodym Metric}
+
+\begin{itemize}
+	\item Given $(X, \MA, \mu)$, define the valuation $\wh{\mu}$ on $(\wh{\MA})$ by $\wh{\MA} \defeq \MA / \sim_{\mu}$ and $\mu = \wh{\mu} \circ \pi_{\sim_{\mu}}$ 
+	\item show that the usual operators like $\cup, \cap, c, \Del$ are $\sim_{\mu}$-invariant and obtain the induced quotient algebra which is a boolean algebra and also a frame? 
+	\item to obtain the probability algebra (locale?) $(\wh{\MA}, \wh{\cup}, \wh{c}, \wh{\cap})$
+	\item 
+	\item \tcr{maybe move towards valuations on $\sig$-locales?}
+\end{itemize}
+
+\begin{defn}
+	Let $(X, \MA) \in \Obj(\bMeas)$ and $\mu \in M_1(X, \MA)$. We define the \tbf{Nikodym pseudometric on $\MA$ induced by $\mu$}, denoted $d_{\mu}: \MA \times \MA \rightarrow \Rg$, by $d_{\mu}(A,B) \defeq \mu (A \Del B)$.
+\end{defn}
+
+\begin{ex}
+	Let $(X, \MA) \in \Obj(\bMeas)$ and $\mu \in M_1(X, \MA)$. Then $d_{\mu}$ is a pseudometric on $\MA$.
+\end{ex}
+
+\begin{proof}
+	
+\end{proof}
+
+\begin{defn}
+	Let $(X, \MA) \in \Obj(\bMeas)$ and $\mu \in M_1(X, \MA)$. We define the \tbf{Nikodym equivalence relation on $\MA$ induced by $\mu$}, denoted $\sim_{\mu} \subset \MA \times \MA$, by $\sim_{\mu} \defeq \sim_{d_{\mu}}$.
+\end{defn}
+
+\begin{note}
+	Explicitly $A \sim_{\mu} B$ iff $\mu(A \Del B) = 0$.
+\end{note}
+
+\begin{ex}
+	Let $(X, \MA) \in \Obj(\bMeas)$ and $\mu \in M_1(X, \MA)$. Then
+	\begin{enumerate}
+		\item $\cup$ is $(\sim_{\mu}^{\timesrel 2}, \sim_{\mu})$-invariant,
+		\item $\cap$ is $(\sim_{\mu}^{\timesrel 2}, \sim_{\mu})$-invariant
+		\item $(\cdot)^c$ is $(\sim_{\mu}, \sim_{\mu})$-invariant,
+		\item $\Del$ is $(\sim_{\mu}^{\timesrel 2}, \sim_{\mu})$-invariant,
+	\end{enumerate}
+\end{ex}
+
+\begin{proof}\
+	\begin{enumerate}
+		\item \tcr{ref ex in analysis notes intro section on metrics}
+		\item Let $A, A', B, B' \in \MA$. Suppose that $A \sim_{\mu} A'$ and  $B \sim_{\mu} B'$. Then $\mu(A \Del A') = 0$ and $\mu(B \Del B') = 0$. 
+		We note that
+		\begin{align*}
+			(A \cup B) \setminus (A' \cup B')
+			& = (A \cup B) \cap (A' \cup B')^c \\
+			& = (A \cup B) \cap ((A')^c \cap (B')^c) \\
+			& = (A \cap [(A')^c \cap (B')^c]) \cup (B \cap [(A')^c \cap (B')^c]) \\
+			& = [A \cap (A')^c \cap (B')^c] \cup [B \cap (A')^c \cap (B')^c] \\
+			& = [(A \setminus A') \cap (B')^c] \cup [(B \setminus B') \cap (A')^c] \\
+			& \subset (A \setminus A') \cup (B \setminus B')
+		\end{align*}
+		and similarly $(A' \cup B') \setminus (A \cup B) \subset (A' \setminus A) \cup (B' \setminus B)$. Therefore
+		\begin{align*}
+			(A \cup B) \Del (A' \cup B') 
+			& = [(A \cup B) \setminus (A' \cup B')] \cup [(A' \cup B') \setminus (A \cup B)] \\
+			& \subset \bigg[(A \setminus A') \cup (B \setminus B') \bigg] \cup \bigg[(A' \setminus A) \cup (B' \setminus B) \bigg] \\
+			& = \bigg[ (A \setminus A') \cup (A' \setminus A) \bigg] \cup \bigg[ (B \setminus B') \cup (B' \setminus B) \bigg] \\
+			& = (A \Del A') \cup (B \Del B').
+		\end{align*}
+		Hence
+		\begin{align*}
+			0
+			& \leq \mu([A \cup B] \Del [A' \cup B']) \\
+			& \leq \mu([A \Del A'] \cup [B \Del B']) \\
+			& \leq \mu(A \Del A') + \mu(B \Del B') \\
+			& = 0 + 0 \\
+			& = 0
+		\end{align*}
+		and $\mu([A \cup B] \Del [A' \cup B']) = 0$. Therefore $A \cup B \sim_{\mu} A' \cup B'$. Since $A, A', B, B' \in \MA$ with $A \sim_{\mu} A'$ and $B \sim_{\mu} B'$ are arbitrary, we have that for each $A, A', B, B' \in \MA$, $A \sim_{\mu} A'$ and $B \sim_{\mu} B'$ implies that $A \cup B \sim_{\mu} A' \cup B'$. Thus $\cup$ is $(\sim_{\mu}^{\timesrel 2}, \sim_{\mu})$-invariant.
+		\item Let $A, A', B, B' \in \MA$. Suppose that $A \sim_{\mu} A'$ and  $B \sim_{\mu} B'$. Then $\mu(A \Del A') = 0$ and $\mu(B \Del B') = 0$. 
+		We note that
+		\begin{align*}
+			(A \cap B) \setminus (A' \cap B')
+			& = (A \cap B) \cap (A' \cap B')^c \\
+			& = (A \cap B) \cap ((A')^c \cup (B')^c) \\
+			& = [(A \cap B) \cap (A')^c ] \cup [(A \cap B) \cap (B')^c] \\
+			& = [A \cap (A')^c \cap B] \cup [B \cap (B')^c \cap A] \\
+			& = [(A \setminus A') \cap B] \cup [(B \setminus B') \cap A] \\
+			& \subset (A \setminus A') \cup (B \setminus B')
+		\end{align*}
+		and similarly $(A' \cap B') \setminus (A \cap B) \subset (A' \setminus A) \cup (B' \setminus B)$. Therefore
+		\begin{align*}
+			(A \cap B) \Del (A' \cap B') 
+			& = [(A \cap B) \setminus (A' \cap B')] \cup [(A' \cap B') \setminus (A \cap B)] \\
+			& \subset \bigg[(A \setminus A') \cup (B \setminus B') \bigg] \cup \bigg[(A' \setminus A) \cup (B' \setminus B) \bigg] \\
+			& = \bigg[ (A \setminus A') \cup (A' \setminus A) \bigg] \cup \bigg[ (B \setminus B') \cup (B' \setminus B) \bigg] \\
+			& = (A \Del A') \cup (B \Del B').
+		\end{align*}
+		Hence
+		\begin{align*}
+			0
+			& \leq \mu([A \cap B] \Del [A' \cap B']) \\
+			& \leq \mu([A \Del A'] \cup [B \Del B']) \\
+			& \leq \mu(A \Del A') + \mu(B \Del B') \\
+			& = 0 + 0 \\
+			& = 0
+		\end{align*}
+		and $\mu([A \cup B] \Del [A' \cup B']) = 0$. Therefore $A \cup B \sim_{\mu} A' \cup B'$. Since $A, A', B, B' \in \MA$ with $A \sim_{\mu} A'$ and $B \sim_{\mu} B'$ are arbitrary, we have that for each $A, A', B, B' \in \MA$, $A \sim_{\mu} A'$ and $B \sim_{\mu} B'$ implies that $A \cap B \sim_{\mu} A' \cap B'$. Thus $\cap$ is $(\sim_{\mu}^{\timesrel 2}, \sim_{\mu})$-invariant.
+	\end{enumerate}
+\end{proof}
+
+\begin{proof}
+	\tcr{FINISH!!!}
+\end{proof}
+
+\begin{ex}
+	
+\end{ex}
+
+\begin{definition}
+	Let $(X, \MA) \in \Obj(\bMeas)$ and $\mu \in M_1(X, \MA)$. We define the \tbf{Nikodym metric on $\MA/\sim_{\mu}$}, denoted $d_{\mu}: \MA/\sim_{\mu} \times \MA/\sim_{\mu} \rightarrow \Rg$, by $d_{\mu} \defeq \mu \circ \ol{\Del}$.
+\end{definition}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -8666,7 +8824,7 @@ ka	\end{defn}
 	\end{proof}
 
 	\begin{ex} \lex{ex:complex_measures:0007.1} 
-		Let $(X, \MT)$ be a topological space, $\ME \subset \MT$ a basis for $\MT$ and $\mu, \nu \in M(X)$. Suppose that $\ME$ is countable and $X \in \ME$. If for each $A \in \pi(\ME)$, $\mu(A) = \nu(A)$, then $\mu = \nu$. 
+		Let $(X, \MT)$ be a topological space, $\ME \subset \MT$ and $\mu, \nu \in M(X)$. Suppose that $\ME$ is a basis for $\MT$, $\ME$ is countable and $X \in \ME$. If for each $A \in \pi(\ME)$, $\mu(A) = \nu(A)$, then $\mu = \nu$. 
 	\end{ex}
 	
 	\begin{proof}
@@ -8680,7 +8838,7 @@ ka	\end{defn}
 	\end{proof}
 	
 	\begin{ex} \lex{ex:complex_measures:0007.2} 
-		Let $(X, \MT)$ be a topological space, $\ME \subset \MT$ a basis for $\MT$, $(\mu_x)_{x \in X}, (\nu_x)_{x \in X} \nu \in M(X)$ and $\lam \in M_+(X)$. Suppose that $\ME$ is countable and $X \in \ME$. If for each $E \in \pi(\ME)$, $(\mu_x(E))_{x \in X} =_{\text{$\lam$-a.e.}} (\nu_x(E))_{x \in X}$, then $(\mu_x)_{x \in X} = (\nu_x)_{x \in X}$ $\lam$-a.e. \tcr{make a note or ex in beginning measure sections that $\forall$ does not generally commute with a.e. quantification, i.e. 
+		Let $(X, \MT)$ be a topological space, $\ME \subset \MT$ a basis for $\MT$, $(\mu_x)_{x \in X}, (\nu_x)_{x \in X} \subset M(X)$ and $\lam \in M_+(X)$. Suppose that $\ME$ is countable and $X \in \ME$. If for each $E \in \pi(\ME)$, $(\mu_x(E))_{x \in X} =_{\text{$\lam$-a.e.}} (\nu_x(E))_{x \in X}$, then $(\mu_x)_{x \in X} = (\nu_x)_{x \in X}$ $\lam$-a.e. \tcr{make a note or ex in beginning measure sections that $\forall$ does not generally commute with a.e. quantification, i.e. 
 		$$\forall E \in \MA [ \forall_{\lam-\text{a.e.}} x \in X (\mu_x(E) = \nu_x(E))] \not \iff \forall_{\lam-\text{a.e.}} x \in X [\forall E \in \MA (\mu_x(E) = \nu_x(E))]$$
 		try $\mu, \lam \defeq \del_x$ and $\nu \defeq m$ on $\R$ or maybe $\lam = \sum\limits_{x \in \text{dense countable subset of $\R$}} \del_x$}
 	\end{ex}
@@ -8692,7 +8850,7 @@ ka	\end{defn}
 			Since $\ME \subset \MT$ and 
 			\begin{align*}
 				\tau(\ME)
-				& \in \Top_X \\
+				& \in \Top(X) \\
 				& \subset \Pi(X),
 			\end{align*}
 			we have that 
@@ -8703,7 +8861,7 @@ ka	\end{defn}
 				& = \MT \quad \text{(since $\ME$ is a basis for $\MT$)}.
 			\end{align*}
 			\tcr{make/ref ex in analysis top notes} implies that $\pi(\ME)$ is a basis for $\MT$. 
-			\item Since $\ME$ is countable, \rex{ex:measurable_spaces:dynkins_lemma:0007.01} implies that $\pi(\ME)$ is countable. By assumption, \tcr{the axiom of choice or ref ex in set theory analysis notes section} implies that there exists $(N_A)_{A \in \pi(\ME)} \in \prod\limits_{A \in \pi(\ME)} \{N \in \MB(X): \text{$\lam(N) = 0$ and for each $x \in N_A^c$, $\mu_x(A) = \nu_x(A)$} \}$. Define $N \in \MB(X)$ by $N \defeq \bigcup\limits_{A \in \pi(\ME)} N_A$. Since $\pi(\ME)$ is countable, we have that  
+			\item By assumption, \tcr{the axiom of choice or ref ex in set theory analysis notes section} implies that there exists $(N_A)_{A \in \pi(\ME)} \in \prod\limits_{A \in \pi(\ME)} \{N \in \MB(X): \text{$\lam(N) = 0$ and for each $x \in N^c$, $\mu_x(A) = \nu_x(A)$} \}$. Define $N \in \MB(X)$ by $N \defeq \bigcup\limits_{A \in \pi(\ME)} N_A$. Since $\pi(\ME)$ is countable, we have that  
 			\begin{align*}
 				\lam(N) 
 				& = \lam \bigg( \bigcup\limits_{A \in \pi(\ME)} N_A \bigg) \\
@@ -8717,7 +8875,7 @@ ka	\end{defn}
 				& = \bigg( \bigcup\limits_{A \in \pi(\ME)} N_A \bigg)^c \\
 				& = \bigcap\limits_{A \in \pi(\ME)} N_A^c. 
 			\end{align*}
-			Thus for each $A \in \pi(\ME)$, $x \in N_A^c$ and $\mu_x(A) = \nu_x(A)$. \rex{ex:complex_measures:0007.1} then implies that $\mu_x = \nu_x$. Since $x \in N^c$ is arbitrary, we have that for each $x \in N^c$, $\mu_x = \nu_x$. Thus $\mu_x = \nu_x$ $\lam$-a.e.
+			Thus for each $A \in \pi(\ME)$, $x \in N_A^c$ and $\mu_x(A) = \nu_x(A)$. Since $\pi(\ME)$ is a basis for $\MT$, $\pi(\ME)$ is countable and $X \in \pi(\ME)$, \rex{ex:complex_measures:0007.1} implies that $\mu_x = \nu_x$. Since $x \in N^c$ is arbitrary, we have that for each $x \in N^c$, $\mu_x = \nu_x$. Thus $\mu_x = \nu_x$ $\lam$-a.e.
 		\end{itemize}
 	\end{proof}
 
@@ -9021,7 +9179,7 @@ ka	\end{defn}
 	
 	\begin{ex} \lex{ex:complex_measures:0008.01} 
 		\tcr{maybe define 'supported on' for signed measures and move there?}
-		Let $(X, \MA), (Y, \MB) \in \Obj(\bMeas)$ be measurable spaces, $\mu \in M_1(X, \MA)$, $\pi \in \Hom_{\bMeas}((X, \MA), (Y, \MB))$ and $y \in Y$. Then $\mu$ is supported on $\pi^{-1}(\{y\})$ iff $\pi_*\mu = \del_y$. 
+		Let $(X, \MA), (Y, \MB) \in \Obj(\bMeas)$, $\mu \in M_1(X, \MA)$, $\pi \in \Hom_{\bMeas}((X, \MA), (Y, \MB))$ and $y \in Y$. Then $\mu$ is supported on $\pi^{-1}(\{y\})$ iff $\pi_*\mu = \del_y$. 
 	\end{ex}
 	
 	\begin{proof}
@@ -10602,17 +10760,24 @@ ka	\end{defn}
 			&= 2^{p-1}\bigg( \|f \|_p^p + \|g \|_p^p\bigg) \\
 			& < \infty
 		\end{align*}
-		So $f+g \in L^p$. Now, it is not hard to see that $|f+g|^p \leq \big( |f| + |g| \big)|f+g|^{p-1}$. Let $q$ be the conjugate of $p$, so that $\frac{1}{p} + \frac{1}{q} = 1$. Then $q(p-1) = p$. We use Hölder's inequality to show that 
+		So $f+g \in L^p$. We note that 
+		\begin{align*}
+			|f+g|^p 
+			& = |f+g||f+g|^{p-1} \\ 
+			& \leq (|f| + |g|)|f+g|^{p-1} \\
+			& = |f||f+g|^{p-1} + |g||f+g|^{p-1}.
+		\end{align*}
+		\tcr{ref/make ex} implies that there exists $q \in [1, \infty)$ such that $\frac{1}{p} + \frac{1}{q} = 1$. Then $q(p-1) = p$. Hölder's inequality (\tcr{ref ex}) then implies that
 		\begin{align*}
 			\|f+g \|_p ^p
 			&= \int  |f+g|^p \dmu \\
 			& \leq \int |f| |f+g|^{p-1} \dmu + \int |g| |f+g|^{p-1} \dmu \\
 			& \leq \|f\|_p \bigg(\int |f+g|^{(p-1)q} \dmu\bigg)^{\frac{1}{q}} + \|g\|_p \bigg(\int |f+g|^{(p-1)q}\dmu\bigg)^{\frac{1}{q}} \\
-			&= \|f\|_p \bigg(\int |f+g|^{p} \dmu\bigg)^{\frac{1}{q}} + \|g\|_p \bigg(\int |f+g|^{p}\dmu\bigg)^{\frac{1}{q}} \\ 
-			&= (\|f\|_p + \|g \|_p) \bigg(\int |f+g|^{p} \dmu\bigg)^{\frac{1}{q}}\\
+			& = (\|f\|_p + \|g\|_p) \bigg( \int |f+g|^{(p-1)q} \dmu \bigg)^{\frac{1}{q}} \\
+			&= (\|f\|_p + \|g\|_p) \bigg(\int |f+g|^p \dmu\bigg)^{\frac{1}{q}}  \\ 
 			&= (\|f \|_p + \|g \|_p) \|f+g \|_p^{p/q}
 		\end{align*}
-		Since $\|f+g \|_p < \infty$, we see that
+		Since $\|f+g \|_p < \infty$, we have that
 		\begin{align*}
 			\|f \|_p + \|g \|_p 
 			& \geq \|f+g \|_p ^{p - p/q} \\
@@ -12779,9 +12944,10 @@ ka	\end{defn}
 	\end{proof}
 	
 	\begin{thm}\textbf{Representation Theorem I:}\\
-		Let $X$ be a LCH space and $I: C_c(C) \rightarrow \C$ a positive linear functional. Then there exists a unique Radon measure $\mu:\MB(X) \rightarrow \RG$ such that for each $f \in C_c(X)$, $$I(f) = \int f \dmu$$ 
-		In addition, 
+		Let $X$ be a LCH space and $I: C_c(C) \rightarrow \C$ a positive linear functional. Then there exists a unique $\mu \in \MM_+(X)$ such that
 		\begin{enumerate}
+			\item for each $f \in C_c(X)$, 
+			$$I(f) = \int_X f \dmu$$ 
 			\item for each $U \subset X$, $U$ is open implies that $$\mu(U) = \sup \{I(f): f \in C_c(X) \text{ and } f \prec U \}$$
 			\item for each $K \subset X$, $K$ is compact implies that $$\mu(U) = \inf \{I(f): f \in C_c(X) \text{ and } f  \geq \chi_K \}$$
 		\end{enumerate}	 
@@ -16088,7 +16254,7 @@ ka	\end{defn}
 \end{defn}
 
 \begin{defn}
-	Let $(X, \mu) \in \Obj(\bTopMsrC)$, $(Y,d)$ a metric space, $\pi \in \Hom_{\bMeas}(X, Y)$, $y \in Y$ and $\mu_{|y}^{\pi} \in M_1(X)$. Then $\mu_{|y}^{\pi}$ is said to be a \tbf{topological conditional measure of $\mu$ with respect to $\pi$ given $y$} if $(\mu_{|\pi^{-1}(\bar{B}(y, \ep))})_{\ep > 0}$ converges t \tcr{FINISH!!!}   
+	Let $(X, \mu) \in \Obj(\bTopMsrC)$, $(Y,d)$ a metric space, $\pi \in \Hom_{\bMeas}(X, Y)$, $y \in Y$ and $\mu_{|y}^{\pi} \in M_1(X)$. Then $\mu_{|y}^{\pi}$ is said to be a \tbf{topological conditional measure of $\mu$ with respect to $\pi$ given $y$} if for $\pi_*\mu$-a.e. $y \in Y$, $\mu_{|\pi^{-1}(\bar{B}(y, n^{-1}))} \rightarrow \mu_{|y}$ \tcr{FINISH!!!}   
 \end{defn}
 
 
@@ -16129,21 +16295,21 @@ ka	\end{defn}
 		\]
 		$$N_{\phi}' \defeq \{y \in Y: \text{$(A_{\phi, n}(y))_{n \in \N}$ does not converge}\}$$ 
 		and 
-		$$N_{\phi} \defeq N_{\phi}' \cup \bigg\{ y \in (N_{\phi}')^c:  \frac{d\pi_*\nu_{\phi}}{d\pi_*\mu}(y) \neq \limn A_{\phi,n}(y) \bigg\}.$$
+		$$N_{\phi} \defeq N_{\phi}' \cup \bigg\{ y \in (N_{\phi}')^c:  \frac{d\pi_*\nu_{\phi}}{d\pi_*\mu}(y) \neq \limn A_{\phi,n}(y) \bigg\} \text{\tcr{add in $(\supp \pi_*\mu)^c$}}.$$
 		\begin{itemize}
 			\item Let $\phi \in C(X)$.  \rex{ex:diff_radon_measures:009}, \rex{ex:measurable_functions:00014.1} and \rex{} \tcr{(show that ratios of measures of balls is measurable function of the center as done in previous ex, then cite in the prev ex and here to shorten)} implies that for each $n \in \N$, $A_{\phi, n} \in \Hom_{\Meas}((Y, \MB(Y)), (\C, \MB(\C)))$. \rex{25008.03} then implies that $N_{\phi}' \in \MB(X)$. Since $(A_{\phi,n})_{n \in \N} \subset \Hom_{\bMeas}((Y, \MB(Y)), (\C, \MB(\C)))$ and $\chi_{N_{\phi}'} \in \Hom_{\bMeas}((Y, \MB(Y)), (\C, \MB(\C)))$, \tcr{ref ex about products of measurable functions is measurable} implies that $(A_{\phi,n} \chi_{N_{\phi}'})_{n \in \N} \subset \Hom_{\bMeas}((Y, \MB(Y)), (\C, \MB(\C)))$. \rex{} \tcr{ref ex about limit of measurable functions is measurable} implies that $\limn A_{\phi,n}\chi_{N_{\phi}'} \in \Hom_{\bMeas}((Y, \MB(Y)), (\C, \MB(\C)))$. Since 
 			$$N_{\phi} = N_{\phi}' \cup \bigg\{ y \in (N_{\phi}')^c: \limn [A_{\phi,n}\chi_{N_{\phi}'}](y) \neq \frac{d\pi_*\nu_{\phi}}{d\pi_*\mu} \chi_{N_{\phi}' (y)} \bigg\},$$ 
 			we have that $N_{\phi} \in \MB(Y)$.  
-			\item \rex{ex:differentiation_complex_measures:0002} implies that for $\mu$-a.e. $y \in Y$, $(A_{\phi,n}(y))_{n \in \N}$ converges and
+			\item \rex{ex:differentiation_complex_measures:0002} implies that for $\pi_*\mu$-a.e. $y \in Y$, $(A_{\phi,n}(y))_{n \in \N}$ converges and
 			\begin{align*}
 				\frac{d\pi_*\nu_{\phi}}{d\pi_*\mu}(y)
 				& = \frac{d(\pi_*\nu_{\phi})_{\pi_*\mu}}{d\pi_*\mu}(y) \\
 				& = \lim_{n \rightarrow \infty} \frac{ \pi_*\nu_{\phi}(\bar{B}(y, n^{-1}))}{\pi_*\mu(\bar{B}(y, n^{-1}))} \\
 				& = \lim_{n \rightarrow \infty} A_{\phi,n}(y),
 			\end{align*}
-			we have that $\mu(N_{\phi}) = 0$. 
+			we have that $\pi_*\mu(N_{\phi}) = 0$. 
 		\end{itemize}
-		Since $\phi \in C(X)$ is arbitrary, we have that for each $\phi \in C(X)$, $N_{\phi} \in \MB(Y)$ and $\mu(N_{\phi}) = 0$.
+		Since $\phi \in C(X)$ is arbitrary, we have that for each $\phi \in C(X)$, $N_{\phi} \in \MB(Y)$ and $\pi_*\mu(N_{\phi}) = 0$.
 	\end{itemize}
 	
 	
@@ -16152,11 +16318,11 @@ ka	\end{defn}
 %	Since $X$ is compact Hausdorff, \tcr{Stone-Weierstrasss theorem} implies that there exists $\Phi \subset C(X)$ such that $\Phi$ is dense in $C(X)$. For each $\phi \in C(X)$, define $$  Define $N \in \MB(X)$ by $N \defeq \bigcup\limits_{\phi \in \Phi} N_{\phi}$.  
 %	
 	
-	\item Since $X$ is compact Hausdorff, \rex{} \tcr{ref ex in analysis notes on compact Hausdorff spaces} implies that $C(X)$ is separable. Thus there exists $\Phi \subset C(X)$ such that $\Phi$ is dense in $C(X)$ and $\Phi$ is countable. Define $N_{\Phi} \in \MB(X)$ by $N_{\Phi} \defeq \bigcup\limits_{\phi \in \Phi}N_{\phi}$. Then 
+	\item Since $X$ is compact Hausdorff, \rex{} \tcr{ref ex in analysis notes on compact Hausdorff spaces} implies that $C(X)$ is separable. Thus there exists $\Phi \subset C(X)$ such that $\Phi$ is dense in $C(X)$ and $\Phi$ is countable. Define $N_{\Phi} \in \MB(Y)$ by $N_{\Phi} \defeq \bigcup\limits_{\phi \in \Phi}N_{\phi}$. Then 
 	\begin{align*}
-		\mu(N_{\Phi}) 
-		& = \mu \bigg( \bigcup\limits_{\phi \in \Phi}N_{\phi} \bigg) \\
-		& \leq \sum\limits_{\phi \in \Phi} \mu(N_{\phi}) \\
+		\pi_*\mu(N_{\Phi}) 
+		& = \pi_*\mu \bigg( \bigcup\limits_{\phi \in \Phi}N_{\phi} \bigg) \\
+		& \leq \sum\limits_{\phi \in \Phi} \pi_*\mu(N_{\phi}) \\
 		& = 0.
 	\end{align*}
 	\item Let $\phi \in C(X)$. Since $\Phi$ is dense in $C(X)$, there exists $(\phi_k)_{k \in \N} \subset \Phi$ such that $\phi_k \convt{unif} \phi$. 
@@ -16192,12 +16358,23 @@ ka	\end{defn}
 		\end{align*}
 		Thus $N_{\Phi}^c \subset N_{\phi}^c$ and $N_{\phi} \subset N_{\Phi}$. Since $\phi \in C(X)$ is arbitrary, we have that for each $\phi \in C(X)$, $N_{\phi} \subset N_{\Phi}$. 
 		
-		\tcr{rework a little, define $I: Y \times C(X) \rightarrow \C$ by} $I(y, \phi) \defeq 
+		\tcr{rework a little, define $I: Y \times C(X) \rightarrow \C$ by} 
+		\[
+		I(y, \phi) \defeq 
 		\begin{cases}
 			\limn \frac{\pi_*\nu_{\phi}(\bar{B}(y, 1/n))}{\pi_*\mu(\bar{B}(y, 1/n))}, & y \in N_{\Phi}^c \\
 			0, & y \in N_{\Phi}. 
 		\end{cases}
-		$, then for each $\phi \in C(X)$, $I(\cdot, \phi) \in \ML(X)$, and for each $y \in Y$, $I_y \in C(X)^*$, $I_y$ is positive and $\|I_y\| = 1$. Thus for each $y \in Y$, there exists $\mu_{|y} \in \MM_1(X)$ such that for each $\phi \in C(X)$, $I_y = \int \phi \dmu_{|y}$. To show $\mu_{|\cdot}(A):Y \rightarrow [0,1]$ is measurable, since $C_c(X) = C(X)$ is dense in $L^1(X, \mu_{|y})$, we choose $(\phi_k)_{k \in \N} \subset C(X)$ such that $\phi_k \conv{L^1} \chi_A$. Then
+		\]
+		then for each $\phi \in C(X)$, $I(\cdot, \phi) \in \ML(X)$, and for each $y \in Y$, $I_y \in C(X)^*$, $I_y$ is positive and 
+		\[
+		\|I_y\| = 
+		\begin{cases}
+			1, & y \in N_{\Phi}^c \\
+			0, & y \in N_{\Phi}.
+		\end{cases}
+		\]
+		Thus for each $y \in Y$, there exists $\mu_{|y} \in \MM_+(X)$ \tcr{(ref Representation Theorem I)} such that for each $\phi \in C(X)$, $I_y = \int \phi \dmu_{|y}$. \tcr{(need to show that if $y \in \supp \pi_*\mu$, then $\mu_{|y} \in \MM_1(X)$, else $\mu_{|y} = 0$)} To show $\mu_{|\cdot}(A):Y \rightarrow [0,1]$ is measurable, since $C_c(X) = C(X)$ is dense in $L^1(X, \mu_{|y})$, we choose $(\phi_k)_{k \in \N} \subset C(X)$ such that $\phi_k \conv{L^1} \chi_A$. Then
 		\begin{align*}
 			\mu_{|y}(A)
 			& = \int \chi_A \dmu_{|y} \\
@@ -16700,7 +16877,7 @@ ka	\end{defn}
 	\end{ex}
 
 	\begin{proof}
-		We observe that for $n \in \Z$, we may write $p^n \Z_p$ as the following disjoint union: $$p^n\Z_p = \bigcup\limits_{j \in P} jp^n + p^{n+1}\Z^p$$ Thus $\mu(p^n \Z^{p}) = p \mu(p^{n+1}\Z_p)$. If we set $\mu(\Z_p) = 1$, we obtain that $\mu(\Z_p) = p^n \mu(p^n\Z_p)$, which implies that $$\mu(p^n \Z_p) = \frac{1}{p^n}\mu(\Z_p)$$.  
+		We observe that for $n \in \Z$, we may write $p^n \Z_p$ as the following disjoint union: $$p^n\Z_p = \bigcup\limits_{j \in P} jp^n + p^{n+1}\Z^p$$ Thus $\mu(p^n \Z^p) = p \mu(p^{n+1}\Z_p)$. If we set $\mu(\Z_p) = 1$, we obtain that $\mu(\Z_p) = p^n \mu(p^n\Z_p)$, which implies that $$\mu(p^n \Z_p) = \frac{1}{p^n}\mu(\Z_p)$$.  
 	\end{proof}
 	
 	\begin{ex} \lex{00000} 

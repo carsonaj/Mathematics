@@ -102,10 +102,10 @@
 	\section{Category Theory}
 	
 	\begin{itemize}
-		\item $\Hilb$:  
+		\item $\bHilb$:  
 		\begin{itemize}
-			\item $\Obj(\Hilb) \defeq \{H: H \text{ is a Hilbert space}\}$
-			\item $\Hom_{\Hilb}(H_1, H_2) \defeq \Hom_{\Ban}(H_1, H_2)$
+			\item $\Obj(\bHilb) \defeq \{H: H \text{ is a Hilbert space}\}$
+			\item $\Hom_{\bHilb}(H_1, H_2) \defeq \Hom_{\bBan}(H_1, H_2)$
 		\end{itemize}
 		\item $\Mon$
 	\end{itemize}
@@ -145,17 +145,17 @@
 	\subsection{The Unitary Group}
 	
 	\begin{defn}
-		Let $H_1, H_2 \in \Obj(\Hilb)$. We define the \tbf{unitary group from $H_1$ to $H_2$}, denoted $U(H_1, H_2)$, by 
-		$$U(H_1, H_2) = \{T \in \Iso_{\Hilb}(H_1, H_2): T^* = T^{-1}\}$$ 
+		Let $H_1, H_2 \in \Obj(\bHilb)$. We define the \tbf{unitary group from $H_1$ to $H_2$}, denoted $U(H_1, H_2)$, by 
+		$$U(H_1, H_2) = \{T \in \Iso_{\bHilb}(H_1, H_2): T^* = T^{-1}\}$$ 
 		We write $U(H)$ in place of $U(H,H)$. We equip $U(H_1, H_2)$ with the strong operator topology. 
 	\end{defn}
 	
 	\begin{ex}
-		Let $H \in \Obj(\Hilb)$. Then $\MT_{U(H)}^s = \MT_{U(H)}^w$. \tcb{strong weak operator topologies coincide}
+		Let $H \in \Obj(\bHilb)$. Then $\MT_{U(H)}^s = \MT_{U(H)}^w$. \tcb{strong weak operator topologies coincide}
 	\end{ex}
 	
 	\begin{ex}
-		Let $H \in \Obj(\Hilb)$. Then $U(H)$ is a topological group.
+		Let $H \in \Obj(\bHilb)$. Then $U(H)$ is a topological group.
 	\end{ex}
 	
 	\begin{proof}
@@ -191,44 +191,21 @@
 	
 	
 	\newpage
-	\chapter{Representation Theory}
+	\part{Representation Theory}
 	
-	\section{Group Representations}
-	
-	
+	\chapter{Unitary Representations of Topological Groups}
 	
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	\subsection{Unitary representations}
+	\section{Introduction}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$, $H \in \Obj(\Hilb)$ and $\pi \in \Hom_{\TopGrp}(G, U(H))$. Then $(H, \pi)$ is said to be a \tbf{unitary representation of $G$}. We define the \tbf{dimension of $(H, \pi)$}, denoted $\dim (H, \pi)$, by $\dim (H, \pi) \defeq \dim V$.
+		Let $G \in \Obj(\bTopGrp)$, $H \in \Obj(\bHilb)$ and $\pi \in \Hom_{\bTopGrp}(G, U(H))$. Then $(H, \pi)$ is said to be a \tbf{unitary representation of $G$}. We define the \tbf{dimension of $(H, \pi)$}, denoted $\dim (H, \pi)$, by $\dim (H, \pi) \defeq \dim H$.
 	\end{defn}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$, $(H_{\pi}, \pi)$, $(H_{\rho}, \rho)$ unitary representations of $G$ and $T \in \Hom_{\Hilb}(H_{\pi}, H_{\rho})$. Then $T$ is said to be \tbf{$(\pi, \rho)$-equivariant} if for each $g \in G$, $T \circ \pi(g) = \rho(g) \circ T$, i.e. the following diagram commutes:
+		Let $G \in \Obj(\bTopGrp)$, $(H_{\pi}, \pi)$, $(H_{\rho}, \rho)$ unitary representations of $G$ and $T \in \Hom_{\bHilb}(H_{\pi}, H_{\rho})$. Then $T$ is said to be \tbf{$(\pi, \rho)$-equivariant} if for each $g \in G$, $T \circ \pi(g) = \rho(g) \circ T$, i.e. the following diagram commutes:
 		\[
 		\begin{tikzcd}
 			H_{\pi} \arrow[r, "T"] \arrow[d, "\pi(g)"']  & H_{\rho}  \arrow[d, "\rho(g)"] \\
@@ -238,63 +215,60 @@
 	\end{defn}
 	
 	\begin{defn} \ld{13009}
-		Let $G \in \Obj(\TopGrp)$. We define $\URep(G)$ by 
+		Let $G \in \Obj(\bTopGrp)$. We define $\bURep(G)$ by 
 		\begin{itemize}
-			\item $\Obj(\URep(G)) = \{(H, \pi): (H, \pi) \text{ is a unitary representation of $G$}\}$.
-			\item for $(H_{\pi}, \pi),(H_{\rho}, \rho) \in \Obj(\URep(G))$, 
-			$$\Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) = \{T \in \Hom_{\Hilb}(H_{\pi}, H_{\rho}): T \text{ is $(\pi, \rho)$-equivariant} \}$$
-			\item for $(H_{\pi}, \pi), (H_{\rho}, \rho), (H_{\mu}, \mu) \in \Obj(\URep(G))$, $T \in \Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho))$ and \\
-			$S \in  \Hom_{\URep(G)}((H_{\rho}, \rho), (H_{\mu}, \mu))$, 
-			$$S \circ_{\URep(G)} T = S \circ T$$
+			\item $\Obj(\bURep(G)) = \{(H, \pi): (H, \pi) \text{ is a unitary representation of $G$}\}$.
+			\item for $(H_{\pi}, \pi),(H_{\rho}, \rho) \in \Obj(\bURep(G))$, 
+			$$\Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) = \{T \in \Hom_{\bHilb}(H_{\pi}, H_{\rho}): T \text{ is $(\pi, \rho)$-equivariant} \}$$
+			\item for $(H_{\pi}, \pi), (H_{\rho}, \rho), (H_{\mu}, \mu) \in \Obj(\bURep(G))$, $T \in \Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho))$ and \\
+			$S \in  \Hom_{\bURep(G)}((H_{\rho}, \rho), (H_{\mu}, \mu))$, 
+			$$S \circ_{\bURep(G)} T = S \circ T$$
 		\end{itemize}
 	\end{defn}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$. Then $\URep(G)$ is a category.
+		Let $G \in \Obj(\bTopGrp)$. Then $\bURep(G)$ is a category.
 	\end{ex}
 	
 	\begin{proof}
-		\tcb{FINISH!!!}
+		\tcr{FINISH!!!}
 	\end{proof}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$ and $(H_{\pi}, \pi), (H_{\rho}, \rho) \in \Obj(\URep(G))$. Then $\Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) \in \Obj(\VectC)$.
+		Let $G \in \Obj(\bTopGrp)$ and $(H_{\pi}, \pi), (H_{\rho}, \rho) \in \Obj(\bURep(G))$. Then $\Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) \in \Obj(\VectC)$.
 	\end{ex}
 	
 	\begin{proof}
-		Let $S,T \in \Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) $ and $\lam \in \C$. Then for each $g \in G$,
+		Let $S,T \in \Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) $ and $\lam \in \C$. Then for each $g \in G$,
 		\begin{align*}
 			(S + \lam T) \circ \pi(g) 
 			& = S \circ \pi(g)  + \lam T \circ \pi(g) \\
 			& = \rho(g) \circ S + \rho(g) \circ (\lam T) \\
 			& = \rho(g) \circ (S + \lam T).
 		\end{align*}
-		Hence $S + \lam T \in \Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) $. Since $S, T \in \Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) $ and $\lam \in \C$ is arbitrary, we have that $\Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) \in \Obj(\VectC)$.
+		Hence $S + \lam T \in \Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) $. Since $S, T \in \Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) $ and $\lam \in \C$ is arbitrary, we have that $\Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) \in \Obj(\VectC)$.
 	\end{proof}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$ and $(H_{\pi}, \pi), (H_{\rho}, \rho) \in \URep(G)$. Then $(H_{\pi}, \pi)$ is said to be \tbf{unitarily equivalent} to $(H_{\rho}, \rho)$, denoted $(H_{\pi}, \pi) \equiv (H_{\rho}, \rho)$, if $\Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) \cap U(H_{\pi}, H_{\rho}) \neq \varnothing$.
+		Let $G \in \Obj(\bTopGrp)$ and $(H_{\pi}, \pi), (H_{\rho}, \rho) \in \bURep(G)$. Then $(H_{\pi}, \pi)$ is said to be \tbf{unitarily equivalent} to $(H_{\rho}, \rho)$, denoted $(H_{\pi}, \pi) \equiv_U (H_{\rho}, \rho)$, if $\Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) \cap U(H_{\pi}, H_{\rho}) \neq \varnothing$.
 	\end{defn}
 	
 	\begin{note}
-		Let $\pi \in \Hom_{\TopGrp}(G, U(H))$. Since $U(H)$ is equipped with the strong operator topology, we have that for each $u \in H$, the map $g \mapsto \pi(g)u$ is continuous.  
+		Let $\pi \in \Hom_{\bTopGrp}(G, U(H))$. Since $U(H)$ is equipped with the strong operator topology, we have that for each $u \in H$, the map $g \mapsto \pi(g)u$ is continuous. \tcr{move to beginning and recall equivalnce of various topologies on $U(H)$.}  
 	\end{note}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$ and $(H, \pi) \in \Obj(\URep(G))$. We define the \tbf{induced group action of $G$ on $H$}, denoted $\phi_{(H, \pi)}: G \times H \rightarrow H$, by 
-		$$\phi_{(H, \pi)}(g, v) = \pi(g)v$$ 
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$. We define the \tbf{induced group action of $G$ on $H$}, denoted $\trl_{(H, \pi)}: G \times H \rightarrow H$, by 
+		$$\trl_{(H, \pi)}(g, v) = \pi(g)v$$  
 	\end{defn}
 	
-	\begin{note}
-		When the context is clear, we write $g \cdot v$ in place of $\phi_{(H, \pi)}(g, v)$. 
-	\end{note}
-	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$ and $(H, \pi) \in \Obj(\URep(G))$. Then 
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$. Then 
 		\begin{enumerate}
-			\item $\phi_{(H, \pi)}$ is a linear group action. 
-			\item $G$ is locally compact implies that $\phi_{(H, \pi)}$ is continuous
+			\item $\trl_{(H, \pi)}$ is a linear group action. 
+			\item $G$ is locally compact implies that $\trl_{(H, \pi)}$ is continuous
 		\end{enumerate}
+		\tcr{turn into exercise about there being a bijection between the continuous left linear actions and unitary representations, like in geometry notes}
 	\end{ex}
 	
 	\begin{proof}\
@@ -303,14 +277,14 @@
 			\begin{itemize}
 				\item Let $g,h \in G$ and $v \in H$. 
 				\begin{enumerate}
-					\item Since $\pi \in \Hom_{\TopGrp}(G, U(H))$, 
+					\item Since $\pi \in \Hom_{\bTopGrp}(G, U(H))$, 
 					\begin{align*}
 						e \cdot v
 						& = \pi(e)v \\
 						& = \id_H v \\
 						& = v
 					\end{align*}
-					\item Since $\pi \in \Hom_{\TopGrp}(G, U(H))$, 
+					\item Since $\pi \in \Hom_{\bTopGrp}(G, U(H))$, 
 					\begin{align*}
 						g \cdot (h \cdot v) 
 						& = \pi(g)[\pi(h) v] \\
@@ -319,7 +293,7 @@
 						& = (gh) \cdot v
 					\end{align*}
 				\end{enumerate}
-				Since $g,h \in G$ and $v \in H$ are arbitrary, $\phi_{(H, \pi)}$ is a group action of $G$ on $H$.
+				Since $g,h \in G$ and $v \in H$ are arbitrary, $\trl_{(H, \pi)}$ is a group action of $G$ on $H$.
 				\item Let $g \in G$, $\lam \in \C$ and $v,w \in H$. Then 
 				\begin{align*}
 					g \cdot (\lam v + w) \\
@@ -327,7 +301,7 @@
 					& = \lam \pi(g) v + \pi(g) w \\
 					& = \lam g \cdot v + g \cdot w
 				\end{align*} 
-				Since $g \in G$, $\lam \in \C$ and $v,w \in H$ are arbitrary, $\phi_{(H, \pi)}$ is a linear action.
+				Since $g \in G$, $\lam \in \C$ and $v,w \in H$ are arbitrary, $\trl_{(H, \pi)}$ is a linear action.
 			\end{itemize}
 			\item Suppose that $G$ is locally compact. Let $(g_0, v_0) \in G \times H$ and $\ep > 0$. Since $G$ is locally compact, there exists $K \subset G$ such that $g_0 \in \Int K$ and $K$ is compact. Let $v \in H$. Define $f_v:G \rightarrow H$ by $f_v(g) = g \cdot v$. Since $\pi: G \rightarrow U(H)$ is continuous, $f_v$ is continuous. Thus $\|f_v\|$ is continuous. Since $K$ is compact, $\|f_v\|(K)$ is compact. Thus 
 			\begin{align*}
@@ -337,7 +311,7 @@
 			\end{align*}  
 			Since $v \in H$ is arbitrary, we have that for each $v \in H$, $\sup\limits_{g \in K} \|g \cdot v\| < \infty$. The uniform boundedness principle implies that  there exists $M > 0$ such that $\sup\limits_{g \in K} \| \pi(g) \| \leq M$. Since $f_{v_0}$ is continuous, there exists $U \subset K$ such that $U$ is open, $g_0 \in U$, and $f_{v_0}(U) \subset B(f_{v_0}(g_0), \ep/2)$. Let $(g_1, v_1) \in U \times B(v_0, (2M)^{-1} \ep)$. Then 
 			\begin{align*}
-				\|\phi_{(H, \pi)}(g_0, v_0) - \phi_{(H, \pi)}(g_1, v_1)\|
+				\|\trl_{(H, \pi)}(g_0, v_0) - \trl_{(H, \pi)}(g_1, v_1)\|
 				& = \|g_0 \cdot v_0 - g_1 \cdot v_1\| \\
 				& \leq 	\|g_0 \cdot v_0 - g_1 \cdot v_0\| + \|g_1 \cdot v_0 - g_1 \cdot v_1\| \\
 				& = \|f_{v_0}(g_0) - f_{v_0}(g_1)\| + \|\pi(g_1)(v_0 - v_1)\| \\
@@ -346,7 +320,7 @@
 				& \leq \frac{\ep}{2} + M \frac{\ep}{2M} \\
 				& = \ep
 			\end{align*}
-			Since $\ep > 0$ is arbitrary, we have that $\phi_{(H, \pi)}$ is continuous at $(g_0, v_0)$. Since $(g_0, v_0) \in G \times H$ is arbitrary, we have that $\phi_{(H, \pi)}: G \times H \rightarrow H$ is continuous.
+			Since $\ep > 0$ is arbitrary, we have that $\trl_{(H, \pi)}$ is continuous at $(g_0, v_0)$. Since $(g_0, v_0) \in G \times H$ is arbitrary, we have that $\trl_{(H, \pi)}: G \times H \rightarrow H$ is continuous.
 		\end{enumerate}
 	\end{proof}
 	
@@ -392,10 +366,10 @@
 	
 	
 	
-	\subsection{Subrepresentations}
+	\section{Subrepresentations}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$, $(H, \pi) \in \Obj(\URep(G))$ and $E \subset H$ a closed subspace. Then $E$ is said to be 
+		Let $G \in \Obj(\bTopGrp)$, $(H, \pi) \in \Obj(\bURep(G))$ and $E \subset H$ a closed subspace. Then $E$ is said to be 
 		\begin{itemize}
 			\item \tbf{nontrivial} if $E \neq H, \varnothing$
 			\item \tbf{$(H, \pi)$-invariant} if for each $g \in G$, $\pi(g)(E) \subset E$
@@ -403,18 +377,17 @@
 	\end{defn}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$, $(H, \pi) \in \Obj(\URep(G))$ and $E \subset H$ a closed subspace. Suppose that $E$ is $(H, \pi)$-invariant. Then for each $g,h \in G$, 
+		Let $G \in \Obj(\bTopGrp)$, $(H, \pi) \in \Obj(\bURep(G))$ and $E \subset H$ a closed subspace. Suppose that $E$ is $(H, \pi)$-invariant. Then for each $g,h \in G$,
 		\begin{enumerate}
-			\item $\pi(g)|_E \in \Aut_{\Hilb}(E)$, $\pi(g)|_E^{-1} = \pi(g^{-1})|_E$ and $\pi(g)(E) = E$,
+			\item $\pi(g)|_E \in \Aut_{\bHilb}(E)$, $\pi(g)|_E^{-1} = \pi(g^{-1})|_E$ and $\pi(g)(E) = E$,
 			\item $\pi(g)|_E \in U(E)$ and $\pi(g)|_E^* = \pi(g^{-1})|_E$, 
 			\item $\pi(g h)|_E = \pi(g)|_E \circ \pi(h)|_E$. 
 		\end{enumerate}
 	\end{ex}
 	
-	\begin{proof}
-		Let $g,h \in G$. 
+	\begin{proof}\ 
 		\begin{enumerate}
-			\item Let $x \in E$. Since $E$ is $(H, \pi)$-invariant, we have that $\pi(g)(x) \in E$. Therefore
+			\item Since $\pi(g) \in \End_{\bHilb}(H)$, \tcr{make/ref ex in analysis notes section on bounded operators on banach spaces} implies that $\pi(g)|_E \in \End_{\bHilb}(E)$. Let $x \in E$. Since $E$ is $(H, \pi)$-invariant, we have that $\pi(g)(x) \in E$. Therefore
 			\begin{align*}
 				[\pi(g^{-1})|_E \circ \pi(g)|_E](x) 
 				& = \pi(g^{-1})|_E [\pi(g)|_E(x)] \\
@@ -423,10 +396,11 @@
 				& = [\pi(g^{-1}) \circ \pi(g)](x)  \\
 				& = \pi(g^{-1} g)(x) \\
 				& = \pi(e)(x) \\
-				& = I(x) \\
-				& = I_E(x).
+				& = I_H(x) \\
+				& = I_H|_E(x) \\
+				& = I_E.
 			\end{align*}
-			Similarly, $\pi(g^{-1})(x) \in E$ and $[\pi(g)|_E \circ \pi(g^{-1})|_E](x) = I|_E(x)$. Since $x \in E$ is arbitrary, we have that $\pi(g)|_E \in \Aut_{\Hilb}(E)$ and $\pi(g^{-1})|_E = \pi(g)|_E^{-1}$. Since $\pi(g)|_E \in \Aut_{\Hilb}(E)$, we have that
+			Since $x \in E$ is arbitrary, we have that for each $x \in E$, $\pi(g^{-1})|_E \circ \pi(g)|_E(x) = I|_E(x)$. Thus $\pi(g^{-1})|_E \circ \pi(g^{-1})|_E = I_E$. Therefore $\pi(g)|_E \in \Aut_{\bHilb}(E)$ and $\pi(g^{-1})|_E = \pi(g)|_E^{-1}$. Since $\pi(g)|_E \in \Aut_{\bHilb}(E)$, we have that
 			\begin{align*}
 				\pi(g)(E)
 				& = \pi(g)|_E(E) \\
@@ -439,7 +413,7 @@
 				& = \l x, \pi(g)^* y \r \\
 				& = \l x, \pi(g)^*|_E y \r \\
 			\end{align*}
-			Since $x, y \in E$ are arbitrary, we have that $\pi(g)|_E^* = \pi(g)^*|_E$. The previous part then implies that 
+			Since $x, y \in E$ are arbitrary, we have that for each $x,y \in E$, $\l \pi(g)|_E x, y \r = \l x, \pi(g)^*|_E y \r$. Thus $\pi(g)|_E^* = \pi(g)^*|_E$. The previous part then implies that 
 			\begin{align*}
 				\pi(g)|_E^* 
 				& = \pi(g)^*|_E \\
@@ -458,28 +432,35 @@
 				& = \pi(g)|_E [\pi(h)|_E(x)] \\
 				& = [\pi(g)|_E \circ \pi(g)|_E](x).
 			\end{align*}
-			Since $x \in E$ is arbitrary, we have that $\pi(g h)|_E = \pi(g)|_E \circ \pi(g)|_E$.
+			Since $x \in E$ is arbitrary, we have that for each $x \in E$, $\pi(g h)|_E(x) = [\pi(g)|_E \circ \pi(g)|_E](x)$. Thus $\pi(g h)|_E = \pi(g)|_E \circ \pi(g)|_E$.
 		\end{enumerate}
 	\end{proof}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$ and $\K \in \Obj(\Field)$ and $(H, \pi) \in \Obj(\URep(G))$. Then 
-		\begin{itemize}
-			\item $(H, \pi)$ is said to be \tbf{reducible} if there exists a closed subspace $E \subset H$ such that $E$ is not trivial and $E$ is $(H, \pi)$-invariant 
-			\item $(H, \pi)$ is said to be \tbf{irreducible} if $(H, \pi)$ is not reducible.
-		\end{itemize}
-	\end{defn}
-	
-	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$ and $(H, \pi) \in \Obj(\URep(G))$ and $E \subset H$ a closed subspace. Suppose that $E$ is $(H, \pi)$-invariant. 
-		\begin{itemize}
-			\item We define $\pi^E \in \Hom_{\TopGrp}(G, U(E))$ by $\pi^E(g) \defeq \pi(g)|_E$
-			\item We define the \tbf{restriction $(H, \pi)$ to $E$}, denoted $(H, \pi)|_E$, by $(H, \pi)|_E \defeq (E, \pi^E)$
-		\end{itemize}
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$ and $E \subset H$ a closed subspace. Suppose that $E$ is $(H, \pi)$-invariant. We define $\pi^E \in \Hom_{\bGrp}(G, U(E))$ by $\pi^E(g) \defeq \pi(g)|_E$.
 	\end{defn}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$ and $(H, \pi) \in \Obj(\URep(G))$ and $E \subset H$ a closed subspace. 
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$ and $E \subset H$ a closed subspace. Suppose that $E$ is $(H, \pi)$-invariant. Then $\pi^E \in \Hom_{\bTopGrp}(G, U(E))$.
+	\end{ex}
+	
+	\begin{proof}
+		\tcr{the prev ex} implies that $\pi^E \in \Hom_{\bGrp}(G, U(E))$. Define $\Phi: \Hom_{\bHilb}(H|E) \rightarrow \End_{\bHilb}(E)$ by $\Phi(T) \defeq T|_E$. \tcr{make/ref ex in analsysis notes section on hilbert space operators and subspaces} implies that $\Phi$ is \tcr{continuous in strong operator topology}. Then  
+		\begin{align*}
+			\pi^E 
+			& = \Phi \circ \pi \\
+			& \in \Hom_{\bTop}(G, U(E)).
+		\end{align*}
+		Thus $\pi^E \in \Hom_{\bTopGrp}(G, U(E))$.
+		\tcr{FINISH!!!}
+	\end{proof}
+	
+	\begin{defn}
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$ and $E \subset H$ a closed subspace. Suppose that $E$ is $(H, \pi)$-invariant. We define the \tbf{restriction $(H, \pi)$ to $E$}, denoted $(H, \pi)|_E \in \Obj(\bURep(G))$, by $(H, \pi)|_E \defeq (E, \pi^E)$
+	\end{defn}
+	
+	\begin{ex}
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$ and $E \subset H$ a closed subspace. 
 		\begin{enumerate}
 			\item If $E$ is nontrivial, then $E^{\perp}$ is nontrivial.
 			\item If $E$ is $(H, \pi)$-invariant, then $E^{\perp}$ is  $(H, \pi)$-invariant.  
@@ -494,8 +475,8 @@
 	\end{proof}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$, $(H, \pi) \in \Obj(\URep(G))$ and $u \in H$. We define the \tbf{cyclic subspace of $H$ generated by $u$ under $(H, \pi)$}, denoted $\cyc_{(H, \pi)}(u)$, by 
-		$$\cyc_{(H, \pi)}(u) \defeq \cl \spn (\phi_{(H, \pi)}(G, u))$$ \tcr{replace $\phi(G, u)$ with $G \trr u$ }
+		Let $G \in \Obj(\bTopGrp)$, $(H, \pi) \in \Obj(\bURep(G))$ and $u \in H$. We define the \tbf{cyclic subspace of $H$ generated by $u$ under $(H, \pi)$}, denoted $\cyc_{(H, \pi)}(u)$, by 
+		$$\cyc_{(H, \pi)}(u) \defeq \cl \spn (G \trl_{\pi} u).$$ 
 	\end{defn}
 	
 	\begin{note}
@@ -503,7 +484,7 @@
 	\end{note}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$, $(H, \pi) \in \Obj(\URep(G))$ and $u \in H$. Then $\cyc(u)$ is $(H, \pi)$-invariant. \tcb{this should largely be a result about linear group actions.}
+		Let $G \in \Obj(\bTopGrp)$, $(H, \pi) \in \Obj(\bURep(G))$ and $u \in H$. Then $\cyc(u)$ is $(H, \pi)$-invariant. \tcr{this should largely be a result about linear group actions.}
 	\end{ex}
 	
 	\begin{proof}
@@ -520,7 +501,7 @@
 	\end{proof}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$ and $(H, \pi) \in \Obj(\URep(G))$. 
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$. 
 		\begin{itemize}
 			\item Let $u \in H$. Then $u$ is said to be \tbf{$(H, \pi)$-cyclic} if $\cyc(u) = H$. 
 			\item Then $(H, \pi)$ is said to be \tbf{cyclic} if there exists $u \in H$ such that $u$ is $(H, \pi)$-cyclic.
@@ -547,12 +528,12 @@
 	
 	
 	
-	\subsection{Direct Sum of Representations}
+	\section{Direct Sum of Representations}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$ and $(H_{\al}, \pi_{\al})_{\al \in A} \subset \Obj(\URep(G))$. 
+		Let $G \in \Obj(\bTopGrp)$ and $(H_{\al}, \pi_{\al})_{\al \in A} \subset \Obj(\bURep(G))$. 
 		\begin{itemize}
-			\item We define $\bigoplus\limits_{\al \in A} \pi_{\al} \in \Hom_{\TopGrp}(G, U(\bigoplus\limits_{\al \in A} H_{\al}))$ by 
+			\item We define $\bigoplus\limits_{\al \in A} \pi_{\al} \in \Hom_{\bTopGrp}(G, U(\bigoplus\limits_{\al \in A} H_{\al}))$ by 
 			$$\bigg[ \bigoplus\limits_{\al \in A} \pi_{\al} \bigg](g) = \bigoplus\limits_{\al \in A} \pi_{\al}(g)$$
 			\item We define the \tbf{direct sum} of $(H_{\al}, \pi_{\al})_{\al \in A}$, denoted $\bigoplus\limits_{\al \in A} (H_{\al}, \pi_{\al})$, by 
 			$$\bigoplus\limits_{\al \in A} (H_{\al}, \pi_{\al}) = \bigg(\bigoplus\limits_{\al \in A} H_{\al}, \bigoplus\limits_{\al \in A} \pi_{\al} \bigg)$$ 
@@ -564,7 +545,7 @@
 	\end{note}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$, $(H, \pi) \in \Obj(\URep(G))$ and $E \subset H$ a closed subspace. If $E$ is $(H, \pi)$-invariant, then $(H, \pi) = (E \oplus E^{\perp}, \pi^E \oplus \pi^{E^{\perp}})$.
+		Let $G \in \Obj(\bTopGrp)$, $(H, \pi) \in \Obj(\bURep(G))$ and $E \subset H$ a closed subspace. If $E$ is $(H, \pi)$-invariant, then $(H, \pi) = (E \oplus E^{\perp}, \pi^E \oplus \pi^{E^{\perp}})$.
 	\end{ex}
 	
 	\begin{proof}
@@ -584,7 +565,7 @@
 	
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$, $(H, \pi) \in \Obj(\URep(G))$ and $\ME \subset \MP(H)$. Then $\ME$ is said to be an \tbf{$(H, \pi)$-orthocyclic system} if for each $E, F \in \ME$,
+		Let $G \in \Obj(\bTopGrp)$, $(H, \pi) \in \Obj(\bURep(G))$ and $\ME \subset \MP(H)$. Then $\ME$ is said to be an \tbf{$(H, \pi)$-orthocyclic system} if for each $E, F \in \ME$,
 		\begin{enumerate}
 			\item $E$ is a closed subspace of $H$
 			\item $(H, \pi)|_E$ is cyclic
@@ -593,7 +574,7 @@
 	\end{defn}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$ and $(H, \pi) \in \Obj(\URep(G))$. Then there exists $\ME \subset \MP(H)$ such that $\ME$ is an $(H, \pi)$-orthocyclic system and $(H, \pi) =  \bigoplus\limits_{E \in \ME} (H, \pi)|_E $. \\
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$. Then there exists $\ME \subset \MP(H)$ such that $\ME$ is an $(H, \pi)$-orthocyclic system and $(H, \pi) =  \bigoplus\limits^{\circ}_{E \in \ME} (H, \pi)|_E $. \\
 		\tbf{Hint:} Zorn's lemma
 	\end{ex}
 	
@@ -626,7 +607,7 @@
 	\end{note}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$, $(H, \pi) \in \Obj(\URep(G))$ and $E \subset H$ a closed subspace. Then $E$ is $(H, \pi)$-invariant iff $P_E \in \End_{\URep(G)}((H, \pi))$.
+		Let $G \in \Obj(\bTopGrp)$, $(H, \pi) \in \Obj(\bURep(G))$ and $E \subset H$ a closed subspace. Then $E$ is $(H, \pi)$-invariant iff $P_E \in \End_{\bURep(G)}((H, \pi))$.
 	\end{ex}
 	
 	\begin{proof}\
@@ -654,9 +635,9 @@
 				& = P_E \circ \pi(g)(x + y) \\
 				& = P_E \circ \pi(g)(z).
 			\end{align*}
-			Since $z \in H$ is arbitrary, we have that $\pi(g) \circ P_E = P_E \circ \pi(g)$. Since $g \in G$ is arbitrary, $P_E \in \End_{\URep(G)}(H, \pi)$. 
+			Since $z \in H$ is arbitrary, we have that $\pi(g) \circ P_E = P_E \circ \pi(g)$. Since $g \in G$ is arbitrary, $P_E \in \End_{\bURep(G)}(H, \pi)$. 
 			\item $(\impliedby):$ \\
-			Conversely, suppose that $P_E \in \End_{\URep(G)}((H, \pi))$. Let $g \in G$ and $x \in E$. Then 
+			Conversely, suppose that $P_E \in \End_{\bURep(G)}((H, \pi))$. Let $g \in G$ and $x \in E$. Then 
 			\begin{align*}
 				\pi(g)(x) \\
 				& = \pi(g) \circ P_E (x) \\
@@ -667,7 +648,64 @@
 		\end{itemize}
 	\end{proof}
 	
+	\begin{defn}
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$. Then 
+		\begin{itemize}
+			\item $(H, \pi)$ is said to be \tbf{reducible} if there exists a closed subspace $E \subset H$ such that $E$ is not trivial and $E$ is $(H, \pi)$-invariant 
+			\item $(H, \pi)$ is said to be \tbf{irreducible} if $(H, \pi)$ is not reducible.
+		\end{itemize}
+	\end{defn}
 	
+	\begin{ex} \tbf{Schur's Lemma:} \\
+		\begin{enumerate}
+			\item Let $(H, \pi) \in \Obj(\bURep(G))$. Then $(H, \pi)$ is irreducible iff $\End_{\bURep(G)}(H, \pi) = \C I$.
+			\item Let $(H_{\pi}, \pi), (H_{\rho}, \rho) \in \Obj(\bURep(G))$. Suppose that $(H_{\pi}, \pi), (H_{\rho}, \rho)$ are irreducible. Then
+			\[
+			\dim \Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho)) = 
+			\begin{cases}
+				1, & (H_{\pi}, \pi) \equiv_U (H_{\rho}, \rho) \\
+				0, & (H_{\pi}, \pi) \not \equiv_U (H_{\rho}, \rho)
+			\end{cases}
+			\]
+		\end{enumerate}
+	\end{ex}
+	
+	\begin{proof}\
+		\begin{enumerate}
+			\item 
+			\begin{itemize}
+				\item $(\implies)$: \\
+				Suppose that $\End_{\bURep(G)}(H, \pi) \neq \C I$. Then there exists $T \in \End_{\bURep(G)}(H, \pi)$ such that for each $\lam \in \C$, $T \neq \lam I$. Define $T_+,T_- \in \End_{\bURep(G)}(H, \pi)$ by 
+				$$ T_+ \defeq \frac{1}{2}(T + T^*), \quad \quad T_- \defeq \frac{1}{2i}(T - T^*).$$  
+				For the sake of contradiction, suppose that there exists $\lam_+,\lam_- \in \C$ such that $T_+ = \lam_+I$ and $T_- = \lam_- I$. Then 
+				\begin{align*}
+					T
+					& = T_+ + iT_- \\
+					& = \lam_+I + i \lam_- I \\
+					& = (\lam_+ + i \lam_-)I \\
+					& \in \C I, 
+				\end{align*}
+				which is a contradiction. Hence for each $\lam \in \C$, $T_+ \neq \lam I$ or $T_- \neq \lam I$. Let $\lam \in \C$.
+				\begin{itemize}
+					\item Suppose that $T_+ \neq \lam I$. Since $T_+$ is self-adjoint, 
+				\end{itemize}
+				We note that for each $\lam \in \C$,
+				\begin{align*}
+					\frac{1}{2}[\lam I + (\lam I)^*] 
+					& = \frac{1}{2}[\lam I + \ol{\lam}I] \\
+					& = \frac{1}{2}(\lam + \ol{\lam})I \\
+					& = \Re(\lam) I
+				\end{align*}
+				and similarly,
+				$$\frac{1}{2i}[\lam I + (\lam I)^*] = \Im(\lam)I.$$ 
+				Thus . 
+
+				Thus $(H, \pi)$ is irreducible. 
+				\item $(\impliedby)$: \\
+			\end{itemize}
+			\item 
+		\end{enumerate}
+	\end{proof}
 	
 	
 	
@@ -711,40 +749,40 @@
 	\section{Tannaka Duality}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$. We define the \tbf{forgetful functor from $\URep(G)$ to $\Hilb$}, denoted $U: \URep(G) \rightarrow \Hilb$, by 
+		Let $G \in \Obj(\bTopGrp)$. We define the \tbf{forgetful functor from $\bURep(G)$ to $\bHilb$}, denoted $U: \bURep(G) \rightarrow \bHilb$, by 
 		\begin{itemize}
-			\item $U (H, \pi) = H$, \quad $(H, \pi) \in \Obj(\URep(G))$
-			\item $U (T) = T$, \quad $T \in \Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho))$.
+			\item $U (H, \pi) = H$, \quad $(H, \pi) \in \Obj(\bURep(G))$
+			\item $U (T) = T$, \quad $T \in \Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho))$.
 		\end{itemize}
 	\end{defn}
 	
 	
-	\tcb{Need to find out if quotienting by equivalence of isomorphism makes $\URep(G)$ a small category so that we can talk about the functor category $\Hilb^{\URep(G)}$ containing the forgetful functor as an object.}
+	\tcb{Need to find out if quotienting by equivalence of isomorphism makes $\bURep(G)$ a small category so that we can talk about the functor category $\bHilb^{\bURep(G)}$ containing the forgetful functor as an object.}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$ and $g \in G$. We define $\hat{g}: U \Rightarrow U$ by 
+		Let $G \in \Obj(\bTopGrp)$ and $g \in G$. We define $\hat{g}: U \Rightarrow U$ by 
 		$$\hat{g}_{(H, \pi)} = \pi(g)$$
 	\end{defn}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$ and $g \in G$. Then 
+		Let $G \in \Obj(\bTopGrp)$ and $g \in G$. Then 
 		\begin{enumerate}
 			\item $\hat{g}: U \Rightarrow U$ is a natural transformation.
-			\item $\hat{g} \in \Aut_{\Hilb^{\URep(G)}}(U)$
+			\item $\hat{g} \in \Aut_{\bHilb^{\bURep(G)}}(U)$
 		\end{enumerate}
 	\end{ex}
 	
 	\begin{proof}\
 		\begin{enumerate}
 			\item \begin{enumerate}
-				\item Let $(H, \pi) \in \Obj(\URep(G))$. By definition,  
+				\item Let $(H, \pi) \in \Obj(\bURep(G))$. By definition,  
 				\begin{align*}
 					\hat{g}_{(H, \pi)}
 					& = \pi(g) \\
 					& \in U(H) \\
-					& \subset \Aut_{\Hilb}(U(H, \pi))
+					& \subset \Aut_{\bHilb}(U(H, \pi))
 				\end{align*}
-				\item Let $(H_{\pi}, \pi), (H_{\rho}, \rho) \in \Obj(\URep(G))$ and $T \in \Hom_{\URep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho))$. By definition, $T \in \Hom_{\Hilb}(H_{\pi}, H_{\rho})$ and $T$ is $(\pi, \rho)$-equivariant. Therefore
+				\item Let $(H_{\pi}, \pi), (H_{\rho}, \rho) \in \Obj(\bURep(G))$ and $T \in \Hom_{\bURep(G)}((H_{\pi}, \pi), (H_{\rho}, \rho))$. By definition, $T \in \Hom_{\bHilb}(H_{\pi}, H_{\rho})$ and $T$ is $(\pi, \rho)$-equivariant. Therefore
 				\begin{align*}
 					U(T) \circ \hat{g}_{(H_{\pi}, \pi)}
 					& = T \circ \pi(g) \\
@@ -765,7 +803,7 @@
 				\]
 			\end{enumerate}
 			Thus $\hat{g}: U \Rightarrow U$ is a natural transformation. 
-			\item Set $h = g^{-1}$. Part $(1)$ implies that $\hat{g}, \hat{h} \in \Endo_{\Hilb^{\URep(G)}}(U)$. Let $(H, \pi) \in \Obj(\URep(G))$. Then 
+			\item Set $h = g^{-1}$. Part $(1)$ implies that $\hat{g}, \hat{h} \in \Endo_{\bHilb^{\bURep(G)}}(U)$. Let $(H, \pi) \in \Obj(\bURep(G))$. Then 
 			\begin{align*}
 				(\hat{g} \circ \hat{h})_{(H, \pi)}
 				& = \hat{g}_{(H, \pi)}
@@ -773,15 +811,15 @@
 			The previous part implies that  
 			\begin{align*}
 				\hat{g} 
-				& \in \Hom_{\TopVect_{\C}^{\URep(G)}}(U, U) \\
-				& = \End_{\TopVect_{\C}^{\URep(G)}}(U)
+				& \in \Hom_{\bTopVect_{\C}^{\bURep(G)}}(U, U) \\
+				& = \End_{\bTopVect_{\C}^{\bURep(G)}}(U)
 			\end{align*} 
 		\end{enumerate}
 	\end{proof}
 	
 	\begin{defn}
-		Let $G \in \Obj(\TopGrp)$ and $(H, \pi) \in \Obj(\URep(G))$. We define the \tbf{$(H, \pi)$-projection}, denoted $\pi_{(H, \pi)}: \End_{\TopVect_{\C}^{\URep(G)}}(U) \rightarrow \End_{\TopVect_{\C}}(V)$, by $\pi_{(H, \pi)}(\al) = \al_{(H, \pi)}$. We define the \tbf{topology of endomorphisms of $U$}, denoted $\MT_{\ME(U)}$, by 
-		$$\MT_{\ME(U)} = \tau(\pi_{(H, \pi)}: (H, \pi) \in \URep(G))$$
+		Let $G \in \Obj(\bTopGrp)$ and $(H, \pi) \in \Obj(\bURep(G))$. We define the \tbf{$(H, \pi)$-projection}, denoted $\pi_{(H, \pi)}: \End_{\bTopVect_{\C}^{\bURep(G)}}(U) \rightarrow \End_{\bTopVect_{\C}}(V)$, by $\pi_{(H, \pi)}(\al) = \al_{(H, \pi)}$. We define the \tbf{topology of endomorphisms of $U$}, denoted $\MT_{\ME(U)}$, by 
+		$$\MT_{\ME(U)} = \tau(\pi_{(H, \pi)}: (H, \pi) \in \bURep(G))$$
 	\end{defn}
 	
 	\begin{defn}
@@ -789,7 +827,7 @@
 	\end{defn}
 	
 	\begin{ex}
-		Let $G \in \Obj(\TopGrp)$. Then $(\Aut_{\TopVect_{\C}^{\URep(G)}}(U), \MT_{\ME(U)})$ is a topological unital algebra.
+		Let $G \in \Obj(\bTopGrp)$. Then $(\Aut_{\bTopVect_{\C}^{\bURep(G)}}(U), \MT_{\ME(U)})$ is a topological unital algebra.
 	\end{ex}
 	
 	\begin{proof}
@@ -1495,7 +1533,7 @@
 			\item $\tau_y: \MS(\R^n) \rightarrow \MS(\R^n)$ is continuous,
 			\item $\tau_y: \MS(\R^n) \rightarrow \MS(\R^n)$ is linear,
 			\item $\tau_y: \MS(\R^n) \rightarrow \MS(\R^n)$ a bijection,
-			\item $\tau_y \in \Aut_{\TopVect_{\C}}(\MS(\R^n))$.
+			\item $\tau_y \in \Aut_{\bTopVect_{\C}}(\MS(\R^n))$.
 		\end{enumerate}
 	\end{ex}
 
@@ -1523,22 +1561,22 @@
 	\end{proof}
 
 	\begin{defn}
-		We define $\tau: \R^n \rightarrow \Aut_{\TopVect_{\C}}(\MS(\R^n))$ by $\tau(y) \defeq \tau_y$.  
+		We define $\tau: \R^n \rightarrow \Aut_{\bTopVect_{\C}}(\MS(\R^n))$ by $\tau(y) \defeq \tau_y$.  
 	\end{defn}
 
 	\begin{defn}
-		We equip $\End_{\TopVect_{\C}}(\MS(\R^n))$ with the strong operator topology. \tcr{link to details}
+		We equip $\End_{\bTopVect_{\C}}(\MS(\R^n))$ with the strong operator topology. \tcr{link to details}
 	\end{defn}
 
 	\begin{note}
-		This means that for a net $(T_{\al})_{\al \in A} \subset \Aut_{\TopVect_{\C}}(\MS(\R^n))$, and $T \in \Aut_{\TopVect_{\C}}(\MS(\R^n))$, $T_{\al} \rightarrow T$ in $\Aut_{\TopVect_{\C}}(\MS(\R^n))$ iff for each $f \in \MS(\R^n)$, $T_{\al}f \rightarrow Tf$ in $\MS(\R^n)$. 
+		This means that for a net $(T_{\al})_{\al \in A} \subset \Aut_{\bTopVect_{\C}}(\MS(\R^n))$, and $T \in \Aut_{\bTopVect_{\C}}(\MS(\R^n))$, $T_{\al} \rightarrow T$ in $\Aut_{\bTopVect_{\C}}(\MS(\R^n))$ iff for each $f \in \MS(\R^n)$, $T_{\al}f \rightarrow Tf$ in $\MS(\R^n)$. 
 	\end{note}
 
 	\begin{ex}
 		We have that
 		\begin{enumerate}
-			\item $\tau: \R^n \rightarrow \End_{\TopVect_{\C}}(\MS(\R^n))$ is a homomorphism.
-			\item $\tau \in \Hom_{\TopMon}(\R^n, \End_{\TopVect_{\C}}(\MS(\R^n)))$. 
+			\item $\tau: \R^n \rightarrow \End_{\bTopVect_{\C}}(\MS(\R^n))$ is a homomorphism.
+			\item $\tau \in \Hom_{\bTopMon}(\R^n, \End_{\bTopVect_{\C}}(\MS(\R^n)))$. 
 		\end{enumerate}
 	\end{ex}
 
@@ -1560,7 +1598,7 @@
 				& = \tau(x)\tau(y).
 			\end{align*}
 			Since $x,y \in \R^n$ are arbitrary, we have that for each $x,y \in \R^n$, $\tau(x+y) = \tau(x) \tau(y)$. Thus $\tau$ is a homomorphism.
-			\item Let $(S_{\al})_{\al \in A}, (T_{\al})_{\al \in A}  \subset \End_{\TopVect_{\C}}(\MS(\R^n))$ be nets and $S,T \in \End_{\TopVect_{\C}}(\MS(\R^n))$. Suppose that $S_{\al} \rightarrow S$ $T_{\al} \rightarrow T$. Then for each $f \in \MS(\R^n)$,
+			\item Let $(S_{\al})_{\al \in A}, (T_{\al})_{\al \in A}  \subset \End_{\bTopVect_{\C}}(\MS(\R^n))$ be nets and $S,T \in \End_{\bTopVect_{\C}}(\MS(\R^n))$. Suppose that $S_{\al} \rightarrow S$ $T_{\al} \rightarrow T$. Then for each $f \in \MS(\R^n)$,
 			\begin{align*}
 				S_{\al}T_{\al}f - STf
 				& = S_{\al}T_{\al}f - ST_{\al}f + ST_{\al}f - STf \\
@@ -1574,7 +1612,7 @@
 	\begin{ex}\
 		\begin{enumerate}
 			\item Let $f \in C_c(\R^n)$. Define $g: \R^n \rightarrow \MS(\R^n)$ by $g(y) \defeq \tau_y f$. Then $g$ is continuous.
-			\item $\tau: \R^n \rightarrow \Aut_{\TopVect_{\C}}(\MS(\R^n))$ is continuous.
+			\item $\tau: \R^n \rightarrow \Aut_{\bTopVect_{\C}}(\MS(\R^n))$ is continuous.
 		\end{enumerate}
 	\end{ex}
 	
